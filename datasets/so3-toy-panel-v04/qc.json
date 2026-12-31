@@ -1,0 +1,142 @@
+{
+  "rows": 1817,
+  "columns": 31,
+  "missing": {
+    "department_growth": 23,
+    "relative_inflation": 120,
+    "expected_growth": 115,
+    "informality": 92,
+    "relative_minimum_wage": 92
+  },
+  "constant_columns": [],
+  "duplicates": 0,
+  "ranges": {
+    "pandemic": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "new_frame": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "employment": {
+      "min": 37.859115,
+      "max": 64.074815
+    },
+    "participation": {
+      "min": 49.7646,
+      "max": 73.082284
+    },
+    "unemployment": {
+      "min": 3.763611,
+      "max": 27.439154
+    },
+    "labor_force": {
+      "min": 111.370123,
+      "max": 1059.714605
+    },
+    "permits_growth": {
+      "min": -1.319183,
+      "max": 1.400145
+    },
+    "activity_growth": {
+      "min": -1.473831,
+      "max": 9.468267
+    },
+    "department_growth": {
+      "min": -4.76176,
+      "max": 12.044236
+    },
+    "relative_inflation": {
+      "min": -1.6679,
+      "max": 1.792178
+    },
+    "expected_growth": {
+      "min": 0.776567,
+      "max": 6.073411
+    },
+    "policy_rate": {
+      "min": 4.910483,
+      "max": 11.369925
+    },
+    "income_tax_growth": {
+      "min": -7.453474,
+      "max": 15.267207
+    },
+    "vat_growth": {
+      "min": -9.753891,
+      "max": 18.651661
+    },
+    "informality": {
+      "min": 37.30662,
+      "max": 68.90095
+    },
+    "relative_minimum_wage": {
+      "min": 0.573514,
+      "max": 0.980933
+    },
+    "graduates_technical": {
+      "min": 2.793117,
+      "max": 17.868481
+    },
+    "graduates_university": {
+      "min": 3.876137,
+      "max": 21.16201
+    },
+    "graduates_postgraduate": {
+      "min": 1.41347,
+      "max": 8.468139
+    },
+    "share_engineering": {
+      "min": 0.08335,
+      "max": 0.252394
+    },
+    "share_health": {
+      "min": 0.077396,
+      "max": 0.294834
+    },
+    "share_education": {
+      "min": 0.07115,
+      "max": 0.274748
+    },
+    "share_business": {
+      "min": 0.068391,
+      "max": 0.342337
+    },
+    "share_social": {
+      "min": 0.080231,
+      "max": 0.276796
+    },
+    "share_other": {
+      "min": 0.081701,
+      "max": 0.327206
+    },
+    "private_university": {
+      "min": 0.145656,
+      "max": 0.780055
+    },
+    "private_technical": {
+      "min": 0.031787,
+      "max": 0.723359
+    },
+    "distance_programs": {
+      "min": 0.11134,
+      "max": 0.945331
+    }
+  },
+  "class_balance": null,
+  "groups": {
+    "count": 23,
+    "min_size": 79,
+    "max_size": 79,
+    "single_class_groups": 0
+  },
+  "status": "warn",
+  "reasons": [
+    "missing values in ['department_growth', 'expected_growth', 'informality', 'relative_inflation', 'relative_minimum_wage']"
+  ],
+  "file": "datasets/so3-toy-panel-v04/signal.csv",
+  "sha256": "4aa3ce323503eb24c0b0bba1ddbd36c7d22e949cd433f9fc8005d8c602fe1bea",
+  "checked": "2026-12-29",
+  "domain_checks": []
+}

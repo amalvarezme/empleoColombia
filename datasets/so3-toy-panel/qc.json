@@ -1,0 +1,114 @@
+{
+  "rows": 1817,
+  "columns": 26,
+  "missing": {},
+  "constant_columns": [],
+  "duplicates": 0,
+  "ranges": {
+    "pandemic": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "new_frame": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "employment": {
+      "min": 39.234178,
+      "max": 65.627222
+    },
+    "participation": {
+      "min": 48.52243,
+      "max": 71.305114
+    },
+    "unemployment": {
+      "min": 2.547543,
+      "max": 26.011902
+    },
+    "permits_growth": {
+      "min": -1.319183,
+      "max": 1.400145
+    },
+    "activity_growth": {
+      "min": -0.91617,
+      "max": 8.454451
+    },
+    "policy_rate": {
+      "min": 4.910483,
+      "max": 11.369925
+    },
+    "real_minimum_wage": {
+      "min": 95.172504,
+      "max": 103.936002
+    },
+    "income_tax_growth": {
+      "min": -5.100148,
+      "max": 15.267208
+    },
+    "vat_growth": {
+      "min": -10.551247,
+      "max": 18.651661
+    },
+    "graduates_technical": {
+      "min": 2.933747,
+      "max": 13.964112
+    },
+    "graduates_university": {
+      "min": 3.745583,
+      "max": 18.86119
+    },
+    "graduates_postgraduate": {
+      "min": 1.44377,
+      "max": 7.28482
+    },
+    "share_engineering": {
+      "min": 0.071648,
+      "max": 0.299387
+    },
+    "share_health": {
+      "min": 0.062795,
+      "max": 0.292272
+    },
+    "share_education": {
+      "min": 0.080954,
+      "max": 0.252892
+    },
+    "share_business": {
+      "min": 0.059445,
+      "max": 0.332073
+    },
+    "share_social": {
+      "min": 0.077576,
+      "max": 0.361998
+    },
+    "share_other": {
+      "min": 0.102259,
+      "max": 0.389755
+    },
+    "private_university": {
+      "min": 0.148034,
+      "max": 0.888112
+    },
+    "private_technical": {
+      "min": 0.075175,
+      "max": 0.87362
+    },
+    "distance_programs": {
+      "min": 0.137763,
+      "max": 0.956135
+    }
+  },
+  "class_balance": null,
+  "groups": {
+    "count": 23,
+    "min_size": 79,
+    "max_size": 79,
+    "single_class_groups": 0
+  },
+  "status": "pass",
+  "reasons": [],
+  "file": "datasets/so3-toy-panel/signal.csv",
+  "sha256": "7551a359d3bb07b35e0e2bf4d4349aeb8145e06cf3d4358c4fc19fc63137fb1f",
+  "checked": "2026-12-26",
+  "domain_checks": []
+}

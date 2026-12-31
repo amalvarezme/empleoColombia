@@ -1,0 +1,10 @@
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+.venv/
+cache/
+output/
+# DANE does not allow passing its data to others: neither the panels nor results that hold observed rates are stored here.
+datasets/so3-city-panel/*.csv
+City-Margins/

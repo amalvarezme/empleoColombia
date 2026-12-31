@@ -1,0 +1,334 @@
+{
+  "slug": "so3-city-panel",
+  "file": "datasets/so3-city-panel/panel-2007-2012.csv",
+  "sha256": "ed61b564230c191d6e6cdce0e7f1fbcf3bc69a8fc98ced7932849e8af6a54715",
+  "created": "2026-12-29",
+  "columns": [
+    {
+      "name": "city",
+      "type": "text",
+      "unit": "",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "City area of the DANE household survey",
+      "pii": false
+    },
+    {
+      "name": "region",
+      "type": "category",
+      "unit": "",
+      "range": null,
+      "levels": [
+        "Bogota",
+        "Caribbean",
+        "Central",
+        "Eastern",
+        "Pacific"
+      ],
+      "missing_codes": [],
+      "description": "Region used to group cities",
+      "pii": false
+    },
+    {
+      "name": "quarter",
+      "type": "text",
+      "unit": "year and quarter",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Quarter of the outcome and origin of the forecast",
+      "pii": false
+    },
+    {
+      "name": "pandemic",
+      "type": "integer",
+      "unit": "0/1",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "1 in 2020Q1 to 2021Q4; 0 in this file",
+      "pii": false
+    },
+    {
+      "name": "new_frame",
+      "type": "integer",
+      "unit": "0/1",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "1 from the sample frame of 2021; 0 in this file",
+      "pii": false
+    },
+    {
+      "name": "employment",
+      "type": "number",
+      "unit": "% of people of working age",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Employment rate (TO)",
+      "pii": false
+    },
+    {
+      "name": "participation",
+      "type": "number",
+      "unit": "% of people of working age",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Participation rate (TGP)",
+      "pii": false
+    },
+    {
+      "name": "unemployment",
+      "type": "number",
+      "unit": "% of the labor force",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "100 (1 - employment / participation); within 0.002 points of the published rate",
+      "pii": false
+    },
+    {
+      "name": "labor_force",
+      "type": "number",
+      "unit": "thousands of people",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Labor force; turns points into people and is never an input",
+      "pii": false
+    },
+    {
+      "name": "permits_growth",
+      "type": "number",
+      "unit": "log difference",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Area approved in the 12 months to the second month of the quarter, over the 12 before; municipalities of the area",
+      "pii": false
+    },
+    {
+      "name": "activity_growth",
+      "type": "number",
+      "unit": "%",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "National activity index (ISE, original series), three months to the second month of the quarter, over a year before",
+      "pii": false
+    },
+    {
+      "name": "department_growth",
+      "type": "number",
+      "unit": "%",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Volume growth of the value added of the department without mining, last year published (Y from the second quarter of Y+1)",
+      "pii": false
+    },
+    {
+      "name": "relative_inflation",
+      "type": "number",
+      "unit": "points",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Yearly inflation of the city minus the national one, last month of the quarter; empty before 2009Q4 in ten cities",
+      "pii": false
+    },
+    {
+      "name": "expected_growth",
+      "type": "number",
+      "unit": "%",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Growth of Colombia expected by the IMF for the next four quarters, last spring or autumn release",
+      "pii": false
+    },
+    {
+      "name": "policy_rate",
+      "type": "number",
+      "unit": "%",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Policy rate of Banco de la Republica, last day of the quarter",
+      "pii": false
+    },
+    {
+      "name": "income_tax_growth",
+      "type": "number",
+      "unit": "%",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Real national income tax, 12 months to the second month of the quarter, over a year before",
+      "pii": false
+    },
+    {
+      "name": "vat_growth",
+      "type": "number",
+      "unit": "%",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "The same for value-added tax, internal and at customs",
+      "pii": false
+    },
+    {
+      "name": "informality",
+      "type": "number",
+      "unit": "% of the employed",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Employed who pay no pension contribution and are not retired, year before; empty in 2007",
+      "pii": false
+    },
+    {
+      "name": "relative_minimum_wage",
+      "type": "number",
+      "unit": "ratio",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Legal minimum wage of the quarter over the 70th percentile of wages in the city the year before; empty in 2007",
+      "pii": false
+    },
+    {
+      "name": "graduates_technical",
+      "type": "number",
+      "unit": "per 1,000 people of working age",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Technical and technological graduates of year Y-2, in-person programs in the area, without SENA",
+      "pii": false
+    },
+    {
+      "name": "graduates_university",
+      "type": "number",
+      "unit": "per 1,000 people of working age",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "University graduates of year Y-2, in-person",
+      "pii": false
+    },
+    {
+      "name": "graduates_postgraduate",
+      "type": "number",
+      "unit": "per 1,000 people of working age",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Postgraduates of year Y-2, in-person",
+      "pii": false
+    },
+    {
+      "name": "share_engineering",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "In-person graduates of all levels in engineering, architecture and related fields",
+      "pii": false
+    },
+    {
+      "name": "share_health",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "In-person graduates of all levels in health sciences",
+      "pii": false
+    },
+    {
+      "name": "share_education",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "In-person graduates of all levels in education",
+      "pii": false
+    },
+    {
+      "name": "share_business",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "In-person graduates of all levels in economics, business and accounting",
+      "pii": false
+    },
+    {
+      "name": "share_social",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "In-person graduates of all levels in social sciences and humanities",
+      "pii": false
+    },
+    {
+      "name": "share_other",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "In-person graduates of all levels in the remaining fields",
+      "pii": false
+    },
+    {
+      "name": "private_university",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "University graduates from private institutions",
+      "pii": false
+    },
+    {
+      "name": "private_technical",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Technical graduates from private institutions; 0 where the count is 0",
+      "pii": false
+    },
+    {
+      "name": "distance_programs",
+      "type": "number",
+      "unit": "share",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Graduates of distance and virtual programs among all graduates",
+      "pii": false
+    },
+    {
+      "name": "sena_enrolled_growth",
+      "type": "number",
+      "unit": "log difference",
+      "range": null,
+      "levels": null,
+      "missing_codes": [],
+      "description": "Students enrolled in person at SENA in the area, mean of the two semesters, year Y-2 over Y-3",
+      "pii": false
+    }
+  ]
+}
