@@ -1,0 +1,1 @@
+{"chosen": "gates", "error": {"reference": 1.0347167503301715, "gates": 1.0336270331943216}, "useful": {"gates": true}, "origins": ["2022Q1", "2026Q2"], "log loss, persons": {"trees": 0.6840903721632451, "tabnet": 0.694068181355209, "transformer": 0.6983963107818822}}

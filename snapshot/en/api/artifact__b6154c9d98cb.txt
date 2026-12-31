@@ -1,0 +1,230 @@
+# Reasons and shocks behind unemployment forecasts for 23 Colombian cities, read in two margins
+
+Map: [the proposal inside the SOTA constellation](research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r01.graph.html).
+
+## Question
+
+How much will unemployment change in each of 23 Colombian cities, through which margin, for which reasons, and do those reasons agree with what a report recorded and with what dated shocks changed?
+
+**Contribution claimed.**
+
+1. One hybrid forecaster, pooled over 23 cities, that gives unemployment, employment and participation without contradicting their identity. Its cost is measured out of sample against the same forecaster without the identity and against statistical references.
+2. Reasons divided by margin. Each part of the forecast says how much of it acts through employment and how much through participation. The division is exact, two methods and two forecasters check its sign, and a city report confirms or not the movement behind it.
+3. The same two margins for the effects of two dated shocks. A causal graph, with cited evidence on each edge, fixes the controls before outcomes are examined.
+
+**Not claimed.** That a reason of the forecast is a cause; that reports are independent of the survey they quote; that an effect is zero because it was not detected; that the results give the national effect of a reform.
+
+## Problem
+
+**Central problem.** Mutually inconsistent forecasts of unemployment, employment and participation, with unverified reasons, across 23 Colombian cities.
+
+| Direct cause | Effect |
+|---|---|
+| DC1. Short and noisy city series weaken models fitted to one city at a time | EF1. City forecasts compare poorly with simple statistical references |
+| DC2. Separate forecasts of three rates tied by one identity contradict each other | EF2. The margin that moves unemployment stays hidden from the analyst |
+| DC3. Forecast attributions stay detached from city reports and from estimated effects of dated shocks | EF3. Reasons of a model are read as causes of unemployment |
+
+The national study of the thesis supports DC2: free forecasts contradicted the identity by more than 0.05 points in 53% to 71% of the cases. DC1 and EF1 are premises that the city forecasts must test.
+
+## Pillars and hypotheses
+
+| Pillar | Hypothesis | What would refute it |
+|---|---|---|
+| **C1. Coherent pooled forecaster** | **H1.** The identity costs less than 0.03 points of MAE against the free version, and the forecaster stays within 0.10 points of the best statistical reference at one quarter (upper one-sided 95% bounds) | Either bound above its margin |
+| **C2. Reasons by margin, checked and documented** | **H2.** The margin that dominates the forecast change of a city is the one that dominates its observed change more often than when the cities of a quarter are exchanged | No advantage over the exchange |
+| **C2. Reasons by margin, checked and documented** | **H3.** City reports describe the movement behind a last-year reason of their own city better than the reports of other cities of the same year | Mean advantage not above zero |
+| **C3. Effects by margin under a causal graph** | **H4.** The effect of each shock on the unemployment rate lies inside a bound fixed in the design record. Its two margins are reported with their intervals | An interval that crosses the bound leaves H4 undecided; one outside it refutes H4 |
+
+H4 is written as a bound because the design has 6% to 8% power for a migration effect of the published size (`SO3-POWER.md`).
+
+## Mathematics
+
+### One identity
+
+For city $c$ and quarter $t$, let $e_{c,t}$ and $p_{c,t}$ be the employed and the active population as percentages of the working-age population. The unemployment rate is a function of both,
+
+$$
+u_{c,t}=100\left(1-\frac{e_{c,t}}{p_{c,t}}\right),\qquad e_{c,t}=p_{c,t}\left(1-\frac{u_{c,t}}{100}\right).
+\tag{1}
+$$
+
+### Forecaster
+
+The forecaster is PTAH, the hybrid of trees and attention of the second study of the thesis (SO2), trained on the 23 cities at once. For $m\in\{u,p\}$, horizon $h$, inputs $\mathbf z_{c,t}$ and context $\mathbf k_{c,t}$,
+
+$$
+\hat m_{c,t+h}=m_{c,t}+\tfrac12\left[g^{\mathrm{tree}}_{m,h}(\mathbf z_{c,t},\mathbf k_{c,t})+g^{\mathrm{att}}_{m,h}(\mathbf z_{c,t},\mathbf k_{c,t})\right],
+\tag{2}
+$$
+
+and employment follows from the identity,
+
+$$
+\hat e_{c,t+h}=\hat p_{c,t+h}\left(1-\frac{\hat u_{c,t+h}}{100}\right).
+\tag{3}
+$$
+
+The two members are averaged before (Ec. 3) is applied. Averaging three coherent rates of each member would break the identity again, because it is not linear. The free version forecasts $\hat e$ as a third output and is the comparison of H1.
+
+The histories of employment and participation are inputs; the history of unemployment is derived from them by (Ec. 1) and is not a separate input. If it were, replacing one input at a time would build labor markets that cannot exist.
+
+### Two margins
+
+Let $s=(e,p)$ be the state of a labor market. Between a state $a$ and a state $b$, the change of unemployment has an employment margin and a participation margin,
+
+$$
+M^{e}(a,b)=-100\,\frac12\left(\frac1{p_a}+\frac1{p_b}\right)(e_b-e_a),\qquad
+M^{p}(a,b)=-100\,\frac{e_a+e_b}{2}\left(\frac1{p_b}-\frac1{p_a}\right),
+\tag{4}
+$$
+
+and they add up to it exactly,
+
+$$
+u_b-u_a=M^{e}(a,b)+M^{p}(a,b).
+\tag{5}
+$$
+
+This is the usual division of a change into two factors, with the mean of the two orders. It is needed because "unemployment rose" has two opposite readings: jobs were lost, or people started to search. The accounting answer applies (Ec. 5) to the observed states of a city four quarters apart.
+
+### Reasons by margin
+
+The forecast states a change, from the last observed state $s_{c,t}$ to the forecast state $\hat s_{c,t+h}$. Its two margins are functions of the inputs,
+
+$$
+F^{q}(\mathbf z)=M^{q}\bigl(s_{c,t}(\mathbf z),\,\hat s_{c,t+h}(\mathbf z)\bigr),\qquad q\in\{e,p\},\qquad F^{e}+F^{p}=\hat u_{c,t+h}-u_{c,t},
+\tag{6}
+$$
+
+where the last observed state is itself read from the inputs. The parts are exact Shapley values of these two functions. For a past origin $r$ of the same quarter of the year, let $\mathbf z_r(S)$ take the values of the case for the inputs in $S$ and those of $r$ for the others. With $J$ inputs, $R$ past origins and $w(S)=|S|!\,(J-1-|S|)!/J!$, the part of input $j$ through margin $q$ is
+
+$$
+\phi^{q}_{j}=\frac1R\sum_{r=1}^{R}\ \sum_{S\subseteq\{1,\dots,J\}\setminus\{j\}}w(S)\Bigl[F^{q}\bigl(\mathbf z_r(S\cup\{j\})\bigr)-F^{q}\bigl(\mathbf z_r(S)\bigr)\Bigr].
+\tag{7}
+$$
+
+With $b^{q}$ the mean of $F^{q}$ over the past origins, two sums hold at once: over inputs for each margin, and over margins for each input,
+
+$$
+F^{q}=b^{q}+\sum_{j=1}^{J}\phi^{q}_{j},\qquad \phi_j=\phi^{e}_j+\phi^{p}_j,
+\tag{8}
+$$
+
+where $\phi_j$ is the Shapley part of input $j$ in the forecast change of unemployment, the quantity of SO2. The groups of inputs, and the pieces for level, last year and older changes, enter as in SO2.
+
+Integrated gradients check the sign on the same two functions. Along the straight line $\mathbf z_r(\alpha)$ from the origin $r$ to the case, with $E_j$ the entries of input $j$,
+
+$$
+\psi^{q}_{j}=\frac1R\sum_{r=1}^{R}\sum_{i\in E_j}\bigl(z_i-z^{(r)}_i\bigr)\int_0^1\frac{\partial F^{q}}{\partial z_i}\bigl(\mathbf z_r(\alpha)\bigr)\,d\alpha .
+\tag{9}
+$$
+
+For the trees, which have no gradient, the line is walked in steps, as in SO2, and the sum is approximate. A reason is confirmed in margin $q$ when both methods give it one sign in both members, each member with its own state,
+
+$$
+\operatorname{sign}\phi^{q,\mathrm{tree}}_{j}=\operatorname{sign}\phi^{q,\mathrm{att}}_{j}=\operatorname{sign}\psi^{q,\mathrm{tree}}_{j}=\operatorname{sign}\psi^{q,\mathrm{att}}_{j}.
+\tag{10}
+$$
+
+The parts of unemployment are the mean of the parts of the two members. The margins are not, since the identity is not linear, so the amounts shown come from the averaged forecaster and the members only supply signs.
+
+H2 compares margins at the same horizon. With $q^{*}(a,b)$ the margin of larger absolute value and $\sigma$ an exchange of the cities within a quarter,
+
+$$
+H=\operatorname{mean}_{c,t}\,\mathbf 1\bigl[q^{*}(s_{c,t},\hat s_{c,t+h})=q^{*}(s_{c,t},s_{c,t+h})\bigr]-\operatorname{mean}_{\sigma}\operatorname{mean}_{c,t}\,\mathbf 1\bigl[q^{*}(s_{c,t},\hat s_{c,t+h})=q^{*}(s_{\sigma(c),t},s_{\sigma(c),t+h})\bigr].
+\tag{11}
+$$
+
+H2 states that $H>0$. A city that always moves through the same margin would give an advantage without any skill, so the margin of its previous year is reported as a second reference.
+
+### Contrast against reports
+
+Three readers fill in one form for each city report, without seeing the forecast, and a program checks every quote letter by letter, as in SO2. With $s_{cj}$ the direction voted for input $j$ in the report of city $c$, $d_{cj}$ the direction in the data, and $P_{cj}$ the other cities whose reports of the same year state a movement of $j$, the advantage of the own report is
+
+$$
+\Delta_{cj}=\mathbf 1[s_{cj}=d_{cj}]-\frac{1}{|P_{cj}|}\sum_{k\in P_{cj}}\mathbf 1[s_{kj}=d_{cj}],
+\tag{12}
+$$
+
+and H3 states that its mean is positive. A last-year reason is confirmed and documented, confirmed only, documented only, or open. A cause named by a report is kept apart, as evidence on an edge of the graph.
+
+### Effects by margin
+
+The causal graph states what is assumed. For shock $k$ at date $t_k$, with exposure $E^{k}_c$ measured before it, the margins of the observed change from $t_k-1$ to $t_k+h$ are regressed on exposure,
+
+$$
+M^{q}\bigl(s_{c,t_k-1},s_{c,t_k+h}\bigr)=\alpha^{q}_{h}+\beta^{q,k}_{h}E^{k}_{c}+\boldsymbol\gamma^{q\top}_{h}\mathbf x_{c}+\varepsilon^{q}_{c,h},\qquad q\in\{e,p\},
+\tag{13}
+$$
+
+where $\mathbf x_c$ holds the controls that the graph requires, among them the exposure to the other shock. Least squares is linear in the outcome, so with the same regressors
+
+$$
+\hat\beta^{u,k}_{h}=\hat\beta^{e,k}_{h}+\hat\beta^{p,k}_{h}.
+\tag{14}
+$$
+
+Three limits go with this equation. The coefficient has a causal reading only if, without the shock, exposure would be unrelated to later changes given $\mathbf x_c$. Since every city is exposed at some dose, comparing doses also needs that cities would have responded alike to the same dose (2107.02637). And a margin is an account, not a channel: a worker who loses a job and stops searching moves both.
+
+With $B$ reassignments over the cities of the exposure left after removing $\mathbf x_c$, the probability value is
+
+$$
+\pi^{q,k}_{h}=\frac{1+\sum_{b=1}^{B}\mathbf 1\bigl[|\hat\beta^{(b)}|\geq|\hat\beta^{q,k}_{h}|\bigr]}{1+B},
+\tag{15}
+$$
+
+and the interval holds the values that this test does not reject.
+
+A reason and an effect are compared by margin and never merged. A reason is causally supported only if its input is one that the shock moves, the signs agree in the same margin, and the interval of the effect excludes zero. With two shocks this comparison is descriptive.
+
+## Causal graph
+
+Frozen before outcomes are examined. Unemployment is computed from employment and participation, so no arrow claims to explain it apart from them. Evidence on an edge has a type: quantitative (published estimate with its interval), qualitative (dated quote of a study), documentary (law, decree or report). No edge comes from the forecast, a biplot or a graph extracted by a language model without human review.
+
+| Edge | Role | Evidence to attach |
+|---|---|---|
+| Payroll cut to formal employment, and from there to employment | Effect sought | 10.1353/eco.2017.a676998; 10.1353/eco.2017.a676995; Law 1607 of 2012 |
+| Migration to participation and to employment | Effect sought | 10.1186/s12651-022-00318-3; 10.2478/izajodm-2022-0005; Borrador 1119 of Banco de la Republica |
+| Border and trade crisis with Venezuela to migration exposure and to employment | Confounder in Cucuta, Riohacha and other border cities | To be documented |
+| Fall of oil prices from 2014 to employment in producing regions | Confounder in the migration window and at the end of the payroll window | To be documented |
+| Earlier formality and industry of the city to payroll exposure and to later employment | Confounder; measured before 2013 | GEIH 2010 to 2012 |
+| Payroll cut and migration in the same cities | Overlap from 2013 to 2015 | Exposures almost uncorrelated (-0.19) |
+| Migration between cities | Spillover; breaks the comparison | Exclusion of neighbors |
+
+## Documents
+
+| Set | Covers | State | Use |
+|---|---|---|---|
+| ICER, DANE and Banco de la Republica | One report a year by department, with the labor market of its capital, up to 2015 | 2012, 2013 and 2015 opened for some departments; other years to be checked | H3 and the payroll window |
+| Urban labor market reports, DNP | 13 metropolitan areas, by quarter; the series seems to start in 2021 | Cucuta, fourth quarter of 2025, opened | Recent forecasts, in 13 cities only |
+| Regional bulletins, Banco de la Republica | Regions, by quarter | The site blocks automatic download: manual | Possible bridge for 2016 to 2020 |
+| Studies, laws and decrees | Edges of the graph | Listed in `SO3-DATA-AND-DOCUMENTS.md` | Causal graph |
+
+These reports quote the DANE survey. A match shows that an institution recorded the movement; it does not verify the figure. They are published after the origin, so they check past movements and never enter the forecast.
+
+## Checks already made
+
+`docs/probes/so3_margin_identity_check.py`, on synthetic numbers:
+
+- The parts of (Ec. 7) add up to each margin of the forecast and to the Shapley parts of unemployment, with residuals below 1e-14.
+- Those of (Ec. 9) add up along the path, within the error of the integration.
+- The slopes of (Ec. 14) add up.
+- The mean of the members' margins differs from the margin of the mean, as stated.
+
+`docs/probes/so3_power_margins.py`, on data from 2007 to 2012: minimum detectable effects in points of unemployment.
+
+| Shock | Unemployment rate | Employment margin | Participation margin |
+|---|---|---|---|
+| Migration, per point of Venezuelan-born share | 0.53 to 0.60 | 0.93 to 1.11 | 0.74 to 0.84 |
+| Payroll, per 10 points of coverage | 1.7 to 2.0 | 3.2 to 3.8 | 2.5 to 2.9 |
+
+The margins offset each other from year to year, so each one varies more than the rate. This is why the bound of H4 applies to the rate.
+
+Novelty of (Ec. 7): three searches on 26 December 2026 found no work that divides forecast attributions by an accounting margin. The two-factor division of the observed change is known. The claim stays provisional.
+
+## Decisions left to the design record and the protocol
+
+1. Migration exposure: the 2013 migration module instead of the 2005 census (recommended).
+2. Main payroll outcome: formality, with worker microdata (recommended; power not calculated).
+3. Value of the bound of H4. On the data before the shocks it cannot go below the detectable effects of the table above.
+4. Inputs of the city forecaster, to be fixed in the experimental protocol.

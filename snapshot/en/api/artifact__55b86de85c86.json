@@ -1,0 +1,1 @@
+{"panel": "panel-2007-2012.csv", "first year": 2011, "last quarter": "2012Q4", "repetitions": 5, "workers": 5, "wall seconds": 183.9, "core seconds": {"SARIMA, wall": 0.3, "LSTNet": 280.4, "PSANH network": 266.3, "PSANH network, linear part of LSTNet": 225.0, "TSMixer": 96.8, "pooled ridge": 0.5, "gradient boosting": 8.4, "local linear": 0.0}}
