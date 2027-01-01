@@ -4,7 +4,7 @@ Code of *FORCE-Col: Explainable and Constrained Forecasting of Unemployment in C
 
 The forecaster keeps two constraints: the three rates always satisfy their accounting identity, and slower growth does not lower the forecast of unemployment (`GROWTH` and `SIGN` in `src/City_Margins/forecaster.py`; the networks learn the second through a penalty, so small departures can remain). Forecasts made before the data are published are in the [releases](https://github.com/amalvarezme/empleoColombia/releases).
 
-The article is a draft and has not been peer reviewed: [article](https://amalvarezme.github.io/empleoColombia/paper.pdf), [supplement](https://amalvarezme.github.io/empleoColombia/supplement.pdf).
+The article is a draft and has not been peer reviewed: [article](https://amalvarezme.github.io/empleoColombia/paper.pdf), [supplement](https://amalvarezme.github.io/empleoColombia/supplement.pdf). A shorter version of 20 pages in two columns, with the same results: [short article](https://amalvarezme.github.io/empleoColombia/paper-short.pdf), [its supplement](https://amalvarezme.github.io/empleoColombia/supplement-short.pdf).
 
 ## Try it without the real data
 
