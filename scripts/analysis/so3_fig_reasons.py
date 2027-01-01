@@ -13,7 +13,7 @@ W, OUT = Path(__file__).resolve().parents[2], Path(sys.argv[1])
 sys.path.insert(0, str(W / "src"))
 from City_Margins_Benchmark import documents as D
 B = W / "City-Margins/Results"
-R, E4 = B / "real-2026-r2", Path.home() / ".cache/so3-sources/e4"
+R, E4 = B / "real-2026-r3", Path.home() / ".cache/so3-sources/e4"
 load = lambda f: json.loads(Path(f).read_text())
 INK, SOFT, GRID, BLUE, ORANGE = "#1f1f1e", "#8a8984", "#e6e5e0", "#2a78d6", "#eb6834"
 plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "font.family": "serif", "axes.edgecolor": SOFT,
@@ -59,17 +59,11 @@ def margin_named():
     save(f, "margin-named")
 
 
-def machine():
-    """Gains of the graphics card over the 47 quarters of the main result (scripts/analysis/so3_two_machines.py with the run of Colab)."""
-    d = load(R / "two-machines-full.json")["47 quarters"]["graphics card"]["tests"]
-    return {"D1": d["undivided"], "D2": d["one reason, opposite sign"]}
-
-
 def reason_direction():
     s, two = load(R / "scores.json")["main"]["E3"], load(R / "second-scores.json")
-    toy = load(R.parent / "synthetic-v04/signal/scores.json")["main"]["E3"]
+    toy = load(R.parent / "synthetic-v04-r3/signal/scores.json")["main"]["E3"]
     checks = load(R / "scores.json")["main"]["E3, checks of the explanation"]
-    f = plt.figure(figsize=(6.3, 5.4), constrained_layout=True)
+    f = plt.figure(figsize=(6.3, 6.5), constrained_layout=True)
     left, right = f.subfigures(1, 2, width_ratios=(1, 1.02))
     a, c = left.subplots(2, 1, height_ratios=(5, 3.6))
     names = {"divided": "Divided reason", "undivided": "Undivided reason", "same input, divided": "Same input, divided", "one reason, opposite sign": "One reason, opposite signs", "forecast margin": "Sign of the forecast"}
@@ -78,20 +72,19 @@ def reason_direction():
     for i, k in enumerate(names):
         v = 100 * s["agreement"][k]; a.plot(v, i, "o", ms=6, color=BLUE if i == 0 else SOFT, mec="white", mew=.7); a.text(64.6, i, f"{v:.1f}", ha="right", va="center")
     a.set_xlim(46, 65); a.set_xticks([50, 55, 60])
-    same = lambda k: 100 * two[k]["coincidence with this computer"]["largest source the same"]
-    sena, net = "with the graduates of SENA, card of Colab", "PSANH network, card of Colab"
-    rows = {"One past origin alone": 100 * checks["same leading block with one past origin"]["employment"], "With SENA graduates": same(sena), "PSANH network": same(net), "Graphics card": 100 * load(R / "two-machines-full.json")["47 quarters"]["same"]["leading group"]}
-    bare(c, "(c) Same leading input group", "Share of cases (%)", list(rows))
+    one = checks["same leading block with one past origin"]
+    rows = {"One past origin alone": 50 * (one["employment"] + one["participation"]), "Without the growth sign": 100 * two["PTAH"]["same leading group"], "PSANH network": 100 * two["PSANH network"]["same leading group"]}
+    bare(c, "(c) Same leading test group", "Share of cases (%)", list(rows))
     for i, v in enumerate(rows.values()): c.barh(i, v, .5, color=SOFT); c.text(v + 2, i, f"{v:.1f}", va="center")
     c.set_xlim(0, 118); c.set_xticks([0, 50, 100])
     b = right.subplots()
-    group = [("Main reasons", s["tests"], BLUE, None), ("With 2020 and 2021", load(R / "scores.json")["with 2020 and 2021"]["E3"]["tests"], BLUE, "white"), ("With SENA graduates", two[sena]["this one"], BLUE, "white"), ("PSANH network", two[net]["this one"], BLUE, "white"), ("Graphics card", machine(), BLUE, "white"), ("Synthetic panel", toy["tests"], ORANGE, "white")]
+    group = [("Main reasons", s["tests"], BLUE, None), ("With 2020 and 2021", load(R / "scores.json")["with 2020 and 2021"]["E3"]["tests"], BLUE, "white"), ("Without the growth sign", two["PTAH"]["this one"]["tests"], BLUE, "white"), ("PSANH network", two["PSANH network"]["this one"]["tests"], BLUE, "white"), ("Synthetic panel", toy["tests"], ORANGE, "white")]
     rows, y = [], 0
     for title, t, color, face in group:
         rows.append((y, title, True)); y += 1
-        get = [("Minus undivided", t.get("undivided", t.get("D1"))), ("Minus opposite signs", t.get("one reason, opposite sign", t.get("D2"))), ("Minus forecast sign", t.get("forecast margin", t.get("sign of the forecast")))]
+        get = [("Minus undivided", t["undivided"]), ("Minus opposite signs", t["one reason, opposite sign"]), ("Minus forecast sign", t["forecast margin"])]
         if title == "Main reasons": get.insert(2, ("Minus same input", t["same input, divided"]))
-        if color == ORANGE or title in ("With 2020 and 2021", "Graphics card"): del get[2]
+        if color == ORANGE or title == "With 2020 and 2021": del get[2]
         for label, v in get:
             whisker(b, y, 100 * v["mean"], 100 * v["bound"], 100 * v["other bound"], color if label in ("Minus undivided", "Minus opposite signs") else SOFT, "o", face)
             b.text(20.5, y, f"{100 * v['mean']:.1f}".replace("-", "−").replace("−0.0", "0.0"), ha="right", va="center"); b.text(33, y, number(v["p"]), ha="right", va="center"); rows.append((y, label, False)); y += 1
@@ -135,7 +128,7 @@ def report_agreement():
         whisker(b, i, 100 * v["mean"], 100 * v["lower"], 100 * v["upper"]); b.text(47, i, f"{100 * v['mean']:.1f}", ha="right", va="center")
     a.set_xlim(45, 90); a.set_xticks([50, 60, 70, 80]); b.set_xlim(0, 48); b.set_xticks([0, 10, 20, 30])
     f.legend(*a.get_legend_handles_labels(), loc="outside lower left", ncols=2, frameon=False, handletextpad=.3)
-    k = stored["causes"]; name = {"participation": "Participation", "inflation": "Inflation", "employment": "Employment", "unemployment": "Unemployment", "building": "Building"}
+    k = stored["causes"]; name = {"participation": "Participation", "employment": "Employment", "unemployment": "Unemployment", "inflation": "Inflation", "building": "Building"}
     bars = [(f"All ({k['name a cause']} of {k['passages']})", 100 * k["name a cause"] / k["passages"])] + [(f"{n} ({k['by input'][i]['name a cause']} of {k['by input'][i]['passages']})", 100 * k["by input"][i]["name a cause"] / k["by input"][i]["passages"]) for i, n in name.items()]
     bare(c, "(c) Causes", "Passages (%)", [x[0] for x in bars])
     c.barh(range(len(bars)), [x[1] for x in bars], .5, color=[BLUE] + [SOFT] * 5); c.set_xlim(0, 30); c.set_xticks([0, 10, 20, 30])
@@ -199,8 +192,9 @@ def people():
 
 
 def regions():
+    """Shares of the movement, return and energy: supplement."""
     r = load(R / "readings/readings.json")
-    f = plt.figure(figsize=(6.3, 5.4), constrained_layout=True)
+    f = plt.figure(figsize=(6.3, 4.9), constrained_layout=True)
     left, right = f.subfigures(1, 2, width_ratios=(1, 1.08))
     b, y, ticks = left.subplots(), 0, []
     for p, name in (("before the shocks", "Before the shocks"), ("payroll cut", "Payroll cut"), ("migration", "Migration"), ("pandemic", "Pandemic"), ("recent", "Recent")):
@@ -211,7 +205,7 @@ def regions():
     bare(b, "(a) Movement shared by cities", "Share of the movement (%)"); b.set_yticks([t[0] for t in ticks], [t[1] for t in ticks]); b.set_ylim(y - .5, -.5); b.set_xlim(0, 100)
     for lab, t in zip(b.get_yticklabels(), ticks): lab.set_fontweight("bold" if t[2] else "normal")
     b.legend(handles=[plt.Line2D([], [], ls="", marker="s", color=ORANGE, ms=5, label="Common"), plt.Line2D([], [], ls="", marker="o", color=BLUE, ms=6, label="Region"), plt.Line2D([], [], ls="", marker="|", color=INK, ms=9, mew=1.6, label="Chance, 95%")], loc="upper right", frameon=False, handletextpad=.2)
-    d, e, g = right.subplots(3, 1, height_ratios=(6, 7, 6.5))
+    d, e = right.subplots(2, 1, height_ratios=(6, 7))
     fits = [("observed, whole line", "Observed, all"), ("observed, migration", "Observed, migration"), ("observed, recent", "Observed, recent"), ("forecast, whole line", "Forecast, all"), ("forecast, migration", "Forecast, migration"), ("forecast, recent", "Forecast, recent")]
     bare(d, "(b) Return to the usual state", "Decay by quarter", [x[1] for x in fits])
     for i, (k, _) in enumerate(fits):
@@ -223,16 +217,27 @@ def regions():
         t = [x for x in r["energy"]["table"] if x["block"] == k]; n = sum(x["cases"] for x in t)
         up, down = (sum(x["cases"] * x[z] for x in t) / n for z in ("energy added", "energy removed")); print(k, n, round(up, 3), round(down, 3))
         e.barh(i, up, .55, color=ORANGE); e.barh(i, down, .55, color=BLUE)
-    for margin, color, mark, move in (("employment", BLUE, "o", -.06), ("participation", ORANGE, "s", .06)):
-        for variant, face in (("expected growth lowered alike", None), ("expected growth kept", "white")):
-            v = sorted((-x["points lowered"], x["response"], *x["interval"]) for x in r["slowdown"]["response"] if x["member"] == "mean" and x["horizon"] == 4 and x["margin"] == margin and x["variant"] == variant)
-            for i, (_, m, low, high) in enumerate(v):
-                x = i + move + (-.1 if face is None else .15); g.plot([x, x], [low, high], color=color, lw=1.3, solid_capstyle="round"); g.plot(x, m, mark, ms=4.5, color=color, mfc=color if face is None else face, mec=color)
-    g.set_title("(d) Response to growth", loc="left"); g.axhline(0, color=INK, lw=.7); g.grid(axis="y", color=GRID, lw=.5); g.set_axisbelow(True); g.spines[["top", "right"]].set_visible(False)
-    g.set_xlabel("Change in the growth read (points)"); g.set_ylabel("Points"); g.set_xticks(range(5), ["−2", "−1.5", "−1", "−0.5", "+2"])
-    g.legend(handles=[plt.Line2D([], [], ls="", marker="o", color=BLUE, ms=4.5, label="Employment"), plt.Line2D([], [], ls="", marker="s", color=ORANGE, ms=4.5, label="Participation")], loc="upper right", bbox_to_anchor=(.98, 1.05), frameon=False, handletextpad=.2)
+    save(f, "regions-return-energy")
+
+
+def phases():
+    """Phase plane of four cities, without the regions and the return, which are in the supplement."""
+    r = load(R / "readings/readings.json"); f, g = plt.subplots(figsize=(4.3, 3.9), constrained_layout=True)
+    paths = load(R / "restored/readings.json")["plane and phases"]["paths of the four cities"]
+    A = np.array(r["plane"]["observed, whole line"]["A"]); top = 2.6; s = np.linspace(-2.3, 2.3, 8); gx, gy = np.meshgrid(s, s)
+    step = np.einsum("ij,jkl->ikl", A - np.eye(2) if A.trace() > 1 else A, np.stack([gx, gy]))
+    g.quiver(gx, gy, *step, color=SOFT, alpha=.75, width=.005, scale=5, zorder=1)
+    shown = {"Bogota": ("Bogotá", BLUE), "Cucuta": ("Cúcuta", ORANGE), "Quibdo": ("Quibdó", "#3B8C6E"), "Manizales": ("Manizales", "#8A62A8")}
+    for k, (name_, color) in shown.items():
+        x = np.array([q["state"] for q in paths[k]["recent"]["observed"]]); print(k, len(x), np.abs(x).max().round(2))
+        x = np.array([x[i:i + 4].mean(0) for i in range(len(x) - 3)])
+        g.plot(*x.T, color=color, lw=1.2, zorder=3); g.plot(*x[0], "o", ms=4.2, mfc="white", mec=color, mew=1.1, zorder=4); g.plot(*x[-1], "s", ms=4.2, color=color, zorder=4, label=name_)
+    g.axhline(0, color=INK, lw=.6, zorder=2); g.axvline(0, color=INK, lw=.6, zorder=2); g.set_xlim(-2.4, 2); g.set_ylim(-2.4, 2)
+    for x, y, w, ha in ((-2.3, 1.8, "Search\nwithout jobs", "left"), (1.9, 1.8, "Expansion\nwith entry", "right"), (-2.3, -2.3, "Contraction with exit", "left"), (1.9, -2.3, "Employment\nwith exit", "right")): g.text(x, y, w, ha=ha, va="top" if y > 0 else "bottom", fontsize=7.5, style="italic", bbox=dict(fc="white", ec="none", pad=1), zorder=5)
+    g.set_title("Phase plane, 2022 to 2026", loc="left"); g.set_xlabel("Employment, distance (s.d.)"); g.set_ylabel("Participation, distance (s.d.)"); g.spines[["top", "right"]].set_visible(False)
+    f.legend(*g.get_legend_handles_labels(), loc="outside lower center", ncols=4, frameon=False, handletextpad=.1, columnspacing=.8)
     save(f, "regions-and-phases")
 
 
 if __name__ == "__main__":
-    for draw in (margin_named, reason_direction, report_agreement, effect_payroll, groups_behind_change, people, regions): draw()
+    for draw in (margin_named, reason_direction, report_agreement, effect_payroll, groups_behind_change, people, regions, phases): draw()

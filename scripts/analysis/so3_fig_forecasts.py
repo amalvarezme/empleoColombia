@@ -4,7 +4,7 @@ Usage: so3_fig_forecasts.py PANEL.csv FOLDER_OF_RUNS SRC_OF_THE_SCORES OUT_FOLDE
 
 FOLDER_OF_RUNS holds forecasts.npz, sena.npz and scores.json; SRC_OF_THE_SCORES is the `src` folder with City_Margins_Benchmark/score.py.
 AutoETS is not stored, so it is calculated again with the same function, and its error has to match the stored one."""
-import json, sys
+import json, os, sys
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -63,22 +63,22 @@ def examples(panel, stored, s):
                 a.set_title(shown, fontsize=8.5, loc="left", pad=3)
             if row % 2 == 0:
                 a.tick_params(labelbottom=False)
-            numbers[f"{key}, {origin}, {K.RATES[i]}"] = {"last observed": round(float(last), 2), "observed": panel.rates[i, o + 1:o + 5, c].round(2).tolist(), "PTAH": v["reference"][i, o, c].round(2).tolist(),
+            numbers[f"{key}, {origin}, {K.RATES[i]}"] = {"last observed": round(float(last), 2), "observed": panel.rates[i, o + 1:o + 5, c].round(2).tolist(), "FORCE-Col": v["reference"][i, o, c].round(2).tolist(),
                 "free": v["free"][i, o, c].round(2).tolist(), "AutoETS": ets[i, o, c].round(2).tolist(), "band, low": each[:, i, o, c].min(0).round(2).tolist(), "band, high": each[:, i, o, c].max(0).round(2).tolist()}
         axes[row, 0].set_ylabel("Unemployment (%)" if i == U else "Employment (%)", labelpad=3)
     f.align_ylabels(axes[:, 0])
     for row, t in ((0, "(a) Forecasts made in 2018Q4"), (2, "(b) Forecasts made in 2025Q3")):
         f.text(.012, axes[row, 0].get_position().y1 + .028, t, fontsize=9, fontweight="bold")
     L = plt.Line2D
-    f.legend(handles=[L([], [], color=INK, lw=1.1, marker="o", ms=2.4, label="Observed before"), L([], [], color=INK, lw=0, marker="o", mfc="white", ms=3.6, label="Observed after"), L([], [], color=BLUE, lw=1.4, label="PTAH"),
+    f.legend(handles=[L([], [], color=INK, lw=1.1, marker="o", ms=2.4, label="Observed before"), L([], [], color=INK, lw=0, marker="o", mfc="white", ms=3.6, label="Observed after"), L([], [], color=BLUE, lw=1.4, label="FORCE-Col"),
                       plt.Rectangle((0, 0), 1, 1, color=BLUE, alpha=.22, lw=0, label="Range"), L([], [], color="#0f8a5f", lw=1.1, ls=":", label="Free version"), L([], [], color=ORANGE, lw=1.1, ls=(0, (4, 1.5)), label="AutoETS")],
-             loc="upper center", bbox_to_anchor=(.53, 1.003), ncols=6, frameon=False, fontsize=8, handlelength=1.6, columnspacing=1.1, handletextpad=.5)
+             loc="upper center", bbox_to_anchor=(.52, 1.003), ncols=6, frameon=False, fontsize=7.6, handlelength=1.5, columnspacing=.9, handletextpad=.4)
     save(f, "forecast-examples")
     return numbers
 
 
 REFERENCES = (("persistence", "Persistence"), ("seasonal naive", "Seasonal naive"), ("local linear", "Local linear"), ("SARIMA", "SARIMA"), ("pooled ridge", "Pooled ridge"), ("AutoARIMA", "AutoARIMA"), ("AutoETS", "AutoETS"), ("linear panel", "Linear panel"))
-MEMBERS = (("attention alone", "Attention network alone"), ("trees alone", "Trees alone"))
+MEMBERS = (("without the sign of growth", "Without the sign of growth"), ("attention alone", "Attention network alone"), ("trees alone", "Trees alone"))
 INPUTS = (("labor histories", "Labor histories only"), ("labor histories and city records", "Histories and city records"), ("labor histories and national series", "Histories and national series"), ("inputs of version 03", "Without the added series"))
 LEARNED = (("TabICLv2", "TabICLv2"), ("TSMixer", "TSMixer"), ("PSANH network", "PSANH network"), ("PSANH network, linear part of LSTNet", "PSANH network, linear part"), ("PSANH", "PSANH"), ("gradient boosting", "Gradient boosting"), ("boosting and SARIMA", "Boosting and SARIMA"),
            ("Chronos-2", "Chronos-2"), ("LSTNet and SARIMA", "LSTNet and SARIMA"), ("LSTNet", "LSTNet"), ("TabPFN-TS", "TabPFN-TS"), ("ridge and SARIMA", "Ridge and SARIMA"))
@@ -90,7 +90,7 @@ def errors(s):
     e1, kinds = main["E1"], main["E1, kinds of source"]
     err = {k: v["unemployment"] for k, v in (e1["errors"] | kinds).items()}
     order = lambda g: sorted(g, key=lambda x: err[x[0]])
-    groups = (("PTAH and its members", (("reference", "PTAH"), *order(MEMBERS))), ("PTAH with fewer inputs", order(INPUTS)), ("Economic and statistical", order(REFERENCES)), ("Other methods", order(LEARNED)))
+    groups = (("FORCE-Col and its versions", (("reference", "FORCE-Col"), *order(MEMBERS))), ("FORCE-Col, fewer inputs", order(INPUTS)), ("Economic and statistical", order(REFERENCES)), ("Other methods", order(LEARNED)))
     f = plt.figure(figsize=(6.3, 7.5))
     a, b, c = f.add_axes([.285, .28, .26, .68]), f.add_axes([.58, .28, .41, .68]), f.add_axes([.285, .055, .46, .13])
     y, ticks = 0, []
@@ -118,8 +118,8 @@ def errors(s):
         x.set_ylim(y - .3, -.7); x.grid(axis="x", color=GRID, lw=.5); x.set_axisbelow(True); x.spines[["top", "right", "left"]].set_visible(False); x.tick_params(axis="y", length=0)
     a.set_yticks(*zip(*ticks)); b.set_yticks([]); a.set_xlim(.9, 1.56); b.set_xlim(-.17, .92)
     a.axvline(err["reference"], color=BLUE, lw=.8, ls=":", zorder=0); b.axvline(0, color=INK, lw=.7)
-    a.set_xlabel("Mean absolute error (points)", labelpad=2); b.set_xlabel("Method minus PTAH (points)", labelpad=2)
-    a.set_title("(a) Unemployment, 47 quarters", fontsize=8.5, loc="left", x=-.12); b.set_title("(b) Difference with PTAH", fontsize=8.5, loc="left")
+    a.set_xlabel("Mean absolute error (points)", labelpad=2); b.set_xlabel("Method minus FORCE-Col (points)", labelpad=2)
+    a.set_title("(a) Unemployment, 47 quarters", fontsize=8.5, loc="left", x=-.12); b.set_title("(b) Difference with FORCE-Col", fontsize=8.5, loc="left")
     L = plt.Line2D
     b.legend(handles=[L([], [], color=BLUE, marker="o", ms=4.6, mec="white", lw=1.6, label="Two-sided 95% interval"), L([], [], color=ORANGE, marker="s", ms=4.6, mec="white", lw=1.6, label="Two one-sided 95% bounds"),
                       L([], [], color=INK, marker="D", mfc="white", ms=3.6, lw=0, label="Tested bound, 55 quarters")], frameon=False, fontsize=7.8, loc="upper right", bbox_to_anchor=(1.01, 1.0), handlelength=1.8)
@@ -130,7 +130,7 @@ def errors(s):
             assert r[e]["p"] == t["p"]
         c.plot([t["other bound"], t["bound"]], [i, i], color=BLUE, lw=1.6, solid_capstyle="round"); c.plot(t["mean"], i, "o", color=BLUE, ms=4.6, mec="white", mew=.6)
         c.text(1.02, i, f"$p$-value {holm:.4f} (Holm)" if holm < .01 else f"$p$-value {holm:.2f} (Holm)", transform=c.get_yaxis_transform(), va="center", fontsize=8) if e == "E1" else c.text(1.02, i, f"$p$-value {t['p']:.2f}", transform=c.get_yaxis_transform(), va="center", fontsize=8)
-    c.set_yticks(range(4), [f"{ahead.split()[0].capitalize()} ahead, {n} quarters" for _, _, n, ahead in rows]); c.set_ylim(3.6, -.6); c.set_xlim(-.05, .155); c.axvline(0, color=INK, lw=.7); c.axvline(.03, color=INK, lw=.9, ls=(0, (3, 2))); c.text(.033, -.35, "limit", fontsize=7.8, va="center")
+    c.set_yticks(range(4), [f"{ahead.split()[0].capitalize()} ahead, {n} quarters" for _, _, n, ahead in rows]); c.set_ylim(3.6, -.6); c.set_xlim(-.05, .19); c.axvline(0, color=INK, lw=.7); c.axvline(.03, color=INK, lw=.9, ls=(0, (3, 2))); c.text(.033, -.35, "limit", fontsize=7.8, va="center")
     c.grid(axis="x", color=GRID, lw=.5); c.set_axisbelow(True); c.spines[["top", "right", "left"]].set_visible(False); c.tick_params(axis="y", length=0)
     c.set_title("(c) Employment: error with the identity minus error without it", fontsize=8.5, loc="left", x=-.02); c.set_xlabel("Points, with two one-sided 95% bounds", labelpad=2)
     save(f, "forecast-error")
@@ -145,7 +145,7 @@ def table(panel, s, runs):
         less = m["E1, without the added series"].get(k, {}).get("unemployment")
         d = m["E1"]["difference of each method with PTAH"].get(k)
         rows[k] = [v["unemployment"], m["E1, 4 quarters"]["errors"][k]["unemployment"], m["E1, path"]["errors"][k]["unemployment"], *(spans[p]["E1"]["errors"][k]["unemployment"] for p in ("2013 to 2019", "2022 to 2026")), less, d and d["p, Holm"]]
-    sources, sena = np.load(runs / "sources.npz"), np.load(runs / "sena.npz")
+    sources, sena = np.load(runs / "sources.npz"), np.load(runs.parent / "real-2026-r2/sena.npz")
     extra = {k: K.coherent(panel, x.mean(1).mean(0)) for k, x in zip(sources["names"].tolist(), sources["changes"])}
     extra |= {"PTAH, SENA": K.coherent(panel, sena["changes"].mean(1).mean(0)), "PSANH network, SENA": K.coherent(panel, sena["network"].mean(0))}
     main = scored(panel); masks = (main, main & (panel.quarters < 2020 * 4), main & (panel.quarters >= 2022 * 4))
@@ -158,6 +158,8 @@ def table(panel, s, runs):
 
 if __name__ == "__main__":
     panel, s = read(panel_file), json.loads((runs / "scores.json").read_text())
+    if "SO3_EXAMPLES_ONLY" in os.environ:  # the figure of errors waits for the sources
+        print(json.dumps(examples(panel, np.load(runs / "forecasts.npz")["changes"], s), ensure_ascii=False)); sys.exit()
     errors(s)
     out = {"examples": examples(panel, np.load(runs / "forecasts.npz")["changes"], s), "table: 1 quarter, 4 quarters, path, 2013 to 2019, 2022 to 2026, fewer inputs, p Holm": table(panel, s, runs)}
     (outs[0] / "forecast-figures.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")

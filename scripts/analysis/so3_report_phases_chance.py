@@ -2,7 +2,7 @@
 import json, random
 from collections import Counter
 from pathlib import Path
-F = Path(__file__).resolve().parents[2] / "City-Margins/Results/real-2026-r2/restored/report-quotes.json"
+F = Path(__file__).resolve().parents[2] / "City-Margins/Results/real-2026-r3/restored/report-quotes.json"
 d = json.loads(F.read_text()); L, R = Counter(), Counter()
 for k, v in d["phases"].items():
     a, b = k.split(" / "); L[a] += v; R[b] += v

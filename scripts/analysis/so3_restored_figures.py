@@ -13,7 +13,7 @@ import numpy as np
 from matplotlib.lines import Line2D
 
 W = Path(__file__).resolve().parents[2]
-R = json.loads((W / "City-Margins/Results/real-2026-r2/restored/readings.json").read_text())
+R = json.loads((W / "City-Margins/Results/real-2026-r3/restored/readings.json").read_text())
 OUT = W / "output/supplement/figures"
 INK, SOFT, GRID, BLUE, ORANGE, GREEN, PURPLE = "#1f1f1e", "#8a8984", "#e6e5e0", "#2a78d6", "#eb6834", "#0f8a5f", "#8A62A8"
 plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5, "font.family": "serif",

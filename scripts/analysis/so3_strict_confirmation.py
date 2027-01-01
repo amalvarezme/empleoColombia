@@ -46,14 +46,14 @@ def reading(data, limit, first):
     return r
 
 
-real, none = collect(ROOT / "datasets/so3-city-panel/panel-2007-2026.csv", "real-2026-r2"), collect(sys.argv[1], "synthetic-v04/none")
+real, none = collect(ROOT / "datasets/so3-city-panel/panel-2007-2026.csv", "real-2026-r3"), collect(sys.argv[1], "synthetic-v04-r3/none")
 limit = np.quantile(np.abs(np.concatenate([r[1] for r in none[2]])), .95, axis=0)
 res = {f"{who}, {name}": reading(d, limit, first) for who, d in (("cities", real), ("without signal", none)) for name, first in (("four groups as planned", R.SURVEY), ("any group", 0))}
-(RES / "real-2026-r2/restored/strict-confirmation.json").write_text(json.dumps({"status": "exploration after the results, no verdict", "limits by group and margin": limit.tolist(), "readings": res}, indent=1))
+(RES / "real-2026-r3/restored/strict-confirmation.json").write_text(json.dumps({"status": "exploration after the results, no verdict", "limits by group and margin": limit.tolist(), "readings": res}, indent=1))
 # Check of scale: the two panels may differ in how much their margins move, so the limit is also scaled by the spread of the observed movements.
 spread = [np.concatenate([r[4] for r in d[2]]).std(0) for d in (real, none)]; scaled = limit * spread[0] / spread[1]
 for name, first in (("four groups as planned", R.SURVEY), ("any group", 0)): res[f"cities, {name}, limit scaled by spread"] = reading(real, scaled, first)
-out = json.loads((RES / "real-2026-r2/restored/strict-confirmation.json").read_text()); out["spread of the observed movement, cities and without signal"] = [s.tolist() for s in spread]
+out = json.loads((RES / "real-2026-r3/restored/strict-confirmation.json").read_text()); out["spread of the observed movement, cities and without signal"] = [s.tolist() for s in spread]
 def by_margin(rows, first):
     c = np.stack([np.take_along_axis(r[2] & (np.abs(r[1]) > limit), np.abs(r[1][:, first:]).argmax(1)[:, None] + first, 1)[:, 0] for r in rows]); return c.mean((0, 1)).tolist()
 def by_year(d):
@@ -63,7 +63,7 @@ def by_year(d):
     return {k: round(float(np.mean(v)), 3) for k, v in y.items()}
 out["confirmed by margin, four groups"] = {"cities": by_margin(real[2], R.SURVEY), "without signal": by_margin(none[2], R.SURVEY)}; out["confirmed by margin, any group"] = {"cities": by_margin(real[2], 0), "without signal": by_margin(none[2], 0)}
 out["confirmed by year, four groups"] = {"cities": by_year(real), "without signal": by_year(none)}; out["readings"] = res
-(RES / "real-2026-r2/restored/strict-confirmation.json").write_text(json.dumps(out, indent=1)); print({k: v for k, v in out.items() if k.startswith(("spread", "confirmed"))})
+(RES / "real-2026-r3/restored/strict-confirmation.json").write_text(json.dumps(out, indent=1)); print({k: v for k, v in out.items() if k.startswith(("spread", "confirmed"))})
 print(limit.round(3).tolist())
 for k, v in res.items():
     print(f"{k:42s} strict={100 * v['confirmed by the strict rule']:.1f}% n={v['cases']}", {a: round(100 * b, 1) for a, b in v["share"].items()}, [(round(100 * v['against ' + a]['mean'], 1), round(100 * v['against ' + a]['low'], 1), round(v['against ' + a]['p'], 3)) for a in KEYS[1:]])

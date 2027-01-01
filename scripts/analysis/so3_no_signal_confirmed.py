@@ -8,7 +8,7 @@ from City_Margins import reasons as R
 from City_Margins_Benchmark import score as Q
 
 root = "City-Margins/Results/"
-for name, csv_, folder in (("without signal", sys.argv[1], "synthetic-v04/none"), ("planted signals", sys.argv[2], "synthetic-v04/signal"), ("cities", "datasets/so3-city-panel/panel-2007-2026.csv", "real-2026-r2")):
+for name, csv_, folder in (("without signal", sys.argv[1], "synthetic-v04-r3/none"), ("planted signals", sys.argv[2], "synthetic-v04-r3/signal"), ("cities", "datasets/so3-city-panel/panel-2007-2026.csv", "real-2026-r3")):
     panel, z = Q.read(csv_), np.load(root + folder + "/reasons.npz")
     print(name, panel.label(0), panel.label(len(panel.quarters) - 1))
     for span, mask in (("47", Q.scored(panel)), ("55", panel.quarters >= 2013 * 4)):

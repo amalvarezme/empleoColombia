@@ -6,7 +6,7 @@ import json
 import numpy as np
 from City_Margins_Benchmark import score as Q
 
-W = "City-Margins/Results/real-2026-r2/"
+W = "City-Margins/Results/real-2026-r3/"
 p, Z = Q.read("datasets/so3-city-panel/panel-2007-2026.csv"), np.load(W + "reasons.npz")
 main, u = Q.scored(p), p.rates[0]
 rows = {"main span": [], "with 2020 and 2021": []}

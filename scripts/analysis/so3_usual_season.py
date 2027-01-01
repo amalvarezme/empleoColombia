@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from City_Margins_Benchmark import readings as Z
 
-F = ROOT / "City-Margins/Results/real-2026-r2"
+F = ROOT / "City-Margins/Results/real-2026-r3"
 stored = json.loads((F / "readings/readings.json").read_text())
 panel = Z.until(Z.read(ROOT / "datasets/so3-city-panel/panel-2007-2026.csv"), stored["last quarter"])
 forecasts = Z.versions(panel, np.load(F / "forecasts.npz")["changes"])["reference"]

@@ -14,7 +14,7 @@ from City_Margins_Benchmark import score as B
 from City_Margins_Benchmark.score import linear_panel, statistical
 from so3_baselines.panel import read, scored
 warnings.simplefilter("ignore")
-R = Path(__file__).resolve().parents[2]; RES = R / "City-Margins/Results/real-2026-r2"
+R = Path(__file__).resolve().parents[2]; RES = R / "City-Margins/Results/real-2026-r3"
 panel = read(R / "datasets/so3-city-panel/panel-2007-2026.csv"); mask = scored(panel); Q = panel.quarters; n, m = len(Q), len(panel.cities)
 U, E, P = B.U, B.E, B.P; e, p, u = panel.rates[E], panel.rates[P], panel.rates[U]
 V = B.versions(panel, np.load(RES / "forecasts.npz")["changes"])

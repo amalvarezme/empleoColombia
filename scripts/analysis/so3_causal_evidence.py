@@ -4,8 +4,8 @@ The statistic, the exposure, the controls, the d-separation and the contrast of 
 imported; nothing of them is written again. Each analysis says whether it was planned (line of
 proposal r11 or protocol v09) or added now.
 
-Usage: python so3_causal_evidence.py        writes Results/real-2026-r2/causal/*.json and output/supplement/causal/*.tex
-It reads Results/real-2026-r2/causal/city-year-survey.csv (so3_public_employment.py)."""
+Usage: python so3_causal_evidence.py        writes Results/real-2026-r3/causal/*.json and output/supplement/causal/*.tex
+It reads Results/real-2026-r3/causal/city-year-survey.csv (so3_public_employment.py)."""
 import json
 import sys
 from pathlib import Path
@@ -19,7 +19,7 @@ from City_Margins import effects as E  # noqa: E402
 from so3_baselines.panel import read  # noqa: E402
 
 RESULTS = ROOT / "City-Margins/Results"
-OUT, TEX = RESULTS / "real-2026-r2/causal", ROOT / "output/supplement/causal"
+OUT, TEX = RESULTS / "real-2026-r3/causal", ROOT / "output/supplement/causal"
 CACHE = Path.home() / ".cache/so3-sources"
 R11 = "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r11.md"
 V09 = "experiments/experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v09.md"
@@ -356,8 +356,8 @@ def main():
 
     # item 6
     e4 = json.loads((RESULTS / "real-2026-r2/documents/e4.json").read_text())["causes"]
-    wage = json.loads((RESULTS / "real-2026-r2/wage/effect.json").read_text())["main"]
-    nxt = json.loads((RESULTS / "real-2026-r2/wage/check.json").read_text())["rise of the following year"]
+    wage = json.loads((RESULTS / "real-2026-r3/wage/effect.json").read_text())["main"]
+    nxt = json.loads((RESULTS / "real-2026-r3/wage/check.json").read_text())["rise of the following year"]
     reports = lambda n: {"passages": e4["passages"], "name a cause": e4["name a cause"], "coded as this cause": n,
                          "note": "coded by three language models; the reading by a person is pending; a report quotes the same survey"}
     persons = "missing: no division by persons was made before and after this shock"
@@ -428,7 +428,7 @@ def main():
     table("evidence-cards.tex", "@{}" + P(1.55) + P(1.55) + P(1.4) + P(0.82) + P(1.05) + P(1.8) + P(1.6) + "@{}",
           ["Shock, margin", "Estimate [95\\%]", "Checks", "Law", "Reports", "Studies", "Grade"], body,
           "Evidence of several kinds for each shock and margin, with its grade.",
-          "Reports: passages of city reports coded with this cause, of 211; one of the authors confirmed 19 of the 21 that name a cause. No division by persons was made for any shock. "
+          "Reports: passages of city reports coded with this cause, of 211; one of the authors confirmed 19 of the 21 that name a cause. Groups of persons are read apart, beside the payroll cut and the minimum wage (Table~\\ref{sup:tab:persons-beside-effects}). "
           "Grade by the rule fixed beforehand for the payroll cut and extended to the minimum wage once its estimate was known; open is any case that no other grade covers, and it is not a finding of no effect.")
 
     # item 7
@@ -440,7 +440,7 @@ def main():
         "arrows": [{"series": s, "margin": m, "sign on the rate": E.ARROWS[s][m == "participation"], "sign on the unemployment margin": E.sigma(s, m)}
                    for s, m in SIGNED],
         "series without sign or arrow": [s for s in E.ARROWS if not any(s == a for a, _ in SIGNED)],
-        "already read": "permits_growth, employment (Results/real-2026-r2/contrast-permits.json)"})
+        "already read": "permits_growth, employment (Results/real-2026-r3/contrast-permits.json)"})
 
 
 if __name__ == "__main__":

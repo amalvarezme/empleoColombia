@@ -7,7 +7,7 @@ import csv, itertools
 from pathlib import Path
 import numpy as np
 W = Path(__file__).resolve().parents[2]
-Z = np.load(W / "City-Margins/Results/real-2026-r2/reasons.npz")
+Z = np.load(W / "City-Margins/Results/real-2026-r3/reasons.npz")
 rows = list(csv.DictReader(open(W / "datasets/so3-city-panel/panel-2007-2026.csv")))
 cities, quarters = list(dict.fromkeys(r["city"] for r in rows)), list(dict.fromkeys(r["quarter"] for r in rows))
 state = {(r["city"], r["quarter"]): (float(r["employment"]), float(r["participation"])) for r in rows}

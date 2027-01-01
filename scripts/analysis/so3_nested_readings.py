@@ -48,7 +48,7 @@ def per_margin(v):
     return dict(zip(MARGINS, np.asarray(v).tolist()))
 
 
-def main(results=RESULTS / "real-2026-r2", null=RESULTS / "synthetic-v04/none", out=None, tex=None):
+def main(results=RESULTS / "real-2026-r3", null=RESULTS / "synthetic-v04-r3/none", out=None, tex=None):
     out, tex = Path(out or Path(results) / "restored"), Path(tex or ROOT / "output/supplement/tables")
     panel, got, zero = read(ROOT / "datasets/so3-city-panel/panel-2007-2026.csv"), load(results), load(null)
     assert got["cities"] == list(panel.cities)
@@ -78,7 +78,7 @@ def main(results=RESULTS / "real-2026-r2", null=RESULTS / "synthetic-v04/none", 
     # 3. minimum wage apart from informality, and beside its effect
     delta, w, n = deltas(panel, got), series.index("relative_minimum_wage"), series.index("informality")
     a, b = phi[:, :, w], phi[:, :, n]
-    effect = json.loads((Path(RESULTS) / "real-2026-r2/wage/effect.json").read_text())["main"]
+    effect = json.loads((Path(RESULTS) / "real-2026-r3/wage/effect.json").read_text())["main"]
     years = panel.quarters[np.array(got["origins"])] // 4
     sign = np.sign(a) * np.sign(delta[:, :, w])[..., None]
     wage = {"mean size, points": per_margin(np.abs(a).mean((0, 1))), "informality, mean size": per_margin(np.abs(b).mean((0, 1))),
@@ -101,6 +101,9 @@ def main(results=RESULTS / "real-2026-r2", null=RESULTS / "synthetic-v04/none", 
     for s, m in SIGNED:
         use = strong[:, :, at[s], MARGINS.index(m)]
         graph["cards"][f"{s}, {m}"]["quarters"] = int(use.any(1).sum())
+    free = [i for i, s in enumerate(names) if s not in ("activity_growth", "department_growth", "expected_growth")]  # the forecaster imposes the sign of these three
+    six = agreement(phi[:, :, keep][:, :, free], sure[:, :, keep][:, :, free], delta[:, :, keep][:, :, free], np.nan_to_num(limit[keep][free], nan=np.inf), [names[i] for i in free])
+    graph["without the growth arrows"] = {"A": six["A"], "p": six["p"], "arrows": len(six["cards"]), "agree": sum(c["reading"] == "agrees" for c in six["cards"].values())}
     graph["limits scaled"] = {str(k): {x: v for x, v in agreement(phi[:, :, keep], sure[:, :, keep], delta[:, :, keep], np.nan_to_num(k * limit[keep], nan=np.inf), names).items() if x in ("A", "p")} | {
         "agree": sum(c["reading"] == "agrees" for c in agreement(phi[:, :, keep], sure[:, :, keep], delta[:, :, keep], np.nan_to_num(k * limit[keep], nan=np.inf), names)["cards"].values())} for k in (0, .5, 1.5, 2)}
     graph["not in the panel without signal"] = [s for s in names if s not in zero["series"]]

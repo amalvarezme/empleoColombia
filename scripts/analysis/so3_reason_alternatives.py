@@ -13,10 +13,10 @@ from City_Margins_Benchmark import score as B
 from so3_baselines.panel import read, scored
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "City-Margins/Results/real-2026-r2"
+OUT = ROOT / "City-Margins/Results/real-2026-r3"
 NULL = len(sys.argv) > 1  # path of the synthetic panel without signal: how much of each reading is mechanical
 panel = read(sys.argv[1] if NULL else ROOT / "datasets/so3-city-panel/panel-2007-2026.csv")
-mask, z = scored(panel), np.load((OUT.parent / "synthetic-v04/none" if NULL else OUT) / "reasons.npz")
+mask, z = scored(panel), np.load((OUT.parent / "synthetic-v04-r3/none" if NULL else OUT) / "reasons.npz")
 KEYS = ("divided", "undivided", "one reason, opposite sign", "forecast margin")
 
 

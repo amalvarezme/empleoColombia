@@ -17,14 +17,14 @@ from City_Margins_Benchmark import inference as T
 from City_Margins_Benchmark import score as B
 from so3_baselines.panel import read, scored
 warnings.simplefilter("ignore")
-R = Path(__file__).resolve().parents[2]; RES = R / "City-Margins/Results/real-2026-r2"
+R = Path(__file__).resolve().parents[2]; RES = R / "City-Margins/Results/real-2026-r3"
 panel = read(R / "datasets/so3-city-panel/panel-2007-2026.csv"); mask = scored(panel); Q = panel.quarters; n, m = len(Q), len(panel.cities)
 V = B.versions(panel, np.load(RES / "forecasts.npz")["changes"]); U, E, P = B.U, B.E, B.P; e, p, u = panel.rates[E], panel.rates[P], panel.rates[U]
 out = {"status": "exploration after the results, no verdict"}
 
 # 1. pairs
 i, j = np.triu_indices(m, 1)
-Z = np.load(RES / "reasons.npz")
+Z = np.load(RES / "reasons.npz") if (RES / "reasons.npz").exists() else None  # the readings of the separate training wait for it
 def pairs(least, reasons=False):  # `reasons`: the separate training of the reasons, whose pairs the article counts
     # The second training was added after the first reading of the results, because the count of the article comes from it.
     d = {k: np.full((n, len(i)), np.nan) for k in ("separated", "not separated")}; both = []; right = []
@@ -42,7 +42,7 @@ def pairs(least, reasons=False):  # `reasons`: the separate training of the reas
     return {"pairs": {k: int((~np.isnan(v)).sum()) for k, v in d.items()}, "observed margins differ": {k: float(np.nanmean(v)) for k, v in d.items()}, "difference by year": float(g.mean()), "low": float(T.bound(g, "greater")), "p": float(T.p_value(g, 0., "greater")),
             "years": len(g), "both cities right": float(np.concatenate(both).mean()), "both cities wrong": float(np.concatenate(right).mean())}
 out["pairs"] = {"all movements": pairs(0.), "both observed movements of one point or more": pairs(1.),
-                "all movements, training of the reasons": pairs(0., True), "one point or more, training of the reasons": pairs(1., True)}
+                **({"all movements, training of the reasons": pairs(0., True), "one point or more, training of the reasons": pairs(1., True)} if Z is not None else {})}
 
 # 2. identity against the free version
 a, f = V["reference"], V["free"]; other = []; gap = []; wide = []; hit = {k: np.full((n, m), np.nan) for k in ("coherent", "free")}

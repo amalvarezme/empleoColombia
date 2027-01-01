@@ -39,7 +39,7 @@ def load(folder):
     return at, lambda k: np.stack([d[f"{o} {k}"].mean(1) if k == "set_values" else d[f"{o} {k}"] for o in at]).astype(float)  # the sets, over the past origins
 
 
-for folder in ("synthetic/none", "synthetic-v04/signal", "real-2012"):
+for folder in ("synthetic/none", "synthetic-v04-r3/signal", "real-2012"):
     at, get = load(folder)
     phi, ok = get("phi")[:, 0], get("confirmed")[:, 0].astype(bool)  # origin, city, block, margin
     outside = slice(R.HISTORIES if folder == "synthetic/none" else R.SURVEY, None)  # that run is of protocol v02, whose blocks after the labor history are all outside the survey

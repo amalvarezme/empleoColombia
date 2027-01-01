@@ -1,7 +1,7 @@
 """Readings of the plan of the study that were calculated, or follow from stored forecasts, and are not in the article.
 
 Run from the workspace: python scripts/analysis/so3_restored_readings.py
-Writes City-Margins/Results/real-2026-r2/restored/readings.json and the LaTeX tables of output/supplement/tables/. Nothing is trained.
+Writes City-Margins/Results/real-2026-r3/restored/readings.json and the LaTeX tables of output/supplement/tables/. Nothing is trained.
 No verdict and no test is added: a test appears only where the protocol made it one. Code of the study is imported, never written again:
 score.py, scores.py, readings.py and people.py of `src`."""
 import os
@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 W = Path(__file__).resolve().parents[2]
-RUNS = W / "City-Margins/Results/real-2026-r2"
+RUNS = W / "City-Margins/Results/real-2026-r3"
 OUT, TABLES = RUNS / "restored", W / "output/supplement/tables"
 PANEL = W / "datasets/so3-city-panel/panel-2007-2026.csv"
 CACHE, LOGS = Path.home() / ".cache/so3-sources", Path.home() / ".cache/so3-runs"
@@ -412,7 +412,7 @@ def tables(r):
                          short.get(b["method"], b["method"]), num(b["points"]), num(1000 * b["persons, thousands"], 0)]))
     table("errors-by-city", "Error of the unemployment rate one quarter ahead by city.",
           "Mean absolute error over the 47 scored quarters. Persons: error in points times the labor force of the quarter over 100. Fewer inputs: without production, relative inflation, expected growth, local structure and enrolment at SENA. Best reference: the lowest of the eight economic and statistical references in that city, chosen after seeing the errors, without a test.",
-          "lccclcc", [row(["", "\\multicolumn{2}{c}{PTAH}", "Fewer inputs", "\\multicolumn{3}{c}{Best reference}"]), "\\cmidrule(lr){2-3}\\cmidrule(lr){5-7}",
+          "lccclcc", [row(["", "\\multicolumn{2}{c}{FORCE-Col}", "Fewer inputs", "\\multicolumn{3}{c}{Best reference}"]), "\\cmidrule(lr){2-3}\\cmidrule(lr){5-7}",
                       row(["City", "Points", "Persons", "Points", "Method", "Points", "Persons"])], body, 4)
 
     h = r["hypotheses by region and period"]

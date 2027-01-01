@@ -30,4 +30,4 @@ for r in sorted(set(reg.values())):
 for o in out: print(json.dumps(o, ensure_ascii=False))
 p = D.phases(st, moved); same = sum(v for k, v in p.items() if k.split(" / ")[0] == k.split(" / ")[1]); print("phases", sum(p.values()), "same", same)
 f = {(a, b): "" for a in "rf" for b in "rf"}
-json.dump({"quotes": out, "phases": p, "phases, cases": sum(p.values()), "phases, same pair": same}, open(R / "City-Margins/Results/real-2026-r2/restored/report-quotes.json", "w"), ensure_ascii=False, indent=1)
+json.dump({"quotes": out, "phases": p, "phases, cases": sum(p.values()), "phases, same pair": same}, open(R / "City-Margins/Results/real-2026-r3/restored/report-quotes.json", "w"), ensure_ascii=False, indent=1)
