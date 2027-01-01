@@ -29,6 +29,7 @@ Other parts need more packages: `matplotlib` for the figures, `openpyxl` to buil
 | `datasets/so3-city-panel` | Program that builds the panel from the public files, and its dictionary |
 | `datasets/so3-toy-panel*` | Synthetic panels and the programs that make them |
 | `scripts/analysis` | Readings, tables and figures of the article and the supplement |
+| `supplement-tables` | Further result tables and figures that the supplement names, summaries only |
 | `tests` | Tests of the code |
 
 ## What is not here
