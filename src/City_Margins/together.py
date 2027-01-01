@@ -62,12 +62,16 @@ class Group:
         self.live, (self.learner, self.reader) = list(range(len(nets))), (mode(nets[0], k) for k in (True, False))
 
     def step(self, loss, *data):
-        """One step. `loss(net, *data of one network)` gives a loss and the weight behind it; a network without weight does not move."""
+        """One step. `loss(net, *data of one network)` gives what is lowered, and the loss to report with the weight behind it, or only that weight
+        when both losses are the same. `net.still` is the same network without dropout. A network without weight does not move."""
         def one(values, fixed, *d):
-            return loss(lambda *a, **k: functional_call(self.learner, (values, fixed), a, k), *d)
+            net, still = (lambda *a, _design=design, **k: functional_call(_design, (values, fixed), a, k) for design in (self.learner, self.reader))
+            net.still = still
+            return loss(net, *d)
 
         with in_parts():
-            g, (value, weight) = vmap(grad_and_value(one, has_aux=True), randomness="different")(self.values, self.fixed, *data)
+            g, (value, aux) = vmap(grad_and_value(one, has_aux=True), randomness="different")(self.values, self.fixed, *data)
+        value, weight = aux if isinstance(aux, tuple) else (value, aux)
         ok = weight > 0
         self.steps += ok
         size = torch.sqrt(sum(v.flatten(1).square().sum(1) for v in g.values()))

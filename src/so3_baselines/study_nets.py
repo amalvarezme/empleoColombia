@@ -299,7 +299,7 @@ class Mixer(nn.Module):
 def change(panel, last, origins, rate, kind, starts):
     """Change [origin, city, horizon] of one method fitted with the quarters up to `last`."""
     if kind == "TSMixer":
-        model = F.fit(panel, last, rate, starts, members=("attention",), build=Mixer)["attention"]
+        model = F.fit(panel, last, rate, starts, members=("attention",), build=Mixer, signs=False)["attention"]
         out = model(F.cases(panel, origins))
     else:
         out = Network(panel, last, rate, kind, starts)(S.samples(panel, origins, rate))
@@ -309,7 +309,7 @@ def change(panel, last, origins, rate, kind, starts):
 def changes(panel, last, origins, rate, kind, starts, device):
     """Changes [network, origin, city, horizon] of the same method, with all its networks trained together."""
     if kind == "TSMixer":
-        model = F.fit(panel, last, rate, starts, members=("attention",), build=Mixer, device=device)["attention"]
+        model = F.fit(panel, last, rate, starts, members=("attention",), build=Mixer, device=device, signs=False)["attention"]
         out = [model.only([k])(F.cases(panel, origins)) for k in range(len(starts))]
     else:
         model = Network(panel, last, rate, kind, starts, device)

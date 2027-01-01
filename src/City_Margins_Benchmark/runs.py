@@ -57,24 +57,26 @@ def card(device, k):
     return f"cuda:{k % torch.cuda.device_count()}" if device == "cuda" and torch.cuda.device_count() > 1 else device
 
 
-def refit(panel, last, origins, rate, member, repetition):
+def refit(panel, last, origins, rate, member, repetition, signs=True):
     start = time.perf_counter()
-    model = F.fit(panel, last, rate, F.seeds(repetition), members=(member,))[member]
+    model = F.fit(panel, last, rate, F.seeds(repetition), members=(member,), signs=signs)[member]
     out = model(F.cases(panel, origins)).reshape(len(origins), -1, F.H)
     return out, getattr(model, "curves", None), time.perf_counter() - start
 
 
-def refit_many(panels, last, origins, rate, repetitions, device):
+def refit_many(panels, last, origins, rate, repetitions, device, signs=True):
     """The network member of each panel, all the repetitions trained together: [panel][repetition] of what `refit` gives."""
     start, seeds = time.perf_counter(), [s for k in range(repetitions) for s in F.seeds(k)]
-    models = F.fit_alone(panels, last, rate, seeds, device) if len(panels) > 1 else [F.fit(panels[0], last, rate, seeds, members=("attention",), device=device)["attention"]]
+    models = F.fit_alone(panels, last, rate, seeds, device, signs) if len(panels) > 1 else [F.fit(panels[0], last, rate, seeds, members=("attention",), device=device, signs=signs)["attention"]]
     out = [[(m.only(range(3 * k, 3 * k + 3))(F.cases(p, origins)).reshape(len(origins), -1, F.H), m.curves[3 * k:3 * k + 3]) for k in range(repetitions)] for p, m in zip(panels, models)]
     each = (time.perf_counter() - start) / (len(panels) * repetitions)
     return [[(*v, each) for v in one] for one in out]
 
 
-def forecasts(panel, first_year, repetitions, workers, by_city=1, rates=range(3), device=None):
-    """Changes [member, repetition, rate, origin, city, horizon]. The trees have no random part, so all their repetitions are equal."""
+def forecasts(panel, first_year, repetitions, workers, by_city=1, rates=range(3), device=None, signs=True):
+    """Changes [member, repetition, rate, origin, city, horizon]. The trees have no random part, so all their repetitions are equal.
+
+    `signs=False` leaves the sign of growth free."""
     plan, n = refits(panel, first_year), len(panel.cities)
     alone = [one_city(panel, c) for c in range(n)] if by_city else []
     single = MEMBERS if device is None else ("trees",)
@@ -82,8 +84,8 @@ def forecasts(panel, first_year, repetitions, workers, by_city=1, rates=range(3)
     jobs += [(c, s, o, r, m, k) for c in range(len(alone)) for s, o in plan for r in rates for m in single for k in range(by_city if m == "attention" else 1)]
     jobs.sort(key=lambda j: -j[1])  # the longest trainings first
     joint = [] if device is None else sorted(((c, s, o, r) for c in (False, True)[:1 + bool(alone)] for s, o in plan for r in rates), key=lambda j: -j[1])
-    tasks = [delayed(refit_many)(alone if c else [panel], s, o, r, by_city if c else repetitions, card(device, i)) for i, (c, s, o, r) in enumerate(joint)]
-    got = Parallel(workers)(tasks + [delayed(refit)(panel if j[0] is None else alone[j[0]], *j[1:]) for j in jobs])
+    tasks = [delayed(refit_many)(alone if c else [panel], s, o, r, by_city if c else repetitions, card(device, i), signs) for i, (c, s, o, r) in enumerate(joint)]
+    got = Parallel(workers)(tasks + [delayed(refit)(panel if j[0] is None else alone[j[0]], *j[1:], signs) for j in jobs])
     done = list(zip(jobs, got[len(joint):]))
     for (c, s, o, r), v in zip(joint, got):
         done += [((i if c else None, s, o, r, "attention", k), x) for i, one in enumerate(v) for k, x in enumerate(one)]

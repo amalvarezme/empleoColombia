@@ -50,3 +50,15 @@ def test_a_run_leaves_its_results_and_not_the_panel(session, monkeypatch):
     assert np.load("methods.npz")["changes"].shape[:3] == (len(runs.METHODS), 1, 3)
     with pytest.raises(SystemExit, match="exists"):
         remote.run("methods", "signal.csv", HASH, device="cpu", **options)
+
+
+def test_controls_go_to_their_own_folders(session, monkeypatch):
+    monkeypatch.setattr(F, "EPOCHS", 3)
+    panels = {name: {"sha256": hashlib.sha256((TOY / name).read_bytes()).hexdigest(), "repetitions": 1} for name in ("none.csv", "signal.csv")}
+    got = remote.controls(panels, device="cpu", last_quarter="2013Q2", workers=1)
+    assert sorted(p.name for p in session.iterdir()) == ["none", "shard.json", "signal"]
+    for name in ("none", "signal"):
+        assert got[f"{name}.csv"]["panel"] == f"{name}.csv"
+        assert any(k.endswith(" phi") for k in np.load(session / name / "reasons.npz"))
+    with pytest.raises(SystemExit, match="hash"):
+        remote.controls({"none.csv": {"sha256": "0" * 64, "repetitions": 1}}, device="cpu")

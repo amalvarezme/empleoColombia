@@ -90,7 +90,7 @@ def spoiled(panel, quarters):
 def test_no_forecast_uses_later_quarters(signal, monkeypatch, device):
     """The members of a refit are the same when every later quarter changes, and are not when an earlier one does."""
     fit, c = short(signal, monkeypatch), F.cases(signal, [27])
-    a, b, z = (fit(q, device=device) for q in (signal, spoiled(signal, slice(28, None)), spoiled(signal, slice(20, 22))))
+    a, b, z = (fit(q, device=device, signs=device is None) for q in (signal, spoiled(signal, slice(28, None)), spoiled(signal, slice(20, 22))))
     for m in a:
         assert np.array_equal(a[m](c), b[m](c)) and not np.allclose(a[m](c), z[m](c))
 
@@ -102,7 +102,7 @@ def test_left_out_outcomes_do_not_reach_the_fit(signal, monkeypatch, device):
     gone = {(o, h) for o, h in zip(*np.nonzero(np.isnan(y[:, 0])))}
     assert {(o + 7, h + 1) for o, h in gone if o + 7 + h + 1 <= 27} == {(r, h) for r in (15, 19) for h in range(1, 5)} | {(r + 1 - h, h) for r in (15, 19) for h in range(1, 5)}
     fit, c = short(signal, monkeypatch), F.cases(signal, [27])
-    a, b = fit(signal, device=device), fit(signal, left_out=(15, 19), device=device)
+    a, b = fit(signal, device=device, signs=device is None), fit(signal, left_out=(15, 19), device=device, signs=device is None)
     assert all(not np.allclose(a[m](c), b[m](c)) for m in a)
 
 

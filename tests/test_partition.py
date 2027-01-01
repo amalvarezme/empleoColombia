@@ -46,9 +46,9 @@ def test_choice_of_epochs_is_cut_by_origin_too(signal, monkeypatch):
     """The inner training ends at the first validation origin, and validation ends at the last quarter of the refit."""
     seen, train = [], F.train
 
-    def spy(rate, seed, c, y, w, n, regions, epochs, valid=None, build=F.Net, own=None):
+    def spy(rate, seed, c, y, w, n, regions, epochs, valid=None, build=F.Net, own=None, signs=None):
         seen.append((c, y, w, valid, own))
-        return train(rate, seed, c, y, w, n, regions, 3, valid, build, own)
+        return train(rate, seed, c, y, w, n, regions, 3, valid, build, own, signs)
 
     monkeypatch.setattr(F, "train", spy)
     last = BLOCK[0]

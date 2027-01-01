@@ -1,6 +1,8 @@
 # FORCE-Col
 
-Code of *Explainable Forecasting of Unemployment in Colombian Cities*: coherent forecasts of unemployment, employment and participation in 23 cities, reasons divided by margin, the reading of city reports by three language models, and contrasts of dated shocks.
+Code of *Explainable Forecasting of Unemployment in Colombian Cities*: a constrained forecaster of unemployment, employment and participation in 23 cities, its reasons divided by margin, their agreement with city reports read by three language models, and contrasts of dated shocks under a causal graph.
+
+The forecaster keeps two constraints: the three rates always satisfy their accounting identity, and slower growth does not lower the forecast of unemployment (`GROWTH` and `SIGN` in `src/City_Margins/forecaster.py`; the networks learn the second through a penalty, so small departures can remain). Forecasts made before the data are published are in the [releases](https://github.com/amalvarezme/empleoColombia/releases).
 
 The article is a draft and has not been peer reviewed: [article](https://amalvarezme.github.io/empleoColombia/paper.pdf), [supplement](https://amalvarezme.github.io/empleoColombia/supplement.pdf).
 
@@ -21,7 +23,7 @@ Other parts need more packages: `matplotlib` for the figures, `openpyxl` to buil
 
 | Folder | Content |
 |---|---|
-| `src/City_Margins` | Identity of the three rates, forecaster, margins, reasons, scores, and contrasts of the shocks |
+| `src/City_Margins` | Identity of the three rates, constrained forecaster, margins, reasons, scores, and contrasts of the shocks |
 | `src/City_Margins_Benchmark` | Runs of the study, comparison with pretrained models, city reports, survey of persons, regions |
 | `src/so3_baselines` | Comparison methods; their origin and license are in `REPLICATION.md` |
 | `datasets/so3-city-panel` | Program that builds the panel from the public files, and its dictionary |
@@ -45,7 +47,7 @@ To build the panel, download these files and run `datasets/so3-city-panel/make_p
 | Banco de la República | Policy interest rate |
 | International Monetary Fund | World Economic Outlook, past releases |
 
-The annexes of DANE change with each release, so a new download may not give the same figures. Some scripts also need files that are not public here: `so3_local_biplot.py` and `so3_fig_biplot.py` import `ulbiplot.py` from an earlier study of the authors, and `so3_causal_evidence.py` checks its quotes against local copies of the cited papers.
+The annexes of DANE change with each release, so a new download may not give the same figures. In the scripts, `real-2026-r3` is the folder of results of the constrained forecaster and `real-2026-r2` that of the version without the sign of growth; `so3_signed_*.py` make and check the first. Some scripts also need files that are not public here: `so3_local_biplot.py` and `so3_fig_biplot.py` import `ulbiplot.py` from an earlier study of the authors, and `so3_causal_evidence.py` checks its quotes against local copies of the cited papers.
 
 ## License
 

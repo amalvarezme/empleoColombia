@@ -10,6 +10,8 @@ What changes for this panel:
 - the break flags also reach the transformer, because Eq. (2) gives the context to both members;
 - the networks can be trained together (`together.py`), with the same steps and settings;
 - the quarters of 2020 and 2021 have a lower weight as targets;
+- the sign of growth is imposed: with lower activity, departmental production or expected growth and everything else equal,
+  forecast unemployment does not fall and forecast participation does not rise, so employment does not rise either;
 - an input that starts late is missing for the trees and hidden for the network, as the series hidden in training."""
 from copy import copy
 from dataclasses import dataclass, fields
@@ -26,18 +28,28 @@ __provenance__ = {
     "revision": "research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r09.md",
     "sections": ["Forecaster"],
     "equations": ["2"],
-    "invariants": ["members_are_averaged_before_identity", "no_forecast_uses_later_quarters", "left_out_outcomes_do_not_reach_the_fit"],
+    "invariants": ["growth_keeps_its_sign", "members_are_averaged_before_identity", "no_forecast_uses_later_quarters", "left_out_outcomes_do_not_reach_the_fit"],
 }
 
 U, E, P = (RATES.index(k) for k in ("unemployment", "employment", "participation"))
 H, WIDTH, EPOCHS, HIDDEN = len(HORIZONS), 32, 150, .15
 TREES = {"loss": "absolute_error", "max_iter": 200, "learning_rate": .05, "max_leaf_nodes": 8, "min_samples_leaf": 20,
          "l2_regularization": 1, "random_state": 0, "early_stopping": False}
+GROWTH = ("activity_growth", "department_growth", "expected_growth")
+SIGN = {U: -1, E: 1, P: 1}  # of the change of each rate when growth is higher
+PENALTY, CHECKED = 5., 64  # weight of the changes of the wrong sign, and cases of each batch where they are read
+START, MOVE = 3., 4.  # points: growth is first lowered by up to START in half of those cases, and then by up to MOVE
 
 
 def seeds(repetition):
     """Starts of the three networks of a repetition, 0 to 4."""
     return tuple(k + repetition for k in (1701, 1711, 1721))
+
+
+def signed(names, rate):
+    """(positions of the growth series among the inputs, sign of the rate), or None if the inputs have none of them."""
+    at = [k for k, name in enumerate(names) if name in GROWTH]
+    return (at, SIGN[rate]) if at else None
 
 
 @dataclass(frozen=True)
@@ -121,18 +133,23 @@ def city_size(c, y, n):
 class Trees:
     """g^tree: one model for each horizon."""
 
-    def __init__(self, c, y, w, n, regions, own=None):
+    def __init__(self, c, y, w, n, regions, own=None, signs=None):
         self.scale, self.size, self.regions, self.models = Scale(c, own), city_size(c, y, n), regions, []
         x, t = self.table(c), y / self.size[c.city][:, None]
+        extra = {}
+        if signs is not None:
+            # With this loss scikit-learn sets the leaves again after growing the tree, so a small change of the wrong sign can remain.
+            extra["monotonic_cst"] = np.zeros(x.shape[1], int)
+            extra["monotonic_cst"][[(WINDOW - 1) * 3 + 3 + k for k in signs[0]]] = signs[1]
         for j in range(H):
             ok = ~np.isnan(t[:, j])
-            self.models.append(self.model(x[ok], t[ok, j], w[ok, j]))
+            self.models.append(self.model(x[ok], t[ok, j], w[ok, j], **extra))
 
     @staticmethod
-    def model(x, y, w):
+    def model(x, y, w, **extra):
         from sklearn.ensemble import HistGradientBoostingRegressor
 
-        return HistGradientBoostingRegressor(**TREES).fit(x, y, sample_weight=w)
+        return HistGradientBoostingRegressor(**TREES, **extra).fit(x, y, sample_weight=w)
 
     def table(self, c):
         z, level, inputs = self.scale(c.history, c.inputs, c.city)
@@ -196,18 +213,43 @@ class Net(nn.Module):
 
 
 def context(c):
-    return (*(torch.as_tensor(a, dtype=torch.long) for a in (c.city, c.region, c.quarter)), torch.as_tensor(c.flags, dtype=torch.float32))
+    return (*(torch.as_tensor(a, dtype=torch.long) for a in (c.city, c.region, c.quarter)), torch.as_tensor(c.flags, dtype=torch.get_default_dtype()))
 
 
-def train(rate, seed, c, y, w, n, regions, epochs, valid=None, build=Net, own=None):
-    """One network of the class `build`. With `valid` (cases, changes), the epoch with the lowest error there is returned too."""
+def lowered(cases, columns, source):
+    """How much growth is lowered in the first cases of a batch: before the two answers, and between them. `source` is apart from the draws of the training."""
+    draw = lambda k: torch.rand(min(CHECKED, cases), k, generator=source)
+    start = (draw(1) < .5) * draw(1) * START
+    return start, (draw(columns) < .5) * draw(1) * MOVE
+
+
+def wrong_sign(net, x, shown, signs, spread, start, move):
+    """Mean change of the wrong sign when growth is lowered, in units of the city. `net` has no dropout: the two answers have to differ by the inputs only."""
+    at, sign = signs
+    m = len(start)
+    x, shown = [a[:m] for a in x], shown[:m]
+    a, b = x[2].clone(), x[2].clone()
+    a[:, at] = (x[2][:, at] - start / spread).clip(-4, 4)
+    b[:, at] = (x[2][:, at] - (start + move) / spread).clip(-4, 4)
+    both = [torch.cat([k, k]) for k in x]
+    both[2] = torch.cat([a, b])
+    before, after = net(*both, shown=torch.cat([shown, shown])).chunk(2)
+    return torch.relu(sign * (after - before)).mean()
+
+
+def train(rate, seed, c, y, w, n, regions, epochs, valid=None, build=Net, own=None, signs=None):
+    """One network of the class `build`. With `valid` (cases, changes), the epoch with the lowest error there is returned too.
+
+    With `signs`, what `signed` gives, the changes of the wrong sign are penalized."""
     torch.manual_seed(seed)
+    source = torch.Generator().manual_seed(seed + 7)
     scale, size = Scale(c, own), city_size(c, y, n)
     f = lambda a: torch.as_tensor(a, dtype=torch.float32)
     x = [*(f(a) for a in scale(c.history, c.inputs, c.city)), *context(c)]
     t, w = f(y / size[c.city][:, None]), f(w)
     ok = ~torch.isnan(t)
     t, w = torch.nan_to_num(t), w * ok
+    spread = None if signs is None else f(scale.input_spread)[signs[0]]
     net = build(rate, c.inputs.shape[1], n, regions, c.flags.shape[1])
     step = torch.optim.AdamW(net.parameters(), lr=.004, weight_decay=.03)
     best, chosen, curve = np.inf, epochs, []
@@ -225,7 +267,12 @@ def train(rate, seed, c, y, w, n, regions, epochs, valid=None, build=Net, own=No
             if part == 0:
                 continue
             step.zero_grad()
-            (loss / part).backward()
+            aim = loss / part
+            if signs is not None:
+                net.eval()
+                aim = aim + PENALTY * wrong_sign(net, [a[b] for a in x], shown, signs, spread, *lowered(len(b), len(signs[0]), source))
+                net.train()
+            aim.backward()
             nn.utils.clip_grad_norm_(net.parameters(), 1.)
             step.step()
             total, weight = total + loss.item(), weight + part.item()
@@ -241,11 +288,11 @@ def train(rate, seed, c, y, w, n, regions, epochs, valid=None, build=Net, own=No
     return net, scale, size, chosen, curve
 
 
-def train_many(rate, starts, tasks, n, regions, epochs, build=Net, device="cpu"):
+def train_many(rate, starts, tasks, n, regions, epochs, build=Net, device="cpu", signs=None):
     """The networks of `train`, one for each task and start, in one computation. A task is (cases, changes, weights, valid, own) and all have the same size.
 
     `epochs` is one number, or one for each network. Returns, by task, (nets, scale, size, epochs chosen, curves)."""
-    f = lambda a: torch.as_tensor(np.asarray(a), dtype=torch.float32)
+    f = lambda a: torch.as_tensor(np.asarray(a), dtype=torch.get_default_dtype())  # single, except in the check of a card
     pack = lambda rows: [torch.stack(k).to(device) for k in zip(*rows)]
     read, k = [], len(starts)
     for c, y, w, valid, own in tasks:
@@ -258,12 +305,16 @@ def train_many(rate, starts, tasks, n, regions, epochs, build=Net, device="cpu")
     epochs = [epochs] * len(nets) if isinstance(epochs, int) else list(epochs)
     owner = torch.arange(len(tasks), device=device).repeat_interleave(k)
     group = Group(nets, .004, .03, 1., device)
+    spread = None if signs is None else torch.stack([f(r[0].input_spread)[signs[0]] for r in read]).to(device)
+    apart = [torch.Generator().manual_seed(s + 7) for s in list(starts) * len(tasks)]
 
-    def loss(net, z, level, x, city, region, quarter, flags, t, w, shown):
+    def loss(net, z, level, x, city, region, quarter, flags, t, w, shown, *growth):
         ok = ~torch.isnan(t)
         w = w * ok
-        total, part = (nn.functional.smooth_l1_loss(net(z, level, x, city, region, quarter, flags, shown=shown), torch.nan_to_num(t), reduction="none", beta=.5) * w).sum(), w.sum()
-        return total / part.clamp(min=1e-12), part
+        x = (z, level, x, city, region, quarter, flags)
+        total, part = (nn.functional.smooth_l1_loss(net(*x, shown=shown), torch.nan_to_num(t), reduction="none", beta=.5) * w).sum(), w.sum()
+        value = total / part.clamp(min=1e-12)
+        return value + PENALTY * wrong_sign(net.still, x, shown, signs, *growth) if growth else value, (value, part)
 
     def score(net, *v):
         ok = ~torch.isnan(v[-1])
@@ -274,11 +325,12 @@ def train_many(rate, starts, tasks, n, regions, epochs, build=Net, device="cpu")
         order, shown = [], []
         for g in (sources[i] for i in group.live):
             order.append(torch.randperm(cases, generator=g))
-            shown.append(torch.cat([(torch.rand(len(b), 3 + inputs, generator=g) > HIDDEN).float() for b in order[-1].split(256)]))
+            shown.append(torch.cat([(torch.rand(len(b), 3 + inputs, generator=g) > HIDDEN).to(torch.get_default_dtype()) for b in order[-1].split(256)]))
         order, shown = torch.stack(order).to(device), torch.stack(shown).to(device)
         total = weight = 0.
         for j, s in zip(order.split(256, 1), shown.split(256, 1)):
-            value, part = group.step(loss, *(a[owner[:, None], j] for a in data), s)
+            growth = () if signs is None else (spread[owner], *(torch.stack(k).to(device) for k in zip(*(lowered(j.shape[1], len(signs[0]), apart[i]) for i in group.live))))
+            value, part = group.step(loss, *(a[owner[:, None], j] for a in data), s, *growth)
             total, weight = total + value * part, weight + part
         error = group.read(score, *(a[owner] for a in check)) if check is not None and epoch % 3 == 0 else torch.full_like(weight, torch.nan)
         for i, a in zip(group.live, torch.stack([total / weight, error], 1)):
@@ -295,24 +347,24 @@ def train_many(rate, starts, tasks, n, regions, epochs, build=Net, device="cpu")
 class Attention:
     """g^att: mean of the networks started from `starts`. The last training year chooses the epochs, and then each one is fitted again."""
 
-    def __init__(self, rate, starts, c, y, w, n, regions, inner, valid, build=Net, own=(None, None)):
+    def __init__(self, rate, starts, c, y, w, n, regions, inner, valid, build=Net, own=(None, None), signs=None):
         torch.set_num_threads(1)
         torch.set_flush_denormal(True)  # tiny weights slow the processor down by half when several runs share it
         self.nets, self.curves, self.epochs = [], [], []
         for s in starts:
-            chosen, curve = train(rate, s, *inner, n, regions, EPOCHS, valid, build, own[1])[3:]
-            net, self.scale, self.size, _, _ = train(rate, s, c, y, w, n, regions, chosen, None, build, own[0])
+            chosen, curve = train(rate, s, *inner, n, regions, EPOCHS, valid, build, own[1], signs)[3:]
+            net, self.scale, self.size, _, _ = train(rate, s, c, y, w, n, regions, chosen, None, build, own[0], signs)
             self.nets.append(net)
             self.curves.append(curve)
             self.epochs.append(chosen)
 
     @classmethod
-    def together(cls, rate, starts, tasks, n, regions, build=Net, device="cpu"):
+    def together(cls, rate, starts, tasks, n, regions, build=Net, device="cpu", signs=None):
         """One forecaster for each task (full, inner, valid, own), as in `__init__`, with all their networks trained at once."""
         torch.set_num_threads(1)
         torch.set_flush_denormal(True)
-        first = train_many(rate, starts, [(*inner, valid, own[1]) for _, inner, valid, own in tasks], n, regions, EPOCHS, build, device)
-        last = train_many(rate, starts, [(*full, None, own[0]) for full, _, _, own in tasks], n, regions, [e for r in first for e in r[3]], build, device)
+        first = train_many(rate, starts, [(*inner, valid, own[1]) for _, inner, valid, own in tasks], n, regions, EPOCHS, build, device, signs)
+        last = train_many(rate, starts, [(*full, None, own[0]) for full, _, _, own in tasks], n, regions, [e for r in first for e in r[3]], build, device, signs)
         out = []
         for a, b in zip(first, last):
             one = cls.__new__(cls)
@@ -361,21 +413,24 @@ def parts(panel, last, rate, left_out=()):
     return part(last), part(last - 4), part(last, last - 3)[:2], (own_means(panel, last), own_means(panel, last - 4))
 
 
-def fit(panel, last, rate, starts, left_out=(), members=("trees", "attention"), build=Net, device=None):
-    """Members for one rate, with the quarters up to `last`. With a `device`, the networks are trained together there."""
+def fit(panel, last, rate, starts, left_out=(), members=("trees", "attention"), build=Net, device=None, signs=True):
+    """Members for one rate, with the quarters up to `last`. With a `device`, the networks are trained together there.
+
+    `signs=False` leaves the sign of growth free: the forecaster of the second study."""
     n, regions, out = len(panel.cities), len(set(panel.regions)), {}
     full, inner, valid, own = parts(panel, last, rate, left_out)
+    signs = signed(panel.input_names, rate) if signs else None
     if "trees" in members:
-        out["trees"] = Trees(*full, n, regions, own[0])
+        out["trees"] = Trees(*full, n, regions, own[0], signs)
     if "attention" in members:
-        out["attention"] = (Attention(rate, starts, *full, n, regions, inner, valid, build, own) if device is None else
-                            Attention.together(rate, starts, [(full, inner, valid, own)], n, regions, build, device)[0])
+        out["attention"] = (Attention(rate, starts, *full, n, regions, inner, valid, build, own, signs) if device is None else
+                            Attention.together(rate, starts, [(full, inner, valid, own)], n, regions, build, device, signs)[0])
     return out
 
 
-def fit_alone(panels, last, rate, starts, device):
+def fit_alone(panels, last, rate, starts, device, signs=True):
     """The network member of each panel of one city, all trained together."""
-    return Attention.together(rate, starts, [parts(p, last, rate) for p in panels], 1, 1, device=device)
+    return Attention.together(rate, starts, [parts(p, last, rate) for p in panels], 1, 1, device=device, signs=signed(panels[0].input_names, rate) if signs else None)
 
 
 def rates(c, du, dp):

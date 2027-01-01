@@ -1,4 +1,5 @@
-"""What a private session on Kaggle or Colab calls: `rehearse` measures the graphics card and `run` makes one whole run of the study.
+"""What a private session on Kaggle or Colab calls: `rehearse` measures the graphics card, `run` makes one whole run of the study
+and `controls` the reasons of the synthetic panels.
 
 The panel never travels with the code. It is a private input of the account, looked for by name and accepted only with the hash given,
 and nothing here copies it to the results. Source of the labor data: Departamento Administrativo Nacional de Estadistica: www.dane.gov.co."""
@@ -12,6 +13,7 @@ for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ.setdefault(k, "1")
 
 import numpy as np  # noqa: E402
+import torch  # noqa: E402
 from City_Margins import forecaster as F  # noqa: E402
 from City_Margins.remote_stamp import stamped  # noqa: E402
 from joblib import Parallel, delayed  # noqa: E402
@@ -37,6 +39,14 @@ def run(what, panel, sha256, **options):
     return runs.store(what, panel_file(panel, sha256), Path.cwd(), **{"device": "cuda", "workers": os.cpu_count()} | options)
 
 
+@stamped
+def controls(panels, **options):
+    """The reasons of the synthetic controls, each one in its own folder. `panels`: {name of the file: {"sha256": ..., "repetitions": ...}}."""
+    files = {name: panel_file(name, one["sha256"]) for name, one in panels.items()}  # all of them before the first training
+    return {name: runs.store("reasons", files[name], Path.cwd() / Path(name).stem, **{"device": "cuda", "workers": os.cpu_count(), "repetitions": one["repetitions"]} | options)
+            for name, one in panels.items()}
+
+
 def plain(build):
     """The design without dropout, so that two devices follow the same steps."""
     def make(*a):
@@ -51,10 +61,18 @@ def plain(build):
 
 
 def distance(panel, device):
-    """Largest difference between the parameters of the same three networks after one epoch here and on the processor."""
+    """Largest difference between the parameters of the same three networks after one epoch here and on the processor, in double precision.
+
+    In single precision AdamW moves a weight whose gradient is only rounding by a whole step, so two ways of adding on ONE processor already differ
+    by twice the rate of learning with the sign of growth, and that difference says nothing of the card."""
     s, _ = refits(panel, 2013)[-1]
     full, _, _, own = F.parts(panel, s, F.U)
-    a, b = (F.train_many(F.U, F.seeds(0), [(*full, None, own[0])], len(panel.cities), len(set(panel.regions)), 1, plain(F.Net), d)[0][0] for d in ("cpu", device))
+    kind = torch.get_default_dtype()
+    torch.set_default_dtype(torch.float64)
+    try:
+        a, b = (F.train_many(F.U, F.seeds(0), [(*full, None, own[0])], len(panel.cities), len(set(panel.regions)), 1, plain(F.Net), d, F.signed(panel.input_names, F.U))[0][0] for d in ("cpu", device))
+    finally:
+        torch.set_default_dtype(kind)
     return max(float((x - y).detach().abs().max()) for p, q in zip(a, b) for x, y in zip(p.parameters(), q.parameters()))
 
 
@@ -81,7 +99,7 @@ def trained(panel, name, networks, epochs, device):
         work = lambda k: N.train_many(name, seeds, x, y, np.ones_like(y), 1., n, regions, k, None, own_means(panel, s), device)
     else:
         full, _, _, own = F.parts(panel, s, F.U)
-        work = lambda k: F.train_many(F.U, seeds, [(*full, None, own[0])], n, regions, k, {"transformer": F.Net, "TSMixer": N.Mixer}[name], device)
+        work = lambda k: F.train_many(F.U, seeds, [(*full, None, own[0])], n, regions, k, {"transformer": F.Net, "TSMixer": N.Mixer}[name], device, F.signed(panel.input_names, F.U) if name == "transformer" else None)
     work(1)  # the first use of a card is slower
     start = time.perf_counter()
     work(epochs)
@@ -89,13 +107,13 @@ def trained(panel, name, networks, epochs, device):
 
 
 @stamped
-def rehearse(panel, sha256, networks=15, epochs=30, processes=(1, 2, 4), names=("transformer", "TSMixer", "LSTNet", "PSANH network"), device="cuda", limit=1e-3):
+def rehearse(panel, sha256, networks=15, epochs=30, processes=(1, 2, 4), names=("transformer", "TSMixer", "LSTNet", "PSANH network"), device="cuda", limit=1e-3, limit_double=1e-6):
     """Checks the card against the processor and measures network-epochs by second with several processes on it."""
     p = read(panel_file(panel, sha256))
-    gap = max(distance(p, device), network_distance(p, device))
-    if gap > limit:
-        raise SystemExit(f"the card and the processor differ by {gap:.2g} after one epoch")
-    out = {"largest difference with the processor": gap, "processors": os.cpu_count(), "networks": networks, "epochs": epochs, "network-epochs by second": {}}
+    gap, other = distance(p, device), network_distance(p, device)
+    if gap > limit_double or other > limit:
+        raise SystemExit(f"the card and the processor differ after one epoch: {gap:.2g} in double precision, {other:.2g} in the network of PSANH")
+    out = {"largest difference with the processor": gap, "largest difference, network of PSANH in single precision": other, "processors": os.cpu_count(), "networks": networks, "epochs": epochs, "network-epochs by second": {}}
     for name in names:
         out["network-epochs by second"][name] = {}
         for k in processes:

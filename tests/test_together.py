@@ -36,11 +36,11 @@ def plain(monkeypatch):
     torch.set_default_dtype(single)
 
 
-@pytest.mark.parametrize("build", ("transformer", "TSMixer"))
-def test_same_forecasts_and_epochs_as_one_by_one(signal, plain, build):
+@pytest.mark.parametrize("build, signs", (("transformer", True), ("transformer", False), ("TSMixer", False)))
+def test_same_forecasts_and_epochs_as_one_by_one(signal, plain, build, signs):
     build = {"transformer": F.Net, "TSMixer": N.Mixer}[build]
     for last in (27, 60):  # with missing inputs, and with the weights of the pandemic
-        one, many = (F.fit(signal, last, F.U, STARTS, members=("attention",), build=build, device=d)["attention"] for d in (None, "cpu"))
+        one, many = (F.fit(signal, last, F.U, STARTS, members=("attention",), build=build, device=d, signs=signs)["attention"] for d in (None, "cpu"))
         c = F.cases(signal, [last])
         assert many.epochs == one.epochs
         assert np.allclose(many(c), one(c), atol=1e-8) and np.abs(one(c)).max() > .1

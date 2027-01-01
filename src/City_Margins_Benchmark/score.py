@@ -2,7 +2,7 @@
 
 python -m City_Margins_Benchmark.score PANEL.csv FOLDER [--first-year 2013] [--last-quarter 2012Q4]
 
-Reads FOLDER/forecasts.npz and, if they exist, methods.npz, fewer.npz, tabicl.npz, chronos.npz, tabpfn-ts.npz, sources.npz and reasons.npz; calculates the baselines of the libraries,
+Reads FOLDER/forecasts.npz and, if they exist, without_sign.npz, methods.npz, fewer.npz, tabicl.npz, chronos.npz, tabpfn-ts.npz, sources.npz and reasons.npz; calculates the baselines of the libraries,
 and writes FOLDER/scores.json. Verdicts use one quarter ahead; four quarters and the path are secondary results."""
 import argparse
 import json
@@ -29,7 +29,7 @@ U, E, P = F.U, F.E, F.P
 LIMITS = {"employment": .03, "unemployment": .10}  # points, H1
 CONDITIONS = ("persistence", "seasonal naive", "local linear", "SARIMA", "pooled ridge", "AutoARIMA", "AutoETS", "linear panel")
 HYBRIDS = {"PSANH": "PSANH network", "LSTNet and SARIMA": "LSTNet", "ridge and SARIMA": "pooled ridge", "boosting and SARIMA": "gradient boosting"}
-APART = ("Chronos-2", "TabPFN-TS")  # no rank: the training data of the first cannot be checked, and the second is an outside reference of E6
+APART = ("Chronos-2", "TabPFN-TS", "without the sign of growth")  # no rank: the third is an ablation, the training data of the first cannot be checked, and the second is an outside reference of E6
 AFTER_WEIGHTS = 2025 * 4 + 3  # first quarter after the weights of Chronos-2 were published (30 October 2025)
 OWN = ("reference", "free", "free, corrected", "city by city")  # versions of PTAH
 PATH = "path"
@@ -225,6 +225,8 @@ def main():
     forecasts = versions(panel, got["changes"]) | base
     if not np.isnan(got["by_city"]).all():
         forecasts["city by city"] = coherent(panel, got["by_city"].mean(1).mean(0))
+    if (o.folder / "without_sign.npz").exists():  # the same forecaster with the sign of growth left free
+        forecasts["without the sign of growth"] = versions(panel, np.load(o.folder / "without_sign.npz")["changes"])["reference"]
     in_time = panel.quarters >= o.first_year * 4
     extra = {k: dict(np.load(o.folder / f"{k}.npz")) for k in ("methods", "fewer", "tabicl", "chronos", "tabpfn-ts", "sources", "reasons") if (o.folder / f"{k}.npz").exists()}
     if "methods" in extra:
