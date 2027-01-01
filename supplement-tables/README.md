@@ -1,6 +1,6 @@
 # Further tables and figures of the supplement
 
-This folder holds results that the supplement of the article "Explainable Forecasting of Unemployment in Colombian Cities" names in one sentence or not at all.
+This folder holds results that the supplement of the article "FORCE-Col: Explainable and Constrained Forecasting of Unemployment in Colombian Cities" names in one sentence or not at all.
 They contain only summaries: no microdata of DANE and no row of the panel.
 Models: FORCE-Col is the forecaster of the article. Files that use the forecaster without the sign of growth say so here or in their note.
 

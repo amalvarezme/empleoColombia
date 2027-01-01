@@ -1,6 +1,6 @@
 # FORCE-Col
 
-Code of *Explainable Forecasting of Unemployment in Colombian Cities*: a constrained forecaster of unemployment, employment and participation in 23 cities, its reasons divided by margin, their agreement with city reports read by three language models, and contrasts of dated shocks under a causal graph.
+Code of *FORCE-Col: Explainable and Constrained Forecasting of Unemployment in Colombian Cities*: a constrained forecaster of unemployment, employment and participation in 23 cities, its reasons divided by margin, their agreement with city reports read by three language models, and contrasts of dated shocks under a causal graph.
 
 The forecaster keeps two constraints: the three rates always satisfy their accounting identity, and slower growth does not lower the forecast of unemployment (`GROWTH` and `SIGN` in `src/City_Margins/forecaster.py`; the networks learn the second through a penalty, so small departures can remain). Forecasts made before the data are published are in the [releases](https://github.com/amalvarezme/empleoColombia/releases).
 
