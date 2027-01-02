@@ -13,7 +13,7 @@ from so3_baselines import panel as P
 from so3_baselines import reconcile as R
 
 HERE = Path(__file__).resolve().parent
-TOY = HERE.parents[2] / "datasets" / "so3-toy-panel-v04"
+TOY = next(d for p in HERE.parents if (d := p / "datasets" / "so3-toy-panel-v04").is_dir())
 FIRST = 2024  # short runs: 11 origins
 
 
