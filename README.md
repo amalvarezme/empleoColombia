@@ -19,7 +19,7 @@ To compile any of them, run `latexmk -pdf` on its `.tex` file inside its folder.
 
 ## Research workspace
 
-The study is managed with [papersmith](https://github.com/LIAUNAL/papersmith-ai) (`smith`, 0.93.2). [Its dashboard](https://amalvarezme.github.io/empleoColombia/) is a dated, read-only snapshot of the complete workspace. The repository holds the configuration (`papersmith.yaml`, `.papersmith/`, `skills/`, `sections/`), the current proposal (`proposals/`) and experiment protocol (`experiments/`), and the pool of references (`sota-pool/`). After cloning, run `npm install` once, then `smith status .` checks the workspace and `smith ui .` opens it. The results with observed rates, the internal reviews and their records stay in the local workspace, so a clone shows the phases that depend on them as pending.
+The study is managed with [papersmith](https://github.com/LIAUNAL/papersmith-ai) (`smith`, 0.94.0). [Its dashboard](https://amalvarezme.github.io/empleoColombia/) is a dated, read-only snapshot of the complete workspace. The repository holds the configuration (`papersmith.yaml`, `.papersmith/`, `skills/`, `sections/`), the current proposal (`proposals/`) and experiment protocol (`experiments/`), and the pool of references (`sota-pool/`). After cloning, run `npm install` once, then `smith status .` checks the workspace and `smith ui .` opens it. The results with observed rates, the internal reviews and their records stay in the local workspace, so a clone shows the phases that depend on them as pending.
 
 ## Try it without the real data
 
