@@ -427,9 +427,9 @@ def tables(r):
     plabel = {"all 47 quarters": "All 47 quarters", "payroll cut": "2013--2015", "migration": "2016--2019", "pandemic": "2020--2021", "recent": "2022--2026"}
     body = [group("By period, all cities", 11)] + [hrow(plabel[p], v) for p, v in h["by period"].items()]
     body += ["\\midrule", group("By region, 47 quarters", 11)] + [hrow(f"{CITY.get(k, k)} ({v['cities']})", v) for k, v in h["by region, 47 quarters"].items() if k != "all cities"]
-    table("hypotheses-by-region-period", "Primary measures of H1, H2 and H5 by period and by region, described without a verdict.",
-          "H1: error of FORCE-Col; its difference with the closest of the eight references; extra error of employment against the free version (points). H2: cases; share of dominant margins named (\\%); smallest difference with the four references (percentage points). H5: confirmed cases; agreement of the divided reason (\\%); its difference with the undivided reason and with one reason of opposite sign (percentage points). Differences are means of yearly values. H1 cases: cities times quarters. The number of cities of each region is in parentheses. Short periods rest on two to five years.",
-          "lcccrccrccc", [row(["", "\\multicolumn{3}{c}{H1}", "\\multicolumn{3}{c}{H2}", "\\multicolumn{4}{c}{H5}"]), "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-11}",
+    table("measures-by-region-period", "Primary measures of three comparisons by period and by region.",
+          "Cost: error of FORCE-Col; its difference with the closest of the eight references; extra error of employment against the free version (points). Margin: cases; share of dominant margins named (\\%); smallest difference with the four references (percentage points). Direction: confirmed cases; agreement of the divided reason (\\%); its difference with the undivided reason and with one reason of opposite sign (percentage points). Differences are means of yearly values. Cases of the cost: cities times quarters. The number of cities of each region is in parentheses. Short periods rest on two to five years.",
+          "lcccrccrccc", [row(["", "\\multicolumn{3}{c}{Cost}", "\\multicolumn{3}{c}{Margin}", "\\multicolumn{4}{c}{Direction}"]), "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-11}",
                           row(["", "Error", "Ref.", "Empl.", "$n$", "Named", "Diff.", "$n$", "Agree", "Und.", "Opp."])], body, 3)
 
     o = r["opposite margins"]

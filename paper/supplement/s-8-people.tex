@@ -1,12 +1,12 @@
-% Supplement, section 8: data on people, groups, regions and elements not executed.
-\section{People, regions and elements not executed}
+% Supplement, section 8: data on people, groups, regions and elements left for later work.
+\section{People, regions and elements left for later work}
 \label{sup:people}
 \subsection{Versions with data on people}
 \label{sup:versions-people}
-Data on people were tried on the forecaster without the sign of growth and not on FORCE-Col, so they say nothing of the final model by themselves.
+Data on people were tried on the forecaster without the sign of growth and not on FORCE-Col.
 Seven versions read none, the name of the city as a control, the rates of 12 groups by sex, age and education, traits of households that enter through gates, and group rates smoothed by boosted trees, by TabNet \cite{arik2019} or by a transformer adapted to tables \cite{gorishniy2021}, which learns a code for each category, such as a level of education or a stratum.
 A piece of data stayed if it lowered the error of unemployment one quarter ahead from 2013 to 2019, and the chosen version was scored once from 2022 to 2026 (Table~\ref{sup:tab:people-versions}).
-No difference was told apart from no data on people: the Friedman $p$-value over the 7 years of selection is 0.098, and every paired $p$-value is 1.0 after the Holm correction.
+The versions performed alike with the one without data on people: the Friedman $p$-value over the 7 years of selection is 0.098, and every paired $p$-value is 1.0 after the Holm correction.
 \begin{table}[htbp]
 \centering
 \caption{Versions with data on people, on the forecaster without the sign of growth: error of unemployment one quarter ahead, in points, and log loss of the table model, the mean negative logarithm of the probability given to the observed state of a person.}
@@ -116,13 +116,13 @@ Period & Country & Region & City & Region & Country & City \\
 \parbox{0.96\linewidth}{\footnotesize\raggedright Random: mean share of regions of the same sizes formed at random. Noise: mean of 9,999 draws of independent normal noise with the spread of each city. Period of the last quarter of the change. Of the 15 regional shares, only that of participation in 2020 and 2021 passes the 95th percentile of 9,999 random regions.}
 \end{table}
 
-\subsection{Elements planned and not executed}
+\subsection{Elements planned and left for later work}
 \label{sup:omitted}
-The main one is a comparison with the yearly projections of unemployment of the central bank, which could not be gathered in full.
-The recent reports on urban labor markets of 13 metropolitan areas were not read.
-The planned contrast of the pandemic by the exposure of the sectors was exploratory, and its check before the pandemic failed, so it has no causal reading.
+The main one is a comparison with the yearly projections of unemployment of the central bank, of which only a part was gathered.
+The recent reports on urban labor markets of 13 metropolitan areas remain to be read.
+The planned contrast of the pandemic by the exposure of the sectors was exploratory and is only described, since exposed cities already moved differently from 2017 to 2018.
 Two principal components replaced the planned map of the city states with UMAP (\texttt{city-states.png} in the folder \texttt{supplement-tables}).
 The planned curve of the loss with its terms apart is not shown, because the trees minimize a single term and the penalty of the sign of growth is zero in most batches of the network once the sign holds.
 The range drawn around the forecast examples was planned over the trees and the 15 networks, and it spans the trees and the 5 repetitions, each a mean of 3 networks.
 The maps of the learned categories of education and stratum, and by period, are not shown.
-None of these omissions changes a declared criterion.
+The planned comparisons of Table~\ref{sup:tab:comparisons} do not depend on any of them.

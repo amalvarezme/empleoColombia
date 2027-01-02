@@ -19,7 +19,7 @@ Models: FORCE-Col is the forecaster of the article. Files that use the forecaste
 | [persons-beside-effects.md](persons-beside-effects.md) | Contrasts of the payroll cut and of the minimum wage on what each group of persons adds to a margin, in points of unemployment. |
 | [constraints-left-out.md](constraints-left-out.md) | Constraints examined for the forecaster and left out, with what the data showed. |
 | [reason-report-marks.md](reason-report-marks.md) | Marks of the contrast between reasons and city reports, by group of inputs and margin. |
-| [hypotheses-by-region-period.md](hypotheses-by-region-period.md) | Primary measures of H1, H2 and H5 by period and by region, described without a verdict. |
+| [measures-by-region-period.md](measures-by-region-period.md) | Primary measures of three comparisons by period and by region: cost of the identity, dominant margin and direction of the reasons. |
 | [ranks-by-city-and-year.md](ranks-by-city-and-year.md) | Mean rank of 21 methods by the error of unemployment, over 23 cities and over 12 years, with the p-value of FORCE-Col against each one. |
 | [versions-with-data-on-people.md](versions-with-data-on-people.md) | Versions with data on people: error of unemployment one quarter ahead, log loss of the table model and hours. Forecaster without the sign of growth. |
 | [training-loss.png](training-loss.png) | Loss of the attention network by epoch, on its training cases (left) and in its validation year (right). |

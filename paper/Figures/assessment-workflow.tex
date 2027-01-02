@@ -73,15 +73,15 @@
 
 % ------------------------------------------------ tests, each with its unit
 % node: tests with their unit
-\node[neutral, minimum width=68mm, minimum height=10mm, below right=4.5mm and 0mm of c1.south west] (t1) {\name{Signs exchanged over years}\\12 years, Holm over three hypotheses};
+\node[neutral, minimum width=68mm, minimum height=10mm, below right=4.5mm and 0mm of c1.south west] (t1) {\name{Signs exchanged over years}\\12 years, Holm, three comparisons};
 \node[neutral, minimum width=30mm, minimum height=10mm] (t2) at (c3 |- t1) {\name{Signs exchanged}\\23 cities};
 \node[neutral, minimum width=29.5mm, minimum height=10mm] (t3) at (c4 |- t1) {\name{Dose reassigned}\\cities or years};
 
-% ------------------------------------------------ illustrative examples and readings without a hypothesis
+% ------------------------------------------------ illustrative examples and descriptive readings
 % node: illustrative examples
 \node[own, minimum width=47mm, minimum height=10mm, below right=3.5mm and 0mm of t1.south west] (examples) {\name{Four cities fixed beforehand}\\forecasts, outcomes, parts};
 \node[neutral, minimum width=32mm, minimum height=10mm, right=3mm of examples] (micro) {\name{Survey microdata}\\12 groups};
-% node: readings without a hypothesis
+% node: descriptive readings
 \node[reading, minimum width=37.5mm, minimum height=10mm, right=6mm of micro] (people) {\name{Data about people}\\seven versions, 7 years};
 \node[reading, minimum width=31.5mm, minimum height=10mm, anchor=east] (regions) at (c4.east |- examples) {\name{Regions}\\country, region, city};
 
@@ -119,6 +119,6 @@
 \coordinate[right=6mm of l1] (k2);
 \draw[illustrates] (k2) -- ++(9mm,0) node[right=1.5mm] (l2) {Illustrates};
 \node[swatch, reading, right=6mm of l2] (k3) {};
-\node[right=1.5mm of k3] {No hypothesis};
+\node[right=1.5mm of k3] {Descriptive reading};
 \end{tikzpicture}
 \end{document}

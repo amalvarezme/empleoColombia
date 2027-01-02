@@ -1,6 +1,6 @@
-# Primary measures of H1, H2 and H5 by period and by region, described without a verdict.
+# Primary measures of three comparisons by period and by region.
 
-| Block |  | H1 / Error | H1 / Ref. | H1 / Empl. | H2 / n | H2 / Named | H2 / Diff. | H5 / n | H5 / Agree | H5 / Und. | H5 / Opp. |
+| Block |  | Cost / Error | Cost / Ref. | Cost / Empl. | Margin / n | Margin / Named | Margin / Diff. | Direction / n | Direction / Agree | Direction / Und. | Direction / Opp. |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | By period, all cities | All 47 quarters | 0.95 | -0.09 | -0.023 | 964 | 66.0 | 1.5 | 1,224 | 50.2 | 3.0 | -0.2 |
 | By period, all cities | 2013–2015 | 0.88 | -0.08 | -0.040 | 253 | 67.2 | 1.8 | 242 | 50.0 | 8.2 | -1.0 |
@@ -13,4 +13,4 @@
 | By region, 47 quarters | Eastern (4) | 0.90 | -0.09 | 0.006 | 172 | 68.0 | 0.6 | 216 | 50.5 | -2.6 | 1.7 |
 | By region, 47 quarters | Pacific (4) | 0.99 | -0.09 | -0.055 | 164 | 67.7 | 4.3 | 226 | 49.6 | -4.2 | 4.3 |
 
-Note. H1: error of FORCE-Col; its difference with the closest of the eight references; extra error of employment against the free version (points). H2: cases; share of dominant margins named (%); smallest difference with the four references (percentage points). H5: confirmed cases; agreement of the divided reason (%); its difference with the undivided reason and with one reason of opposite sign (percentage points). Differences are means of yearly values. H1 cases: cities times quarters. The number of cities of each region is in parentheses. Short periods rest on two to five years.
+Note. Cost: error of FORCE-Col; its difference with the closest of the eight references; extra error of employment against the free version (points). Margin: cases; share of dominant margins named (%); smallest difference with the four references (percentage points). Direction: confirmed cases; agreement of the divided reason (%); its difference with the undivided reason and with one reason of opposite sign (percentage points). Differences are means of yearly values. Cases of the cost: cities times quarters. The number of cities of each region is in parentheses. Short periods rest on two to five years.

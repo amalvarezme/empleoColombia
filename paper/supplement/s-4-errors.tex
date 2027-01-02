@@ -79,17 +79,17 @@ Villavicencio & 0.77 & 1,982 & 0.78 & AutoETS & 0.86 & 2,216 \\
 \parbox{0.96\linewidth}{\footnotesize\raggedright Mean absolute error over the 47 scored quarters. Persons: error in points times the labor force of the quarter over 100. Fewer inputs: without production, relative inflation, expected growth, local structure and enrolment at SENA. Best reference: the lowest of the eight economic and statistical references in that city, chosen after seeing the errors, without a test.}
 \end{table}
 
-Table~\ref{sup:tab:short-hypotheses-by-period} repeats the primary measures of H1, H2 and H5 by period and by survey region.
+Table~\ref{sup:tab:short-measures-by-period} repeats the primary measures of three comparisons, the cost of the identity, the dominant margin and the direction of the reasons, by period and by survey region.
 No row is a test, since a period holds few years and a region at most seven cities.
 \begin{table}[htbp]
 \centering
-\caption{Primary measures of H1, H2 and H5 by period and by survey region, described without a verdict.}
-\label{sup:tab:short-hypotheses-by-period}
+\caption{Primary measures of three comparisons by period and by survey region.}
+\label{sup:tab:short-measures-by-period}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccrccrccc}
 \toprule
- & \multicolumn{3}{c}{H1} & \multicolumn{3}{c}{H2} & \multicolumn{4}{c}{H5} \\
+ & \multicolumn{3}{c}{Cost of the identity} & \multicolumn{3}{c}{Dominant margin} & \multicolumn{4}{c}{Direction of the reasons} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-11}
  & Error & Ref. & Empl. & $n$ & Named & Diff. & $n$ & Agree & Und. & Opp. \\
 \midrule
@@ -109,7 +109,7 @@ Pacific (4) & 0.99 & $-$0.09 & $-$0.055 & 164 & 67.7 & 4.3 & 226 & 49.6 & $-$4.2
 \bottomrule
 \end{tabular}
 \par\smallskip
-\parbox{0.96\linewidth}{\footnotesize\raggedright H1: error of FORCE-Col; its difference with the closest of the eight references; extra error of employment against the free version (points). H2: cases; share of dominant margins named (\%); smallest difference with the four references (percentage points). H5: confirmed cases; agreement of the divided reason (\%); its difference with the undivided reason and with one reason of opposite sign (percentage points). Differences are means of yearly values. Periods rest on two to five years. In 2020 and 2021 the closest reference of H1 is AutoETS, with an error of 4.03 points. In parentheses, cities of each region.}
+\parbox{0.96\linewidth}{\footnotesize\raggedright Cost: error of FORCE-Col; its difference with the closest of the eight references; extra error of employment against the free version (points). Margin: cases; share of dominant margins named (\%); smallest difference with the four references (percentage points). Direction: confirmed cases; agreement of the divided reason (\%); its difference with the undivided reason and with one reason of opposite sign (percentage points). Differences are means of yearly values. Periods rest on two to five years. In 2020 and 2021 the closest reference is AutoETS, with an error of 4.03 points. In parentheses, cities of each region.}
 \end{table}
 
 Table~\ref{sup:tab:other-inputs} gives the error of the versions with fewer inputs.
@@ -171,11 +171,11 @@ LSTNet and SARIMA & 11.04 & $<$0.001 & 11.83 & 0.010 &  & & & &  \\
 
 \subsection{Interval, direction and what the identity adds}
 \label{sup:readings-of-forecasts}
-Four readings of the stored forecasts were added after the results were known, and none has a verdict.
+Four readings of the stored forecasts were added after the first results, and they are descriptive.
 The first builds an interval from past errors (Table~\ref{sup:tab:interval}).
 The errors of all the cities up to the origin were divided by the mean size of the quarterly change of their city, and their 90\% quantile, corrected for a finite sample, was multiplied by that size at the origin.
 Only targets already observed at the origin enter, and the first eight scored quarters only calibrate.
-Inside 2020 and 2021 the interval covered 53.3\% of the outcomes one quarter ahead, so it does not protect against a crisis.
+Inside 2020 and 2021 the interval covered 53.3\% of the outcomes one quarter ahead.
 Zero change lies outside it in 13.4\% of the cases one quarter ahead and in 0.3\% four quarters ahead.
 \begin{table}[htbp]
 \centering
@@ -232,7 +232,7 @@ Its two margins miss its own forecast change of unemployment by 0.40 points on a
 
 The fourth asks whether two cities with forecast changes no more than 0.2 points apart, but different dominant forecast margins, also have different observed ones.
 In the training of the reasons they differed in 45.1\% of the 607 pairs that the forecast separates and in 42.0\% of the others, a gain of 3.3 points by year ($p$-value 0.15).
-One of the four versions of this reading passes its test before any correction, so the gain is not taken as shown.
+Of the four versions of this reading, one has a $p$-value below 0.05 before any correction.
 
 \subsection{Forecasts of quarters not yet published}
 \label{sup:present}

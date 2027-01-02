@@ -41,7 +41,7 @@ where $\mathcal{C}$ holds the cases by margin whose leading reason is confirmed 
 
 \subsection{Related works, components and compared methods}
 \label{sup:design-tables}
-Table~\ref{tab:synthesis} compares representative works with FORCE-Col, Table~\ref{tab:components} gives the question and the measure of each component, and Table~\ref{tab:comparators} the compared methods by family, where a reference enters a hypothesis and a described method does not. Figures~\ref{fig:map} to~\ref{fig:graph} show the cities, the acquisition of the data, the flow of the assessment and the causal graph. Numbers of sections, tables and equations without the letter S are those of the article.
+Table~\ref{tab:synthesis} compares representative works with FORCE-Col, Table~\ref{tab:components} gives the question and the measure of each component, and Table~\ref{tab:comparators} the compared methods by family, with the references, which enter the planned comparisons, apart from the methods that are described beside them. Figures~\ref{fig:map} to~\ref{fig:graph} show the cities, the acquisition of the data, the flow of the assessment and the causal graph. Numbers of sections, tables and equations without the letter S are those of the article.
 \begin{table}[htbp]
 \centering
 \caption{Representative works of each family and the proposed FORCE-Col, compared on the four components of FORCE-Col.}
@@ -85,7 +85,7 @@ Component & Question & Measure and comparison & Result \\
 \midrule
 1. Constrained forecaster (Section~3.3) & What do the identity and the sign of growth cost, and what do they change? & Absolute error against references, learning models and versions without one constraint; forecasts that move the wrong way when growth falls & Section~5.1 \\
 2. Divided reasons: hybrid explanation (Section~3.4) & Through which margin does each input act, and is the sign right? & Dominant margin named; direction of the confirmed reason against undivided reasons and opposite signs; deletion, stability, relevance by city, local biplot & Section~5.2; Table~3, Figures~\ref{fig:relevance} to~\ref{fig:biplot} \\
-\phantom{2. }Divided reasons: phases (Section~3.4) & Where does a city stand against its usual state, and does it return? & Share of each phase against survey error; decay against random walks; energy by economic block; no hypothesis & Section~5.2, Figure~5 \\
+\phantom{2. }Divided reasons: phases (Section~3.4) & Where does a city stand against its usual state, and does it return? & Share of each phase against survey error; decay against random walks; energy by economic block; descriptive & Section~5.2, Figure~5 \\
 3. Agreement with city reports (Section~3.5) & Did an institution record the movement? & Agreement of the own report minus that of the reports of other cities & Figure~6 \\
 4. Contrasts of a dated shock by margin (Section~3.6) & Did a shock change each margin, under the causal graph? & Permutation interval by margin; false date and an outcome that should not move; signs of the reasons against the arrows & Section~5.3 \\
 \bottomrule
@@ -127,7 +127,7 @@ Ablations of FORCE-Col & Without the sign of growth; without the identity (free)
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{Figures/assessment-workflow.pdf}
-\caption{Flow of the assessment, from the data to the tests and the illustrative examples. Circles: axes of comparison. Green: measures of the four components. Gray: readings without a hypothesis. Dashed arrow: illustration only.}
+\caption{Flow of the assessment, from the data to the tests and the illustrative examples. Circles: axes of comparison. Green: measures of the four components. Gray: descriptive readings. Dashed arrow: illustration only.}
 \label{fig:workflow}
 \end{figure}
 \begin{figure}[htbp]
