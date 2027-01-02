@@ -1,0 +1,179 @@
+% Supplement of the shorter version, section 9: definitions, tables and figures that the shorter article names and does not print.
+% The placeholders are filled with the equation or the float of paper/main.tex that has that label.
+\section{Definitions, tables and figures named in the article}
+\label{sup:moved}
+\subsection{Definitions}
+\label{sup:definitions}
+\textbf{Penalty of the sign of growth.} Let $\tilde{g}^{\mathrm{A}}_{m,h}$ be the output of the network before the return to percentage points, $\mathcal{L}^{\mathrm{fit}}_{m}$ its loss of fit and $\mathcal{O}$ a set of training cases whose growth was lowered in common by a random amount, zero in about half of them, which gives the inputs $\mathbf{z}^{0}_{o}$, with context $\mathbf{v}_{o}$. A further random lowering $\boldsymbol{\delta}_{o}$ of each case completes the loss,
+\begin{equation}
+\mathcal{L}_{m}=\mathcal{L}^{\mathrm{fit}}_{m}+\frac{w}{4|\mathcal{O}|}\sum_{o\in\mathcal{O}}\sum_{h=1}^{4}\max\Bigl\{0,\;\sigma_{m}\bigl[\tilde{g}^{\mathrm{A}}_{m,h}(\mathbf{z}^{0}_{o}\ominus\boldsymbol{\delta}_{o},\mathbf{v}_{o})-\tilde{g}^{\mathrm{A}}_{m,h}(\mathbf{z}^{0}_{o},\mathbf{v}_{o})\bigr]\Bigr\},
+\label{eq:penalty}
+\end{equation}
+where $w>0$ is the weight of the penalty and $\sigma_{m}$ and $\ominus$ are those of Section 3.3 of the article. Only the answers with the wrong sign add to the loss, and the common lowering asks for the right sign also where growth is slower than in any training quarter. The weight $w=5$ makes a wrong sign cost five times an error of fit of the same size, outside the range where errors are squared.
+
+\textbf{Instrumental estimate by margin.} With $\tilde{E}^{k}_{c}$ the exposure left after removing the controls,
+\begin{equation}
+\hat{\beta}^{q,k}_{\kappa}=\frac{\sum_{c}\tilde{E}^{k}_{c}\,M^{q}\bigl(\mathbf{s}_{c,t_k-1},\mathbf{s}_{c,t_k+\kappa}\bigr)}{\sum_{c}\tilde{E}^{k}_{c}\,D^{k}_{c}},\qquad \hat{\beta}^{\mathrm{u},k}_{\kappa}=\hat{\beta}^{\mathrm{e},k}_{\kappa}+\hat{\beta}^{\mathrm{p},k}_{\kappa},
+\label{eq:estimate}
+\end{equation}
+so the estimate for unemployment divides exactly between both margins.
+
+\textbf{Errors.} For a labor rate $y\in\{u,e,p\}$ and the set $\mathcal{V}_{h}$ of pairs of city and origin scored $h$ quarters ahead,
+\begin{equation}
+\mathrm{MAE}^{y}_{h}=\frac{1}{|\mathcal{V}_{h}|}\sum_{(c,t)\in\mathcal{V}_{h}}\bigl|\hat{y}_{c,t+h}-y_{c,t+h}\bigr|,\qquad
+\mathrm{RMSE}^{y}_{h}=\Bigl(\frac{1}{|\mathcal{V}_{h}|}\sum_{(c,t)\in\mathcal{V}_{h}}\bigl(\hat{y}_{c,t+h}-y_{c,t+h}\bigr)^{2}\Bigr)^{1/2},
+\label{eq:errors}
+\end{equation}
+
+\textbf{Dominant margin.} The share of cases in which the forecast names it is
+\begin{equation}
+\mathcal{N}=\frac{1}{|\mathcal{V}'|}\sum_{(c,t)\in\mathcal{V}'}\mathbf{1}\Bigl[\arg\max_{q}\bigl|F^{q}_{c,t}\bigr|=\arg\max_{q}\bigl|M^{q}_{c,t}\bigr|\Bigr],
+\label{eq:named}
+\end{equation}
+where $F^{q}_{c,t}$ and $M^{q}_{c,t}$ are the forecast and the observed margin one quarter ahead and $\mathcal{V}'$ holds the scored cases with $|M^{\mathrm{e}}_{c,t}|+|M^{\mathrm{p}}_{c,t}|\ge 1$ point.
+
+\textbf{Direction of a reason.} With $j^{*}$ the group of largest $|\phi^{q}_{j}|$ among those allowed to lead, the agreement in direction is
+\begin{equation}
+\mathcal{B}=\frac{1}{|\mathcal{C}|}\sum_{(c,t,q)\in\mathcal{C}}\mathbf{1}\Bigl[\operatorname{sign}\phi^{q}_{j^{*}}=\operatorname{sign}\bigl(M^{q}_{c,t}-\bar{M}^{q}_{c,t}\bigr)\Bigr],
+\label{eq:direction}
+\end{equation}
+where $\mathcal{C}$ holds the cases by margin whose leading reason is confirmed and $\bar{M}^{q}_{c,t}$ is the mean of the observed margin over the $N$ past origins of the case.
+
+\subsection{Related works, components and compared methods}
+\label{sup:design-tables}
+Table~\ref{tab:synthesis} compares representative works with FORCE-Col, Table~\ref{tab:components} gives the question and the measure of each component, and Table~\ref{tab:comparators} the compared methods by family, where a reference enters a hypothesis and a described method does not. Figures~\ref{fig:map} to~\ref{fig:graph} show the cities, the acquisition of the data, the flow of the assessment and the causal graph. Numbers of sections, tables and equations without the letter S are those of the article.
+\begin{table}[htbp]
+\centering
+\caption{Representative works of each family and the proposed FORCE-Col, compared on the four components of FORCE-Col.}
+\label{tab:synthesis}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & & & Agreement & Contrasts of \\
+ & & Constrained & Divided & with city & a dated shock \\
+Family & Work & forecaster & reasons & reports & by margin \\
+\midrule
+Reconciliation & Nonlinear reconciliation~\cite{girolimetto2025} & $\circ$ & -- & -- & -- \\
+ & Reconstructed labor indicators~\cite{verajaramillo2025} & $\circ$ & -- & -- & -- \\
+Learning models & Global threshold tree~\cite{godahewa2022} & $\circ$ & -- & -- & -- \\
+ & TimeXer~\cite{wang2024} & $\circ$ & $\circ$ & -- & -- \\
+ & Price of monotone trees~\cite{koklev2025} & $\circ$ & -- & -- & -- \\
+Labor market dynamics & Decomposition by flows~\cite{elsby2012} & -- & $\circ$ & -- & -- \\
+Attribution & Explained US unemployment~\cite{buckmann2021} & $\circ$ & $\circ$ & -- & -- \\
+ & Local biplots, Gaussian process~\cite{perezrosero2025} & $\circ$ & $\circ$ & -- & -- \\
+Text and graphs & Topics from regional news~\cite{rauh2026} & -- & -- & $\circ$ & -- \\
+ & Graphs from published studies~\cite{ferguson2019} & -- & -- & -- & $\circ$ \\
+Panel designs & Payroll taxes and formality~\cite{kugler2017} & -- & -- & -- & $\circ$ \\
+ & Migration and natives~\cite{lebow2022} & -- & -- & -- & $\circ$ \\
+\midrule
+This work & FORCE-Col & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright \checkmark, offered, whatever its result; --, not offered; $\circ$, offered in part: series forecast, or rates tied, or answers monotone, but not the three; reasons or attention without margins, or a division of observed rates; text not compared across cities; graphs without an estimate, or effects without margins that add up.\par}
+\end{table}
+\begin{table}[htbp]
+\centering
+\caption{The four components of FORCE-Col, where each is defined, how it is assessed and where its result is.}
+\label{tab:components}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.2cm}p{4.0cm}p{5.8cm}p{1.8cm}}
+\toprule
+Component & Question & Measure and comparison & Result \\
+\midrule
+1. Constrained forecaster (Section~3.3) & What do the identity and the sign of growth cost, and what do they change? & Absolute error against references, learning models and versions without one constraint; forecasts that move the wrong way when growth falls & Section~5.1 \\
+2. Divided reasons: hybrid explanation (Section~3.4) & Through which margin does each input act, and is the sign right? & Dominant margin named; direction of the confirmed reason against undivided reasons and opposite signs; deletion, stability, relevance by city, local biplot & Section~5.2; Table~3, Figures~\ref{fig:relevance} to~\ref{fig:biplot} \\
+\phantom{2. }Divided reasons: phases (Section~3.4) & Where does a city stand against its usual state, and does it return? & Share of each phase against survey error; decay against random walks; energy by economic block; no hypothesis & Section~5.2, Figure~5 \\
+3. Agreement with city reports (Section~3.5) & Did an institution record the movement? & Agreement of the own report minus that of the reports of other cities & Figure~6 \\
+4. Contrasts of a dated shock by margin (Section~3.6) & Did a shock change each margin, under the causal graph? & Permutation interval by margin; false date and an outcome that should not move; signs of the reasons against the arrows & Section~5.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering
+\caption{Methods compared with FORCE-Col, by family, with the form of their forecast and their role in the assessment.}
+\label{tab:comparators}
+\footnotesize
+\begin{tabular}{p{2.6cm}p{4.7cm}p{4.9cm}p{2.0cm}}
+\toprule
+Family & Methods & Form of the forecast & Role \\
+\midrule
+Naive & Persistence; seasonal naive & $\hat{u}_{c,t+h}=u_{c,t}$; $\hat{u}_{c,t+h}=u_{c,t+h-4}$ & Reference \\
+Linear, by city & Local linear; SARIMA & Last four rates and quarter of the year; errors $(1,0,0)(1,0,0)_4$ around the other two rates of four quarters before & Reference \\
+Automatic, by city & AutoARIMA; AutoETS & Orders and terms chosen by the library, season of four quarters & Reference \\
+Linear, pooled & Ridge; linear panel & City effects, with seasonal effects by city in the ridge & Reference \\
+Trees & Gradient boosting & Inputs of the ridge, one model for each horizon & Described \\
+Networks & LSTNet; TSMixer, compact version; PSANH network with either of two linear parts & Convolution and recurrence plus a linear term; layers that mix time and series; LSTNet core with effects of city and region & Described \\
+Means with SARIMA & PSANH, LSTNet, ridge and boosting & $\frac12\bigl(\hat{u}+\hat{u}^{\mathrm{SARIMA}}\bigr)$, where the PSANH network gives PSANH & Described \\
+Pretrained & TabICLv2; Chronos-2; TabPFN-TS & Median of the forecast distribution, without training here & Described \\
+Ablations of FORCE-Col & Without the sign of growth; without the identity (free), also corrected afterwards; trees alone; attention network alone; fitted city by city & One element changed & Ablation \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.34\linewidth]{Figures/city-map.pdf}
+\caption{Departments of Colombia by region of the household survey, with the 23 cities of the panel. The survey keeps Bogot\'a apart from the four regions. Department boundaries: Instituto Geogr\'afico Agust\'in Codazzi, from geoBoundaries (CC BY 4.0); San Andr\'es and Providencia are not drawn.}
+\label{fig:map}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/acquisition-protocol.pdf}
+\caption{Acquisition protocol of the panel: sources (left), the rule that keeps only values public at the forecast origin (center) and the rows by city and quarter (right).}
+\label{fig:acquisition}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/assessment-workflow.pdf}
+\caption{Flow of the assessment, from the data to the tests and the illustrative examples. Circles: axes of comparison. Green: measures of the four components. Gray: readings without a hypothesis. Dashed arrow: illustration only.}
+\label{fig:workflow}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/causal-levels.pdf}
+\caption{Causal graph by territorial level (rows) and period (columns), with its arrows fixed before the outcomes were opened: assumptions, not estimates. Bars act in every period; pale gray boxes are national events. Solid blue: supported by studies; dashed orange: assumed; double: definition or identity; dotted frame: no measure. Signs refer to the rate reached.}
+\label{fig:graph}
+\end{figure}
+
+\clearpage
+\subsection{Forecasts of four cities, relevance, local biplot and reasons on the graph}
+\label{sup:moved-results}
+Figure~\ref{fig:examples} shows the forecasts of four cities chosen before the runs. In panel (a), FORCE-Col anticipated the rise of unemployment in the first quarter of 2019 in all four. The rate of Quibd\'o went from 17.5 to 22.9\%, against a forecast of 20.8\%, while C\'ucuta shows the opposite error, with 18.8\% forecast and 17.4\% observed. Panel (b) also shows forecasts that missed in one direction. Unemployment in Bogot\'a fell to 6.5\% in the last quarter of 2025, below the 7.9\% of FORCE-Col and below its whole range, from 7.7 to 8.0\%, and AutoETS was closer in all four quarters in Bogot\'a and Manizales.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/forecast-examples.pdf}
+\caption{Forecasts one to four quarters ahead in four cities, made in the last quarter of 2018 (a) and the third of 2025 (b). FORCE-Col meets the identity of the three rates; the free version fits employment apart and has the same unemployment. The range spans the trees and the five repetitions of the attention network, each a mean of three networks.}
+\label{fig:examples}
+\end{figure}
+
+Figure~\ref{fig:relevance} gives the hybrid relevance city by city. The shares of the four blocks outside the labor histories differ between cities by 7.7 points at most, whereas the cases in which the four signs agree differ by 17.0 to 42.6 points, so a reason confirmed often in one city may seldom be confirmed in another.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/hybrid-relevance.pdf}
+\caption{Hybrid relevance by city and economic block one quarter ahead, by margin: share of each block in the size of the parts, with Shapley values and a color scale in square root (a), and cases in which both attribution methods give the block the same sign in both members (b).}
+\label{fig:relevance}
+\par\smallskip
+{\footnotesize Cases: 47 quarters by city, without 2020 and 2021. Outside the histories, correlation with the shares by integrated gradients: 0.986 in employment, 0.985 in participation; largest difference, 4.0 points. Range over cities: 3.0 to 7.7 points in (a), 17.0 to 42.6 in (b).\par}
+\end{figure}
+
+Figure~\ref{fig:biplot} places 1,081 cases by their 12 parts, six by margin. In the first of the two groups found, the employment history raises forecast unemployment by 0.54 points through employment and the participation history lowers it by 0.39 through participation; in the second both signs turn, with $-0.70$ and 0.72 points. The layout is one cloud, so these are two ends of a range and not two kinds of city.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.73\linewidth]{Figures/reason-biplot.pdf}
+\caption{Local biplot of the reasons one quarter ahead: cases by their 12 parts, the 23 cities at their last origin (second quarter of 2026) and, as arrows from the center of each group, its two leading parts, E for the employment history and P for the participation history.}
+\label{fig:biplot}
+\par\smallskip
+{\footnotesize Cases: 1,081, without 2020 and 2021; silhouette 0.44; adjusted Rand index against the first seed at least 0.89. Quarters of a city in the first group: 43 to 64\%. Survey regions against groups: \emph{p-value} 0.82, no relation at 0.05.\par}
+\end{figure}
+
+Figure~\ref{fig:reasonsgraph} sets the reasons against the causal graph. By city, building permits and technical graduates have the expected sign in most reasons of every city with at least three of them, 22 and 17 cities, whereas the relative minimum wage has it in 5 of 22 and university graduates in 4 of 22.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/reasons-on-graph.pdf}
+\caption{Reasons on the causal graph: arrows with a sign from an input to a margin, with the share of strong confirmed reasons that have the expected sign as number and color and the count of reasons as width (a), and the same share by city (b). Asterisk: growth series, whose sign FORCE-Col imposes. Hatched: fewer than three reasons.}
+\label{fig:reasonsgraph}
+\par\smallskip
+{\footnotesize Strong: above the 95th percentile of the parts found without signal. The arrows come from the graph of Figure~\ref{fig:graph}, not from the reasons.\par}
+\end{figure}

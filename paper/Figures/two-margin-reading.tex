@@ -1,0 +1,196 @@
+% Contribution diagram of Two-Margin Reading (TMR), block mm-proposal.
+% Dashed gray boxes are borrowed steps; only the four numbered panels are components.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\definecolor{pgink}{HTML}{20252B}
+\definecolor{pgcool}{HTML}{4F7CAC}
+\definecolor{pgwarm}{HTML}{D96855}
+% Sub- and superscripts print above 0.70 of the body size.
+\DeclareMathSizes{10.2}{10.2}{7.8}{7.8}
+\newcommand{\labelsize}{\fontsize{8.4}{10.1}\selectfont}
+\newcommand{\titlesize}{\fontsize{9.4}{11.3}\selectfont\bfseries}
+\newcommand{\m}[1]{{\fontsize{10.2}{12.2}\selectfont$#1$}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\p}{\mathrm{p}}
+\tikzset{
+  every node/.style={font=\labelsize, text=pgink, align=center, inner sep=0pt, outer sep=0pt},
+  ink/.style={draw=pgink, line width=0.9pt, line cap=round, line join=round},
+  panel/.style={draw=pgink, line width=1.6pt, rounded corners=3pt, fill=white},
+  own/.style={ink, rounded corners=1.5pt, fill=white},
+  borrowed/.style={draw=black!55, line width=1pt, dash pattern=on 3pt off 2pt, rounded corners=1.5pt, fill=black!8},
+  employment/.style={own, fill=pgcool!25},
+  participation/.style={own, fill=pgwarm!25},
+  swatch/.style={minimum width=7mm, minimum height=3.6mm},
+  title/.style={font=\titlesize, anchor=west},
+  badge/.style={circle, fill=pgink, text=white, font=\titlesize, minimum size=5mm},
+  flow/.style={-{Stealth[length=2.6mm]}, draw=pgink, line width=1.6pt},
+  inner flow/.style={-{Stealth[length=2mm]}, draw=pgink, line width=0.9pt},
+  inner line/.style={draw=pgink, line width=0.9pt},
+  compared/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, draw=pgink, line width=1.2pt},
+  % One report.
+  pics/report/.style={code={
+    \draw[ink, fill=white] (-0.3,-0.4) rectangle (0.3,0.4);
+    \foreach \y in {0.2,0,-0.2}{\draw[ink] (-0.17,\y) -- (0.17,\y);}
+  }},
+  % A causal graph of four variables.
+  pics/graph/.style={code={
+    \coordinate (ga) at (-0.75,0); \coordinate (gb) at (0,0);
+    \coordinate (gc) at (0.75,0);  \coordinate (gd) at (0,0.5);
+    \draw[inner flow, shorten <=1.2mm, shorten >=1.2mm] (ga) -- (gb);
+    \draw[inner flow, shorten <=1.2mm, shorten >=1.2mm] (gb) -- (gc);
+    \draw[inner flow, shorten <=1.2mm, shorten >=1.2mm] (gd) -- (ga);
+    \draw[inner flow, shorten <=1.2mm, shorten >=1.2mm] (gd) -- (gc);
+    \foreach \n in {ga,gb,gc,gd}{\draw[ink, fill=white] (\n) circle (0.1);}
+  }},
+}
+\begin{document}
+\begin{tikzpicture}
+% ------------------------------------------------ input and base forecaster
+\node[minimum width=27mm, minimum height=29mm] (input) {};
+\node[title, anchor=north] at (input.north) {City inputs};
+\begin{scope}[shift={([shift={(-11mm,-6mm)}]input.north)}, x=1mm, y=1mm]
+  \fill[black!12] (0,0) rectangle (22,-3);
+  \foreach \y in {-3,-6,-9}{\draw[ink] (0,\y) -- (22,\y);}
+  \foreach \x in {5.5,11}{\draw[ink] (\x,0) -- (\x,-12);}
+  \draw[ink] (0,0) rectangle (22,-12);
+\end{scope}
+\node[above=0.5mm of input.south] {Inputs \m{\mathbf{z}_{c,t}}\\and context \m{\mathbf{v}_{c,t}}};
+
+\node[borrowed, minimum width=35mm, minimum height=29mm, right=7mm of input] (ptah)
+  {{\titlesize Forecaster}\\[1mm]Borrowed from\\an earlier study:\\trees and attention\\network, averaged};
+
+% ------------------------------------------------ 1 coherent forecasts
+% node: Coherent forecasts
+\node[panel, minimum width=82.5mm, minimum height=29mm, right=7mm of ptah] (p1) {};
+\node[badge, below right=2mm and 3mm of p1.north west] (b1) {1};
+\node[title, right=2mm of b1] {Coherent forecasts};
+\node[own, minimum width=14mm, minimum height=7mm, right=3mm of p1.west, yshift=0.8mm] (u) {\m{\hat{u}_{c,t+h}}};
+\node[participation, minimum width=14mm, minimum height=7mm, below=2mm of u] (p) {\m{\hat{p}_{c,t+h}}};
+\coordinate (up) at ([yshift=-1mm]u.south);
+\node[employment, minimum width=56mm, minimum height=16mm, right=6.5mm of p.east |- up] (id)
+  {Employment follows from the identity\\[1mm]\m{\hat{e}_{c,t+h}=\hat{p}_{c,t+h}\,(1-\hat{u}_{c,t+h}/100)}};
+\draw[inner flow] (u.east) -- (u.east -| id.west);
+\draw[inner flow] (p.east) -- (p.east -| id.west);
+
+% ------------------------------------------------ 2 divided reasons
+% node: Divided reasons
+\node[panel, minimum width=158.5mm, minimum height=43mm, below right=7mm and 0mm of input.south west] (p2) {};
+\node[badge, below right=2mm and 3mm of p2.north west] (b2) {2};
+\node[title, right=2mm of b2] {Divided reasons};
+\node[own, minimum width=25mm, minimum height=14mm, right=3mm of p2.west, yshift=-4.5mm] (change)
+  {Forecast change\\[0.6mm]\m{\hat{u}_{c,t+h}-u_{c,t}}};
+\node[employment, minimum width=23mm, minimum height=12mm, right=6mm of change, yshift=8.5mm] (fe)
+  {Employment\\margin \m{F^{\e}}};
+\node[participation, minimum width=23mm, minimum height=12mm, right=6mm of change, yshift=-8.5mm] (fp)
+  {Participation\\margin \m{F^{\p}}};
+\node at ([yshift=-2.5mm]fe.south) {exact sum};
+\node[borrowed, minimum width=22mm, minimum height=12mm, right=8mm of fe] (sh) {Shapley\\values \m{\phi_{j}}};
+\node[borrowed, minimum width=22mm, minimum height=12mm, right=8mm of fp] (ig) {Integrated\\gradients \m{\psi_{j}}};
+\node[own, minimum width=15.5mm, minimum height=12mm, right=6mm of sh] (st) {\m{\phi^{q,\mathrm{T}}_{j}}};
+\node[own, minimum width=15.5mm, minimum height=12mm, right=1mm of st] (sa) {\m{\phi^{q,\mathrm{A}}_{j}}};
+\node[own, minimum width=15.5mm, minimum height=12mm, right=6mm of ig] (it) {\m{\psi^{q,\mathrm{T}}_{j}}};
+\node[own, minimum width=15.5mm, minimum height=12mm, right=1mm of it] (ia) {\m{\psi^{q,\mathrm{A}}_{j}}};
+\node[above=1.2mm of st] {Trees};
+\node[above=1.2mm of sa] {Attention};
+\node[own, minimum width=24mm, minimum height=20mm, left=3mm of p2.east, yshift=-4.5mm] (conf)
+  {Confirmed\\[0.6mm]reason \m{\phi^{q}_{j}}\\when the four\\signs agree};
+\coordinate[right=2.5mm of change.east] (s1);
+\draw[inner line] (change.east) -- (s1);
+\draw[inner flow] (s1) |- (fe.west);
+\draw[inner flow] (s1) |- (fp.west);
+\coordinate[right=3.5mm of fe.east] (s2);
+\draw[inner line] (fp.east) -| (s2);
+\draw[inner flow] (fe.east) -- (sh.west);
+\draw[inner flow] (s2 |- fp.east) -- (ig.west);
+\draw[inner flow] (sh) -- (st);
+\draw[inner flow] (ig) -- (it);
+\coordinate[right=2.5mm of sa.east] (s3);
+\draw[inner line] (sa.east) -| (s3) |- (ia.east);
+\draw[inner flow] (s3 |- conf.west) -- (conf.west);
+
+% ------------------------------------------------ 3 agreement with city reports
+% node: Agreement with city reports
+\node[panel, minimum width=73mm, minimum height=48mm, below right=7mm and 0mm of p2.south west] (p3) {};
+\node[badge, below right=2mm and 3mm of p3.north west] (b3) {3};
+\node[title, right=2mm of b3] {Agreement with city reports};
+\coordinate[below right=17mm and 7mm of p3.north west] (r1);
+\coordinate[below=12mm of r1] (r2);
+\coordinate[below=6mm of r1] (rm);
+\pic at (r1) {report};
+\pic at ([shift={(1mm,1mm)}]r2) {report};
+\pic at ([shift={(-1mm,-1mm)}]r2) {report};
+\node[right=6mm of r1] (t1) {Own city \m{\rho_{c,l}}};
+\node[right=6mm of r2] (t2) {Other cities \m{\rho_{c',l}}};
+\node[own, minimum width=25mm, minimum height=21mm, left=3mm of p3.east |- rm] (data)
+  {Same direction\\as the data of\\the city, \m{\tau_{\mkern1.5mu c,l}}};
+\draw[inner flow] ([xshift=1mm]t1.east) -- (t1.east -| data.west);
+\draw[inner flow] ([xshift=1mm]t2.east) -- (t2.east -| data.west);
+\node[own, minimum width=67mm, minimum height=8.5mm, above=3mm of p3.south] (adv)
+  {\m{A_{c,l}=\mathbf{1}[\rho_{c,l}=\tau_{\mkern1.5mu c,l}]\;-\;}mean of other cities};
+\draw[inner flow] (data.south) -- (data.south |- adv.north);
+
+% ------------------------------------------------ 4 effects of a dated shock
+% node: Effects of a dated shock by margin
+\node[panel, minimum width=75.5mm, minimum height=48mm, below left=7mm and 0mm of p2.south east] (p4) {};
+\node[badge, below right=2mm and 3mm of p4.north west] (b4) {4};
+\node[title, right=2mm of b4] {Effects of a dated shock by margin};
+\node[own, minimum width=24mm, minimum height=13mm, below right=9mm and 3mm of p4.north west] (dag) {};
+\pic at ([yshift=-6.7mm]dag.north) {graph};
+\node[below=0.8mm of dag.south, yshift=4.8mm] {Causal graph};
+\node[own, minimum width=24mm, minimum height=10mm, below=1.5mm of dag] (dose)
+  {Exposure \m{E^{k}_{c}}\\and dose \m{D^{k}_{c}}};
+\coordinate (mid) at ([yshift=-0.75mm]dag.south);
+\node[borrowed, minimum width=20mm, minimum height=24.5mm, right=5.5mm of dag.north east, anchor=north west] (lp)
+  {Local\\projections,\\one per\\margin};
+\node[employment, minimum width=12mm, minimum height=11mm, right=5.5mm of lp.north east, anchor=north west] (be) {\m{\hat{\beta}^{\e,k}_{\kappa}}};
+\node[participation, minimum width=12mm, minimum height=11mm, right=5.5mm of lp.south east, anchor=south west] (bp) {\m{\hat{\beta}^{\p,k}_{\kappa}}};
+\node[own, minimum width=69.5mm, minimum height=8.5mm, above=3mm of p4.south] (sum)
+  {Exact sum: \m{\hat{\beta}^{\mathrm{u},k}_{\kappa}=\hat{\beta}^{\e,k}_{\kappa}+\hat{\beta}^{\p,k}_{\kappa}}};
+\draw[inner flow] (dag.east) -- (dag.east -| lp.west);
+\draw[inner flow] (dose.east) -- (dose.east -| lp.west);
+\draw[inner flow] (be.west -| lp.east) -- (be.west);
+\draw[inner flow] (bp.west -| lp.east) -- (bp.west);
+\coordinate[right=1.2mm of bp.east] (s4);
+\draw[inner line] (bp.east) -- (s4);
+\draw[inner flow] (be.east) -| (s4 |- sum.north);
+
+% ------------------------------------------------ comparison
+\node[ink, rounded corners=3pt, minimum width=158.5mm, minimum height=30mm, below right=7mm and 0mm of p3.south west] (band) {};
+\node[title, below right=2mm and 3mm of band.north west, anchor=north west] {Compared margin by margin};
+\node[own, minimum width=42mm, minimum height=18.5mm, above right=3mm and 3mm of band.south west] (doc)
+  {Movement of the input:\\documented in the report\\of the city, or not};
+\node[employment, minimum width=42mm, minimum height=8mm, right=12mm of doc.north east, anchor=north west] (re) {Employment reason \m{\phi^{\e}_{j}}};
+\node[participation, minimum width=42mm, minimum height=8mm, right=12mm of doc.south east, anchor=south west] (rp) {Participation reason \m{\phi^{\p}_{j}}};
+\node[employment, minimum width=44.5mm, minimum height=8mm, right=12mm of re] (ee) {Employment effect \m{\hat{\beta}^{\e,k}_{\kappa}}};
+\node[participation, minimum width=44.5mm, minimum height=8mm, right=12mm of rp] (ep) {Participation effect \m{\hat{\beta}^{\p,k}_{\kappa}}};
+\draw[compared] (doc.east |- re) -- (re);
+\draw[compared] (doc.east |- rp) -- (rp);
+\draw[compared] (re) -- (ee);
+\draw[compared] (rp) -- (ep);
+
+% ------------------------------------------------ main flow
+\coordinate (gap) at ([xshift=5mm]p3.east);
+\draw[flow] (input) -- (ptah);
+\draw[flow] (ptah) -- (p1);
+\draw[flow] (p1.south) -- (p1.south |- p2.north);
+\draw[flow] (gap |- p2.south) -- (gap |- band.north);
+\draw[flow] (p3.south) -- (p3.south |- band.north);
+\draw[flow] (p4.south) -- (p4.south |- band.north);
+
+% ------------------------------------------------ key
+\node[swatch, borrowed, below right=4mm and 0.5mm of band.south west] (k1) {};
+\node[right=1.5mm of k1] (l1) {Borrowed step};
+\node[swatch, own, right=4mm of l1] (k2) {};
+\node[right=1.5mm of k2] (l2) {Step of this work};
+\node[swatch, employment, right=4mm of l2] (k3) {};
+\node[right=1.5mm of k3] (l3) {Employment};
+\node[swatch, participation, right=4mm of l3] (k4) {};
+\node[right=1.5mm of k4] (l4) {Participation};
+\coordinate[right=4mm of l4] (k5);
+\draw[compared] (k5) -- ++(8mm,0) node[right=1.5mm] {Compared};
+\end{tikzpicture}
+\end{document}

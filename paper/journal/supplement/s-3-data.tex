@@ -1,0 +1,46 @@
+% Supplement, section 3: data, settings and machines.
+\section{Data, settings and machines}
+\label{sup:settings}
+\subsection{Sources left out, gaps and revisions}
+\label{sup:data}
+Employment protection and unemployment insurance do not enter, because labor law is the same in the 23 cities and only the force with which it binds differs between them; informality and the relative minimum wage stand for that force.
+The yearly projections of the central bank describe the country and not each city.
+Graduates of SENA were excluded because the institution reports none for several early years, and the growth of its enrolment takes their place. Added to the version without the sign of growth, they left its error at 0.938 points, from 0.940 ($p$-value 0.54), and raised that of the network of PSANH from 0.997 to 1.459 ($p$-value 0.50). With them, the largest source of a reason outside the labor survey stayed the same in 67.8\% of the margins forecast from 2016 on, against 88.3\% from 2013 on when only the machine and a small correction of the panel changed.
+The size of the labor force is kept in the panel and is never an input.
+
+Three inputs are incomplete.
+Informality and the relative minimum wage are empty in 2007, since both need survey values of the year before, and relative inflation is empty before the last quarter of 2009 in ten cities and from 2019 in Quibd\'o, where the city index ends.
+Informality for 2020 omits March and April, in which the pension question was not recorded.
+Rural interviews share the area code of the cities in the survey files of 2020 and of the first half of 2021, so informality and wages were computed from urban interviews alone.
+Rates from 2010 to 2020 were later spliced to the sample frame of 2021, and only the present version of the activity index, which is revised at every release, is available.
+
+\subsection{Scales, weights and settings of both members}
+\label{sup:training}
+The weight of 2020 and 2021 in the training was the mean squared seasonal-naive error of the other quarters over that of these two years, limited to one.
+For this ratio, the errors of each city were divided by their root mean square, or by 0.1 points if it was smaller.
+Graduates per 1,000 people were divided by the mean of their city in the training quarters, or by 0.1 if it was smaller, and the changes to be forecast by their typical size in the city: their root mean square over the training cases, taken as at least 0.2 points.
+Past rates entered as differences from their last value over the standard deviation of those differences, together with the standardized last value, and every outside input was standardized.
+Scaled differences of the rates were limited to 6 units and the other inputs to 4.
+The trees read a gap as missing, and the attention network received a zero with a mark.
+
+The members keep the settings of the study of the national rate \cite{manrique2027}.
+The trees were boosted on the absolute error with 200 iterations, a learning rate of 0.05, at most 8 leaves, at least 20 cases in each leaf and a quadratic penalty of 1.
+The attention network had 2 layers of width 32 with 4 attention heads, an inner width of 64 and a dropout of 0.2.
+It minimized an absolute error that turns quadratic below 0.5, with the AdamW optimizer, a learning rate of 0.004, a weight decay of 0.03, batches of 256 cases and a gradient norm of at most 1, for at most 150 epochs.
+The epoch with the lowest validation error, read every three epochs, set the length of the final training.
+
+The sign of growth restricts, in the trees, the splits on the three series of growth.
+The leaves of a tree are set again on the absolute error once it has grown, so a small answer of the wrong sign can remain.
+In the network the penalty has a weight of 5 and reads the first 64 cases of each batch, with dropout off.
+Growth was lowered in common by 0 to 3 points in half of those cases, and each of the three series was lowered further by up to 4 points with probability one half.
+
+The recurrent networks of the comparison followed the same scheme of seeds, with 32 channels, 32 units, a dropout of 0.2, a learning rate of 0.005, a weight decay of 0.01 and at most 300 epochs.
+The origins of a test year ran from the last quarter of the year before to its third quarter, with targets one to four quarters later, and in 2026 the targets stop at the third quarter.
+
+\subsection{Software and machines}
+\label{sup:machines}
+The main code ran on Python 3.12.3, with PyTorch 2.16.0 for the networks, scikit-learn 1.10.0 for the boosted trees, statsforecast 2.1.1 for the automatic statistical models and statsmodels 0.15.0 for the pooled linear regression.
+Most runs used one computer with an AMD Ryzen AI 9 HX 470 processor, 24 logical processors and 30 GiB of memory, without a graphics card.
+The four versions of FORCE-Col with fewer inputs were trained on Google Colab with an NVIDIA T4 card, so their small differences with the full version include the change of machine.
+The reasons of the network of PSANH were computed on the same service, so the 40.0\% of Table~\ref{sup:tab:checks-of-reasons} also includes that change.
+The reasons of the two synthetic panels were computed on Kaggle with two NVIDIA T4 cards, with the same code and settings.

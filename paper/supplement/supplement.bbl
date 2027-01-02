@@ -1,0 +1,93 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Yu and Hutson(2024)]{yu2020}
+Han Yu and Alan~D. Hutson.
+\newblock A robust {Spearman} correlation coefficient permutation test.
+\newblock \emph{Communications in Statistics: Theory and Methods}, 53\penalty0 (6):\penalty0 2141--2153, 2024.
+\newblock \doi{10.1080/03610926.2022.2121144}.
+
+\bibitem[Manrique-Cabezas et~al.(2027)Manrique-Cabezas, Mu{\~n}et{\'o}n-Santa, and {\'A}lvarez-Meza]{manrique2027}
+Diego~Alejandro Manrique-Cabezas, Guberney Mu{\~n}et{\'o}n-Santa, and Andr{\'e}s~Marino {\'A}lvarez-Meza.
+\newblock {Hybrid Unemployment Forecasting and Explainability with Evidence from Public Reports}.
+\newblock \emph{arXiv preprint, number pending}, 2027.
+
+\bibitem[Mitruț et~al.(2024)Mitruț, Moise, Moldoveanu, Moldoveanu, Leordeanu, and Petrescu]{mitrut2024}
+Oana Mitruț, Gabriela Moise, Alin Dragos~Bogdan Moldoveanu, Florica Moldoveanu, Marius Leordeanu, and Livia Petrescu.
+\newblock Clarity in complexity: how aggregating explanations resolves the disagreement problem.
+\newblock \emph{Artificial Intelligence Review}, 57\penalty0 (12):\penalty0 338, 2024.
+\newblock \doi{https://doi.org/10.1007/s10462-024-10952-7}.
+
+\bibitem[Cabezas et~al.(2026)Cabezas, Muñetón-Santa, and {\relax Á}lvarez-Meza]{manrique2026}
+Diego Alejandro~Manrique Cabezas, Guberney Muñetón-Santa, and A.~{\relax Á}lvarez-Meza.
+\newblock Explainable pooled hybrid forecasting of unemployment with shapley attributions and phase-plane cycles, 2026.
+
+\bibitem[Frye et~al.(2020)Frye, Rowat, and Feige]{frye2020}
+Christopher Frye, Colin Rowat, and Ilya Feige.
+\newblock Asymmetric {Shapley} values: incorporating causal knowledge into model-agnostic explainability.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~33, 2020.
+\newblock arXiv:1910.06358.
+
+\bibitem[Arango-Thomas and Flórez(2020)]{arango2020}
+Luis~Eduardo Arango-Thomas and Luz~Adriana Flórez.
+\newblock Regional labour informality in colombia and a proposal for a differential minimum wage.
+\newblock \emph{The Journal of Development Studies}, 57\penalty0 (6):\penalty0 1016--1037, 2020.
+\newblock \doi{https://doi.org/10.1080/00220388.2020.1841170}.
+
+\bibitem[Kugler et~al.(2017)Kugler, Kügler, and Herrera-Prada]{kugler2017}
+Adriana~Debora Kugler, Maurice Kügler, and Luis~Omar Herrera-Prada.
+\newblock Do payroll tax breaks stimulate formality? evidence from colombia’s reform.
+\newblock \emph{Economía}, 18\penalty0 (1):\penalty0 3--40, 2017.
+\newblock \doi{https://doi.org/10.1353/eco.2017.a676995}.
+
+\bibitem[Fernández and Villar(2017)]{fernandez2017}
+Cristina Fernández and Leonardo Villar.
+\newblock The impact of lowering the payroll tax on informality in colombia.
+\newblock \emph{Economía}, 18\penalty0 (1):\penalty0 125--155, 2017.
+\newblock \doi{https://doi.org/10.1353/eco.2017.a676998}.
+
+\bibitem[Bonilla-Mej{\'i}a et~al.(2023)Bonilla-Mej{\'i}a, Morales, Hermida, and Fl{\'o}rez]{bonilla2023}
+Leonardo Bonilla-Mej{\'i}a, Leonardo~F. Morales, Didier Hermida, and Luz~A. Fl{\'o}rez.
+\newblock The labor market effect of south-to-south migration: Evidence from the {Venezuelan} crisis.
+\newblock \emph{International Migration Review}, 58\penalty0 (2):\penalty0 764--799, 2023.
+\newblock \doi{10.1177/01979183231162626}.
+
+\bibitem[Peñaloza-Pacheco(2022)]{penaloza2022}
+Leonardo Peñaloza-Pacheco.
+\newblock Living with the neighbors: the effect of venezuelan forced migration on the labor market in colombia.
+\newblock \emph{Journal for Labour Market Research}, 56\penalty0 (1):\penalty0 14, 2022.
+\newblock \doi{https://doi.org/10.1186/s12651-022-00318-3}.
+
+\bibitem[Lebow(2022)]{lebow2022}
+Jeremy Lebow.
+\newblock The labor market effects of venezuelan migration to colombia: reconciling conflicting results.
+\newblock \emph{IZA Journal of Development and Migration}, 13\penalty0 (1):\penalty0 20220005, 2022.
+\newblock \doi{https://doi.org/10.2478/izajodm-2022-0005}.
+
+\bibitem[Garc{\'i}a et~al.(2025)Garc{\'i}a, Posso, and Arango]{garcia2025}
+Gustavo~A. Garc{\'i}a, Christian Posso, and Salom{\'e} Arango.
+\newblock Minimum-wage effects, compliance, and firm size in a developing economy: Evidence from {Colombia}.
+\newblock \emph{The Developing Economies}, 63\penalty0 (4):\penalty0 301--327, 2025.
+\newblock \doi{10.1111/deve.12443}.
+
+\bibitem[Arik and Pfister(2019)]{arik2019}
+Sercan~O. Arik and Tomas Pfister.
+\newblock Tabnet: Attentive interpretable tabular learning.
+\newblock \emph{arXiv}, 2019.
+
+\bibitem[Gorishniy et~al.(2021)Gorishniy, Rubachev, Khrulkov, and Babenko]{gorishniy2021}
+Yury Gorishniy, Ivan Rubachev, Valentin Khrulkov, and Artem Babenko.
+\newblock Revisiting deep learning models for tabular data.
+\newblock \emph{arXiv}, 2021.
+
+\bibitem[Berniell et~al.(2023)Berniell, Gasparini, Marchionni, and Viollaz]{berniell2023}
+Inés Berniell, Leonardo Gasparini, Mariana Marchionni, and Mariana Viollaz.
+\newblock The role of children and work-from-home in gender labor market asymmetries: evidence from the covid-19 pandemic in latin america.
+\newblock \emph{Review of Economics of the Household}, 21\penalty0 (4):\penalty0 1191--1214, 2023.
+\newblock \doi{https://doi.org/10.1007/s11150-023-09648-8}.
+
+\end{thebibliography}

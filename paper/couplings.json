@@ -1,0 +1,387 @@
+{
+  "artefacts": {
+    "results_artefacts": [
+      "error of the three rates",
+      "cost of the identity",
+      "dominant margin named",
+      "direction of the leading reason",
+      "deletion ratio and stability",
+      "own report against others",
+      "interval of the payroll effect by margin",
+      "regions and usual state",
+      "data about people",
+      "four cities with forecasts and parts"
+    ],
+    "setup_cells": [
+      "error of the three rates",
+      "cost of the identity",
+      "dominant margin named",
+      "direction of the leading reason",
+      "deletion ratio and stability",
+      "own report against others",
+      "interval of the payroll effect by margin",
+      "regions and usual state",
+      "data about people",
+      "four cities with forecasts and parts"
+    ]
+  },
+  "blocks": {
+    "block-1": {
+      "declared": true,
+      "section": "introduction"
+    },
+    "block-2": {
+      "declared": true,
+      "section": "introduction"
+    },
+    "block-3": {
+      "declared": true,
+      "section": "introduction"
+    },
+    "block-4a": {
+      "declared": true,
+      "section": "introduction"
+    },
+    "block-4b": {
+      "declared": true,
+      "section": "introduction"
+    },
+    "block-5": {
+      "declared": true,
+      "section": "introduction"
+    },
+    "block-6": {
+      "declared": true,
+      "section": "introduction"
+    },
+    "bm-abbreviations": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-acknowledgments": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-ai-use-declaration": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-appendices": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-author-contributions": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-code-availability": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-conflicts-of-interest": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-data-availability": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-ethics-statement": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-funding": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-graphical-abstract": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-highlights": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-informed-consent": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "bm-supplementary-materials": {
+      "declared": true,
+      "section": "back-matter"
+    },
+    "concl-block-1": {
+      "declared": true,
+      "section": "conclusions"
+    },
+    "concl-block-2": {
+      "declared": true,
+      "section": "conclusions"
+    },
+    "concl-block-3": {
+      "declared": true,
+      "section": "conclusions"
+    },
+    "concl-block-4": {
+      "declared": true,
+      "section": "conclusions"
+    },
+    "es-assessment": {
+      "declared": true,
+      "section": "experimental-setup"
+    },
+    "es-preamble": {
+      "declared": true,
+      "section": "experimental-setup"
+    },
+    "es-training-details": {
+      "declared": true,
+      "section": "experimental-setup"
+    },
+    "keywords": {
+      "declared": true,
+      "section": "title-and-keywords"
+    },
+    "lim-closing": {
+      "declared": true,
+      "section": "limitations"
+    },
+    "lim-failure-mode": {
+      "declared": true,
+      "section": "limitations"
+    },
+    "lim-opening-concession": {
+      "declared": true,
+      "section": "limitations"
+    },
+    "lim-proposal-items": {
+      "declared": true,
+      "section": "limitations"
+    },
+    "lim-validation-items": {
+      "declared": true,
+      "section": "limitations"
+    },
+    "mm-borrowed-machinery": {
+      "declared": true,
+      "section": "materials-and-methods"
+    },
+    "mm-dataset": {
+      "declared": true,
+      "section": "materials-and-methods"
+    },
+    "mm-preamble": {
+      "declared": true,
+      "section": "materials-and-methods"
+    },
+    "mm-proposal": {
+      "declared": true,
+      "section": "materials-and-methods"
+    },
+    "rd-contribution-blocks": {
+      "declared": true,
+      "section": "results-and-discussion"
+    },
+    "rd-cost": {
+      "declared": true,
+      "section": "results-and-discussion"
+    },
+    "rd-general-task": {
+      "declared": true,
+      "section": "results-and-discussion"
+    },
+    "rd-illustrative": {
+      "declared": true,
+      "section": "results-and-discussion"
+    },
+    "rw-closing": {
+      "declared": true,
+      "section": "related-work"
+    },
+    "rw-panorama": {
+      "declared": true,
+      "section": "related-work"
+    },
+    "rw-preamble": {
+      "declared": true,
+      "section": "related-work"
+    },
+    "rw-problem-blocks": {
+      "declared": true,
+      "section": "related-work"
+    },
+    "rw-synthesis-artefact": {
+      "declared": true,
+      "section": "related-work"
+    },
+    "slot-1": {
+      "declared": true,
+      "section": "abstract"
+    },
+    "slot-2": {
+      "declared": true,
+      "section": "abstract"
+    },
+    "slot-3": {
+      "declared": true,
+      "section": "abstract"
+    },
+    "slot-4": {
+      "declared": true,
+      "section": "abstract"
+    },
+    "slot-5": {
+      "declared": true,
+      "section": "abstract"
+    },
+    "slot-6": {
+      "declared": true,
+      "section": "abstract"
+    },
+    "slot-7": {
+      "declared": true,
+      "section": "abstract"
+    },
+    "title": {
+      "declared": true,
+      "section": "title-and-keywords"
+    }
+  },
+  "compromises": [
+    {
+      "id": "assumed arrows",
+      "terms": [
+        "arrow"
+      ]
+    },
+    {
+      "id": "derived employment",
+      "terms": [
+        "employment is derived"
+      ]
+    },
+    {
+      "id": "language models as readers",
+      "terms": [
+        "language model"
+      ]
+    }
+  ],
+  "entities": {
+    "datasets": [
+      {
+        "aliases": [
+          "23 Colombian cities",
+          "city panel"
+        ],
+        "name": "panel of 23 Colombian cities",
+        "slug": "so3-city-panel"
+      }
+    ],
+    "methods": [
+      {
+        "aliases": [
+          "Forecasts, Reasons and Causal Effects for Colombian unemployment"
+        ],
+        "name": "FORCE-Col",
+        "own": true
+      },
+      {
+        "aliases": [],
+        "name": "PTAH"
+      },
+      {
+        "aliases": [],
+        "name": "PSANH"
+      },
+      {
+        "aliases": [],
+        "name": "LSTNet"
+      },
+      {
+        "aliases": [],
+        "name": "TSMixer"
+      },
+      {
+        "aliases": [],
+        "name": "TabICLv2"
+      },
+      {
+        "aliases": [],
+        "name": "Chronos-2"
+      },
+      {
+        "aliases": [],
+        "name": "TabPFN-TS"
+      },
+      {
+        "aliases": [],
+        "name": "TabNet"
+      },
+      {
+        "aliases": [],
+        "name": "SARIMA"
+      },
+      {
+        "aliases": [],
+        "name": "AutoARIMA"
+      },
+      {
+        "aliases": [],
+        "name": "AutoETS"
+      }
+    ],
+    "metrics": [
+      {
+        "aliases": [
+          "MAE"
+        ],
+        "name": "mean absolute error"
+      },
+      {
+        "aliases": [],
+        "name": "RMSE"
+      }
+    ]
+  },
+  "facts": {
+    "contributions": [
+      "Constrained forecaster",
+      "Divided reasons",
+      "Agreement with city reports",
+      "Contrasts of a dated shock by margin"
+    ],
+    "limitations": [
+      "assumed arrows",
+      "derived employment",
+      "reports read by language models",
+      "23 cities",
+      "revised data"
+    ]
+  },
+  "future_work": {
+    "directions": [
+      {
+        "cite_key": "petropoulos2022",
+        "id": "real-time vintages",
+        "limitation": "revised data"
+      },
+      {
+        "cite_key": "rauh2026",
+        "id": "reports of more years with newspapers",
+        "limitation": "reports read by language models"
+      },
+      {
+        "cite_key": "cortes2020",
+        "id": "matched individual records",
+        "limitation": "23 cities"
+      },
+      {
+        "cite_key": "renson2026",
+        "id": "supported arrows",
+        "limitation": "assumed arrows"
+      }
+    ]
+  },
+  "spelling": "american"
+}

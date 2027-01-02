@@ -1,0 +1,177 @@
+% Causal graph of proposal r11 by territorial level (rows) and period (columns).
+% The arrows are those of its two tables: none added, removed or turned.
+% A bar over the four columns acts in every period. Arrows of one kind that reach
+% the same outcome share a lane: employment on the left, participation on the right.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,backgrounds}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\definecolor{study}{RGB}{0,62,120}
+\definecolor{guess}{RGB}{186,84,0}
+\definecolor{sumof}{RGB}{70,70,70}
+\newcommand{\lab}{\fontsize{8.4}{10.1}\selectfont}
+\newcommand{\head}{\fontsize{9}{10.8}\selectfont\bfseries}
+\newcommand{\x}{$\times$ }
+\tikzset{
+  every node/.style={font=\lab, align=center, inner sep=0pt, outer sep=0pt},
+  box/.style={draw=black!65, line width=0.5pt, fill=white, rounded corners=1.5pt},
+  bar/.style={box, minimum width=134.5mm, minimum height=5.2mm},
+  event/.style={box, fill=black!6, minimum height=8.6mm},
+  exposure/.style={fill=study!8},
+  dose/.style={fill=study!20},
+  outcome/.style={box, fill=black!12, minimum height=6mm, font=\head},
+  unmeasured/.style={draw=black, line width=0.9pt, dash pattern=on 0.9pt off 1.8pt},
+  years/.style={box, fill=black!18, minimum height=4.6mm, anchor=west},
+  level/.style={font=\head, rotate=90},
+  studied/.style={font=\head, anchor=west, fill=white, inner xsep=1mm, inner ysep=0.3mm},
+  sign left/.style={anchor=west},
+  sign right/.style={anchor=east},
+  period line/.style={draw=black!45, line width=0.5pt, dash pattern=on 0.5pt off 2pt},
+  level line/.style={draw=black!30, line width=0.5pt},
+  supported/.style={draw=study, line width=1.3pt, -{Stealth[length=2.3mm]}},
+  assumed line/.style={draw=guess, line width=0.8pt, dash pattern=on 3.4pt off 2pt},
+  assumed/.style={assumed line, -{Stealth[length=2.1mm]}},
+  defined/.style={draw=sumof, line width=0.6pt, double, double distance=1.5pt, -{Implies}},
+  % One report.
+  pics/report/.style={code={
+    \draw[black, line width=0.7pt, fill=white] (-1.7,-2.3) rectangle (1.7,2.3);
+    \foreach \y in {1.1,0,-1.1}{\draw[black, line width=0.7pt] (-1,\y) -- (1,\y);}
+  }},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=-1mm]
+% Columns: 12 to 57, 57 to 105, 105 to 122.5 and 122.5 to 146.5.
+\node[font=\head] at (34.5,2.2) {2007--2012};
+\node[font=\head] at (81,2.2) {2013--2019};
+\node[font=\head] at (113.75,2.2) {2020--2021};
+\node[font=\head] at (134.5,2.2) {2022--2026};
+
+% ------------------------------------------------ country
+\node[level] at (2.2,24) {Country};
+% node: National activity and expected growth
+\node[bar] (activity) at (79.25,8.6) {National activity; expected growth};
+% node: Policy rate
+\node[bar] (rate) at (79.25,15.2) {Policy rate};
+% node: Payroll cut
+\node[event, minimum width=19mm] at (67.5,23.6) {Payroll cut,\\2013};
+% node: Fall of oil prices
+\node[event, minimum width=26mm] at (91.2,23.6) {Fall of oil prices,\\2014 to 2016};
+% node: Pandemic
+\node[event, minimum width=15.5mm] at (113.75,23.6) {Pandemic:\\no arrow};
+% node: Decree of the minimum wage
+\node[bar, fill=black!6] at (79.25,32) {Decree of the minimum wage, every January};
+\node[years, minimum width=78mm] at (27,37.6) {Yearly rises compared: 2009--2019};
+\node at (113.75,37.6) {left out};
+\node[years, minimum width=16.4mm] at (122.9,37.6) {2022--2025};
+\node[years, fill=white, minimum width=7.2mm] at (139.3,37.6) {2026};
+
+% ------------------------------------------------ department
+\node[level] at (2.2,52.05) {Department};
+% node: Production of the department
+\node[bar] (production) at (79.25,46.2) {Production of the department};
+\node[anchor=west, fill=white, inner xsep=1mm] at (12,55.5) {The survey regions group the cities: no arrow};
+
+% ------------------------------------------------ city: migration
+\node[level] at (2.2,113) {City};
+\node[studied] at (12,65.6) {Migration, from 2015: described, not estimated};
+% node: Ties with Venezuela
+\node[box, unmeasured, minimum width=36mm, minimum height=11.8mm] (ties) at (31,74.6) {Ties with Venezuela\\before 2013\\(trade, distance)};
+% node: Residents born in Venezuela, 2013
+\node[box, exposure, minimum width=21.4mm, minimum height=11.8mm] (venE) at (68.2,74.6) {Born in\\Venezuela,\\2013};
+% node: Residents born in Venezuela, 2019
+\node[box, dose, minimum width=21.4mm, minimum height=11.8mm] (venD) at (93.9,74.6) {Born in\\Venezuela,\\2019};
+% node: Prices of what is not traded
+\node[box, minimum width=43mm, minimum height=5.2mm] (prices) at (83.1,89) {Prices of what is not traded};
+
+% ------------------------------------------------ city: inputs of every period
+\node[studied] at (12,95.6) {Minimum wage: estimated over 15 yearly rises};
+% node: Minimum wage against local wages
+\node[bar, dose] (bite) at (79.25,101) {Minimum wage against local wages, year before, \x rise of the decree};
+% node: Informality
+\node[bar] (informality) at (79.25,110.7) {Informality};
+% node: Building permits
+\node[bar] (permits) at (79.25,117.3) {Building permits};
+% node: Sensitivity to the cycle
+\node[bar] (cycle) at (79.25,123.9) {Sensitivity to the cycle before 2013 \x national activity};
+% node: Graduates and enrolment at SENA
+\node[bar] (graduates) at (79.25,130.5) {Graduates ($+$); enrolment at SENA (no sign)};
+
+% ------------------------------------------------ city: payroll cut
+\node[studied] at (12,137.4) {Payroll cut: estimated once (2012 to 2015)};
+% node: Coverage of contributions, 2010
+\node[box, exposure, minimum width=20.2mm, minimum height=11.8mm] (payE) at (22.6,146.2) {Coverage of\\contributions\\in 2010};
+% node: Coverage of contributions, 2012
+\node[box, dose, minimum width=20.2mm, minimum height=11.8mm] (payD) at (46.4,146.2) {Coverage of\\contributions\\in 2012};
+% node: Manufacturing share
+\node[box, minimum width=30mm, minimum height=11.8mm] (manu) at (27.5,163) {Manufacturing\\share, 2008 to 2010};
+% node: Formal and informal jobs
+\node[box, minimum width=21mm, minimum height=11.8mm] (jobs) at (68.5,163) {Formal jobs;\\informal jobs};
+% node: Mining share and oil prices
+\node[box, minimum width=22.5mm, minimum height=11.8mm] (mining) at (93.2,163) {Mining share of\\department \x\\fall of oil prices};
+\node[anchor=west] at (59,143.6) {\x cut of 2013};
+\pic at (84,146.4) {report};
+\node[anchor=west, align=left] at (86.6,146.4) {City reports,\\2013 to\\2015};
+
+% ------------------------------------------------ margins
+\node[level] at (2.2,187) {Margins};
+% node: Employment
+\node[outcome, minimum width=141mm] (emp) at (76,177.4) {Employment};
+% node: Participation
+\node[outcome, minimum width=136mm] (part) at (88.5,186.2) {Participation};
+% node: Unemployment
+\node[outcome, minimum width=151mm] (unemp) at (81,197) {Unemployment, by identity};
+
+% ------------------------------------------------ signs
+\foreach \y/\s in {8.6/+, 15.2/-, 46.2/+, 101/-, 117.3/+}{\node[sign left] at (13.5,\y) {$\s$};}
+\foreach \y in {8.6,46.2,101}{\node[sign right] at (145,\y) {no sign};}
+
+% ------------------------------------------------ definitions and identities
+\draw[defined] (venE) -- (venD);
+\draw[defined] (payE) -- (payD);
+\draw[defined] (jobs) -- (jobs |- emp.north);
+\draw[defined] (13,180.4) -- (13,194);
+\draw[defined] (part) -- (part |- unemp.north);
+
+% ------------------------------------------------ supported by studies
+\draw[supported] (payD.east) -| (jobs.north);
+\draw[supported] (venD.east) -- (152.3,74.6) -- (152.3,183.2);
+
+% ------------------------------------------------ assumed: lane to employment
+\draw[assumed] (activity.west) -- (8,8.6) -- (8,174.4);
+\foreach \n in {rate, production, ties, bite, permits, cycle}{\draw[assumed line] (\n.west) -- (\n.west -| 8,0);}
+\draw[assumed line] (87,80.5) -- (87,83.4) -- (8,83.4);
+% ------------------------------------------------ assumed: lanes to participation
+\draw[assumed] (activity.east) -- (155.3,8.6) -- (155.3,183.2);
+\draw[assumed line] (production.east) -- (production.east -| 155.3,0);
+\draw[assumed] (bite.east) -- (149.3,101) -- (149.3,183.2);
+\draw[assumed line] (graduates.east) -- (graduates.east -| 149.3,0);
+% ------------------------------------------------ assumed: inside the grid
+\draw[assumed] (ties) -- (venE);
+\draw[assumed] (venD) -- (venD |- production.south);
+\draw[assumed] (97,80.5) -- (97,86.4);
+\draw[assumed] (bite) -- (informality);
+\draw[assumed] (manu.north -| payE) -- (payE);
+\draw[assumed] (manu) -- (manu |- emp.north);
+\draw[assumed] (mining) -- (mining |- emp.north);
+
+\begin{scope}[on background layer]
+  \foreach \c in {57,105,122.5}{\draw[period line] (\c,4.8) -- (\c,171.6);}
+  \foreach \r in {41.1,63,171.6}{\draw[level line] (0,\r) -- (156.5,\r);}
+\end{scope}
+
+% ------------------------------------------------ key
+\draw[supported] (0.5,205) -- (9.5,205) node[right=1.5mm] {Supported by studies};
+\draw[assumed] (48,205) -- (57,205) node[right=1.5mm] {Assumed};
+\draw[defined] (79,205) -- (88,205) node[right=1.5mm] {Definition or identity};
+\node[box, unmeasured, minimum width=8mm, minimum height=3.2mm, anchor=west] at (127.5,205) {};
+\node[anchor=west] at (137.5,205) {No measure};
+\node[anchor=west] at (0.5,211) {$+$, $-$: sign assumed; no sign: not counted};
+\pic at (73.5,211) {report};
+\node[anchor=west] at (77,211) {Can document a movement, never adds an arrow};
+\node[box, exposure, minimum width=8mm, minimum height=3.2mm, anchor=west] at (0.5,217) {};
+\node[anchor=west] at (10.5,217) {Exposure, before the shock};
+\node[box, dose, minimum width=8mm, minimum height=3.2mm, anchor=west] at (73.5,217) {};
+\node[anchor=west] at (83.5,217) {Dose, what the city received};
+\end{tikzpicture}
+\end{document}

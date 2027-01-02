@@ -1,0 +1,24 @@
+{
+  "components": [
+    "Constrained forecaster",
+    "Divided reasons",
+    "Agreement with city reports",
+    "Contrasts of a dated shock by margin"
+  ],
+  "encodings": [
+    "dashed gray boxes",
+    "solid boxes",
+    "blue",
+    "red",
+    "two-headed arrows"
+  ],
+  "caption": "FORCE-Col: inputs and the four components that order the methods, the assessment and the results. Boxes: borrowed steps (dashed), steps of this work (solid), employment (blue), participation (red); two-headed arrows join what is compared by margin.",
+  "widthFraction": 1.0,
+  "provenance": {
+    "script": {
+      "path": "paper/Figures/force-col.tex",
+      "sha256": "a7a9a1d057997047bd08a870f5d7e9b976b15bad8965b4856f82f31bd3e56c24"
+    },
+    "inputs": []
+  }
+}

@@ -1,0 +1,415 @@
+% Supplement, section 5: reasons, phases and their checks.
+\section{Reasons, phases and their checks}
+\label{sup:reasons}
+\subsection{Dominant margin}
+\label{sup:margin}
+Table~\ref{sup:tab:margin-four-quarters} compares the margin named by the forecast with those named by the references.
+Four quarters ahead the forecast had no advantage.
+The two margins of a yearly change have opposite signs in 83\% of the cases, but survey error alone gives 82\%, so an offset between margins is never read as evidence by itself.
+\begin{table}[htbp]
+\centering
+\caption{H2: share of dominant margins named, one quarter ahead and, as a secondary result without a verdict, four quarters ahead.}
+\label{sup:tab:margin-four-quarters}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & Share &  & \multicolumn{2}{c}{Years} & \multicolumn{2}{c}{Blocks of two years} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Reference & (\%) & Diff. & Lower & $p$-value & Lower & $p$-value \\
+\midrule
+\multicolumn{7}{l}{\textit{One quarter ahead, 47 quarters: 964 cases, share named 66.0\%}} \\
+City mean & 55.1 & 10.7 & 6.4 & $<$0.001 & 7.0 & 0.016 \\
+Seasonal mean & 54.9 & 10.9 & 6.1 & $<$0.001 & 6.7 & 0.016 \\
+Same quarter, last year & 60.5 & 5.5 & 2.0 & 0.010 & 0.5 & 0.047 \\
+Last four quarters, with season & 64.2 & 1.5 & $-$1.4 & 0.195 & $-$1.3 & 0.203 \\
+\multicolumn{7}{l}{\textit{One quarter ahead, 55 quarters: 1,142 cases, share named 66.5\%}} \\
+City mean & 58.3 & 8.2 & 2.5 & 0.013 & 0.5 & 0.039 \\
+Seasonal mean & 57.9 & 8.5 & 2.7 & 0.012 & 0.6 & 0.039 \\
+Same quarter, last year & 61.6 & 4.8 & 1.6 & 0.012 & $-$0.5 & 0.070 \\
+Last four quarters, with season & 65.1 & 1.1 & $-$1.7 & 0.252 & $-$2.9 & 0.305 \\
+\midrule
+\multicolumn{7}{l}{\textit{Four quarters ahead, 47 quarters: 950 cases, share named 54.6\%}} \\
+City mean & 53.8 & 0.5 & $-$3.1 & 0.399 & $-$2.0 & 0.359 \\
+Seasonal mean & 53.4 & 0.8 & $-$2.8 & 0.353 & $-$0.9 & 0.172 \\
+Last four quarters, with season & 55.4 & $-$1.7 & $-$6.2 & 0.750 & $-$7.0 & 0.750 \\
+\multicolumn{7}{l}{\textit{Four quarters ahead, 55 quarters: 1,133 cases, share named 55.9\%}} \\
+City mean & 56.9 & $-$1.1 & $-$4.8 & 0.702 & $-$4.7 & 0.727 \\
+Seasonal mean & 57.3 & $-$1.5 & $-$5.6 & 0.740 & $-$5.5 & 0.758 \\
+Last four quarters, with season & 57.4 & $-$2.3 & $-$6.5 & 0.821 & $-$6.0 & 0.891 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Difference and one-sided 95\% lower limit in percentage points, exchanging signs of years and of blocks of two years; $p$-values without the Holm correction, below 0.05 a significant advantage of FORCE-Col over the reference of the row. Four quarters ahead the targets overlap, which makes the blocks of two years the column to read, and the same quarter of the last year has no margin to name.}
+\end{table}
+
+Figure~\ref{sup:fig:margins} draws both margins of every case by period.
+The observed ones lie along the line on which they cancel, and the forecast ones keep that direction with a smaller spread.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth]{figures/margins-forecast-observed.pdf}
+\caption{Observed (top) and forecast (bottom) margins of the change in unemployment one quarter ahead, by period, in points; each dot is one city and quarter. Dashed: both margins cancel. Outside: cases beyond 8 points in a margin.}
+\label{sup:fig:margins}
+\end{figure}
+
+\subsection{Settings and checks of the divided reasons}
+\label{sup:checks}
+Groups of up to five series were divided exactly among their series, and the 13 series of graduates over eight random orders and their reverses, with a standard error of at most 0.013 points.
+
+Table~\ref{sup:tab:hybrid} compares the two methods of attribution and the two members, and Table~\ref{sup:tab:checks-of-reasons} gathers the other checks by margin.
+Explainers can disagree on a single case \cite{mitrut2024}, so stability was read as the mean cosine between the parts of each pair of the 5 repetitions and as the share of cases whose leading group stays the same with one past origin alone or with another forecaster.
+Reliance is read with the deletion ratio of the study that proposed PSANH \cite{manrique2026}, the mean change of a forecast margin when the leading group returns to its past values over the mean change for each of the other groups.
+A ratio above one is to be expected, since the leading group is chosen for its large part.
+\begin{table}[htbp]
+\centering
+\caption{Parts whose signs agree between the two attribution methods, between the two members and in all four places, and share with four equal signs by input group (\%), over all the parts and over the leading group among the four that may lead.}
+\label{sup:tab:hybrid}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{All parts} & \multicolumn{2}{c}{Leading group} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Employment & Participation & Employment & Participation \\
+\midrule
+Both methods, trees & 86.2 & 87.5 & 98.2 & 98.8 \\
+Both methods, attention network & 94.5 & 96.1 & 98.0 & 96.7 \\
+Both members, Shapley values & 59.3 & 57.4 & 77.9 & 67.0 \\
+Four signs & 49.4 & 49.2 & 75.3 & 64.6 \\
+\midrule
+\multicolumn{5}{l}{\textit{Four signs, by group}} \\
+Employment history & 67.1 & 39.1 & -- & -- \\
+Participation history & 43.8 & 76.4 & -- & -- \\
+Local structure & 34.1 & 36.6 & -- & -- \\
+Building permits & 54.0 & 43.0 & 77.0 & 48.4 \\
+Demand, prices and money & 63.9 & 62.2 & 85.9 & 77.9 \\
+Taxes & 32.0 & 36.8 & 48.9 & 44.8 \\
+Graduates & 50.7 & 50.0 & 63.8 & 56.9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Cases: 1,081 by margin. Dash: a group that may not lead. An imposed sign makes agreement easier in the group of demand, prices and money. In the synthetic panel without signal, the cases led by that group were confirmed in 72.1\% in employment and 53.8\% in participation with the sign of growth, and in 52.2 and 36.1\% without it; confirmed here also asks the leading undivided group for four equal signs.}
+\end{table}
+\begin{table}[htbp]
+\centering
+\caption{Checks of the divided reasons by margin.}
+\label{sup:tab:checks-of-reasons}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Check & Employment & Participation \\
+\midrule
+Reasons confirmed, of 1,081 by margin (\%) & 62.9 & 50.3 \\
+Leading reason confirmed, synthetic panel without signal (\%) & 60.7 & 40.5 \\
+Planted group named, synthetic panel with planted causes (\%) & 72.8 & 83.9 \\
+Confirmed when a report documents the movement (\%) & 50.7 & 55.0 \\
+Confirmed otherwise, same five series (\%) & 59.3 & 61.3 \\
+Deletion ratio among the four groups that may lead & 4.2 & 3.7 \\
+Deletion ratio among all seven groups & 7.3 & 8.4 \\
+Mean cosine between repetitions & 0.94 & 0.96 \\
+Same leading group with one past origin (\%) & 64.0 & 60.7 \\
+Confirmed reasons led by demand, prices and money (\%) & 63.2 & 56.8 \\
+Confirmed reasons led by graduates (\%) & 25.6 & 32.4 \\
+Mean size of the sum of the seven parts (points) & 0.78 & 0.66 \\
+Mean of the past origins (points) & 1.31 & 0.43 \\
+History of the margin, first group of the biplot (points) & 0.54 & $-$0.39 \\
+History of the margin, second group of the biplot (points) & $-$0.70 & 0.72 \\
+\midrule
+A block with opposite signs in the two margins, lowest and highest block (\%) & \multicolumn{2}{c}{81.1 to 86.0} \\
+Same leading group of four without the sign of growth (\%) & \multicolumn{2}{c}{60.1} \\
+Same leading group of four with the network of PSANH (\%) & \multicolumn{2}{c}{40.0} \\
+Confirmed by the stricter rule of Section~\ref{sup:alternatives}, cities (\%) & \multicolumn{2}{c}{39.6} \\
+Confirmed by that rule, synthetic panel without signal (\%) & \multicolumn{2}{c}{6.1} \\
+Another dominant margin without the identity (\%) & \multicolumn{2}{c}{13.3} \\
+Observed dominant margin named without the identity (\%) & \multicolumn{2}{c}{65.7} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Confirmed: the undivided reason is confirmed as well. The reasons come from the separate training of Section 4.3 of the article, with an error of unemployment of 0.989 points against 0.948. Parts add up to each margin with a residual below $10^{-8}$ points, from rounding. Planted causes: permits in employment, graduates in participation. Without the identity: $p$-value 0.48 against the 66.0\% of FORCE-Col, below 0.05 a significant difference (Section~\ref{sup:readings-of-forecasts}).}
+\end{table}
+
+The local biplot of the article comes from the uniform manifold approximation and projection (UMAP), with 18 neighbors and a minimum distance of 0.75, and its two groups from k-means, chosen by the silhouette among two to six.
+The layout was repeated from five seeds, and the match between groups and survey regions was compared with 499 exchanges of regions between cities.
+In the second group the state of the city lies 1.3 points of employment and 2.2 of participation below its usual state on average, against 0.1 and 1.0 in the first.
+
+\subsection{Direction when any group may lead, and a stricter confirmation}
+\label{sup:alternatives}
+The plan let only four groups from outside the labor survey lead a reason.
+Their parts are small, so the direction of a margin rarely depends on them: all the groups other than the labor histories add up to 0.23 points on average through employment and 0.18 through participation, against 0.75 and 0.63 for the histories.
+Table~\ref{sup:tab:alternatives} lets every group lead, a reading made after the results.
+The divided reason then beats the undivided one by 5.5 points, but also by 4.1 points in a panel without signal, because the histories hold the survey error that also enters the change to be explained.
+It does not beat one reason with opposite signs, nor the sign of the forecast margin, which needs no reason.
+\begin{table}[htbp]
+\centering
+\caption{Agreement of the leading divided reason with the observed direction, as planned and when every input group may lead, without a verdict.}
+\label{sup:tab:alternatives}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccccc}
+\toprule
+& & & Forecast & \multicolumn{3}{c}{Against the undivided reason} & \multicolumn{3}{c}{Against opposite signs} \\
+Groups that may lead & Cases & Divided & margin & Share & Gain & $p$-value & Share & Gain & $p$-value \\
+\midrule
+Four, cities & 1,224 & 50.2 & 59.2 & 48.5 & 3.0 [$-0.6$] & 0.089 & 50.8 & $-0.2$ [$-1.6$] & 0.598 \\
+Any, cities & 1,623 & 60.1 & 60.8 & 54.5 & 5.5 [2.5] & 0.004 & 59.2 & 0.2 [$-0.9$] & 0.364 \\
+Four, no signal & 1,094 & 45.7 & 60.1 & 46.3 & $-2.5$ [$-7.7$] & 0.788 & 47.1 & $-0.8$ [$-3.2$] & 0.723 \\
+Any, no signal & 1,817 & 62.6 & 62.5 & 58.4 & 4.1 [1.4] & 0.011 & 56.3 & 5.7 [3.1] & 0.001 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Shares in \% of the confirmed cases by margin. Gain: mean by year, in points, with its lower one-sided 95\% limit in brackets, from the exchange of signs of years. No correction for several tests. No signal: synthetic panel in which no input moves unemployment.}
+\end{table}
+
+Four equal signs are almost as frequent without any signal.
+A stricter rule, fixed before its result was read, also asks for a part larger than the 95th percentile of those of the same group and margin in the panel without signal.
+With the four groups of the plan it keeps more than a third of the leading reasons of the cities and few of that panel (Table~\ref{sup:tab:checks-of-reasons}).
+The margins of the cities move about 2.5 times as much, however, and with the limit scaled by that ratio the share of the cities is 16.0\%.
+Among the 856 cases that pass the first limit, the divided reason is right in 51.2\%, opposite signs in 52.3\% and the sign of the forecast margin in 60.9\%.
+Size therefore separates reasons from noise only in part, and it does not make them better guides to the direction.
+
+\subsection{Parts by series, order of the causes and attention}
+\label{sup:series}
+Table~\ref{sup:tab:reasons-by-series} divides the part of each group among its series.
+The limit without signal was read over the 47 quarters for the two histories and the building permits, and over 16 of them, one of every three, for the series that share a group, to limit the computing time.
+In time, the changes of the last year are the largest piece of each history in its own margin.
+\begin{table}[htbp]
+\centering
+\caption{Reasons one quarter ahead divided among the series of each input group.}
+\label{sup:tab:reasons-by-series}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Size} & \multicolumn{2}{c}{Confirmed (\%)} & \multicolumn{2}{c}{Above (\%)} \\
+Series & Emp. & Part. & Emp. & Part. & Emp. & Part. \\
+\midrule
+Employment history & 0.696 & 0.152 & 67 & 39 & 10 & 22 \\
+\addlinespace[2pt]
+Participation history & 0.334 & 0.616 & 44 & 76 & 21 & 21 \\
+\addlinespace[2pt]
+Building permits, growth & 0.034 & 0.024 & 54 & 43 & 24 & 22 \\
+\addlinespace[2pt]
+National activity, growth & 0.118 & 0.074 & 93 & 80 & 15 & 26 \\
+Department production, growth & 0.041 & 0.034 & 78 & 76 & 34 & 41 \\
+Relative inflation & 0.022 & 0.021 & 47 & 53 & 5 & 14 \\
+Expected growth & 0.032 & 0.009 & 84 & 70 & 34 & 11 \\
+Policy rate & 0.038 & 0.030 & 55 & 59 & 3 & 17 \\
+\addlinespace[2pt]
+Income tax, growth & 0.023 & 0.021 & 35 & 39 & 4 & 13 \\
+Value added tax, growth & 0.041 & 0.037 & 38 & 36 & 6 & 6 \\
+\addlinespace[2pt]
+Informality & 0.006 & 0.003 & 16 & 22 & 7 & 9 \\
+Relative minimum wage & 0.023 & 0.021 & 37 & 38 & 23 & 28 \\
+\addlinespace[2pt]
+Graduates, technical & 0.025 & 0.020 & 55 & 44 & 22 & 23 \\
+Graduates, university & 0.023 & 0.016 & 48 & 38 & 25 & 16 \\
+Graduates, postgraduate & 0.014 & 0.013 & 36 & 34 & 11 & 14 \\
+Shares by field of study, six added & 0.045 & 0.039 & -- & -- & -- & -- \\
+Private share, university & 0.007 & 0.005 & 34 & 28 & 21 & 15 \\
+Private share, technical & 0.007 & 0.005 & 30 & 25 & 9 & 9 \\
+Distance programs & 0.026 & 0.027 & 31 & 35 & 20 & 22 \\
+SENA enrolment, growth & 0.013 & 0.009 & 32 & 39 & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright 1,081 cases, without 2020 and 2021. Size: mean absolute part, in points of unemployment. Emp., part.: employment and participation margins. Confirmed: share of cases with four equal signs. Above: confirmed and larger than the 95th percentile of the parts in the synthetic panel without signal. Dash: not computed for the sum of shares, or series absent from that panel. Parts of graduates come from 8 sampled orders and their reverses.}
+\end{table}
+
+Table~\ref{sup:tab:short-reasons-against-graph} sets the parts against the nine arrows of the causal graph that carry a sign.
+Without the three arrows of growth, whose sign is imposed, the agreement is lost, so it comes from what was imposed and not from what the forecaster learned.
+With the limit multiplied by 0, 0.5, 1.5 and 2, the mean share over the nine lies between 67 and 73\%.
+\begin{table}[htbp]
+\centering
+\caption{Reasons set against the arrows of the causal graph that carry a sign.}
+\label{sup:tab:short-reasons-against-graph}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccccl@{}}
+\toprule
+Series & Margin & Sign & Reasons & Quarters & Share (\%) & Reading & Effect \\
+\midrule
+Building permits, growth & employment & $-$ & 260 & 43 & 96 & agrees & none \\
+National activity, growth & employment & $-$ & 164 & 16 & 100 & agrees & none \\
+Department production, growth & employment & $-$ & 363 & 45 & 100 & agrees & none \\
+Expected growth & employment & $-$ & 372 & 30 & 100 & agrees & none \\
+Policy rate & employment & $+$ & 37 & 4 & 0 & disagrees & none \\
+Relative minimum wage & employment & $+$ & 254 & 47 & 30 & disagrees & 0.40 [$-0.23$, 1.54] \\
+Graduates, technical & participation & $+$ & 244 & 39 & 98 & agrees & none \\
+Graduates, university & participation & $+$ & 171 & 30 & 28 & disagrees & none \\
+Graduates, postgraduate & participation & $+$ & 154 & 39 & 56 & agrees & none \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Sign: expected for the margin, in points of unemployment, when the series rises. Reasons: confirmed and above the limit without signal; quarters: those that hold them. Share: reasons with the expected sign. Effect: estimated for a shock that moves the series; the one of the minimum wage is not named. Relative minimum wage in participation, an arrow without a sign: 306 reasons in 46 quarters, 45\% of them lower unemployment when it rises. Without the sign of growth, the graduates raise participation in 15\% of the reasons of technical, 4\% of postgraduate and 3\% of university graduates. Mean share over the nine arrows, 67.4\% ($p$-value 0.041), and without the three of growth, 51.2\% ($p$-value 0.334); below 0.05, more than dealing the signs again gives.}
+\end{table}
+
+\label{sup:order}
+Shapley values treat all orders of the groups alike, and asymmetric ones keep only those in which a cause enters before what it may affect \cite{frye2020}.
+With three levels taken from the causal graph, demand with prices and money, then permits, taxes, graduates and local structure, and last the labor histories, the leading group changed in 19.5\% of the margins over 55 quarters and its sign was kept in 98.6\%.
+The name of the leading group thus depends in part on how the orders are weighed, and its sign hardly does.
+
+\label{sup:attention}
+Attention is not used as a reason.
+Over the 55 quarters, graduates receive 42\% of the attention of the network and are 52\% of its series, while the other two labor rates receive 24\% and are 8\%.
+Among the input groups, attention and the parts of the reason name the same leading group in 32.5\% of the cases.
+
+\subsection{Phases, usual state and slower growth}
+\label{sup:phase-results}
+Table~\ref{sup:tab:phases-by-period} counts the four phases, which decide no hypothesis.
+They are, by whether employment and participation lie above or below their usual state: expansion with entry, employment with exit, search without jobs, and contraction with exit.
+\begin{table}[htbp]
+\centering
+\caption{Phases of the labor market by period (\%).}
+\label{sup:tab:phases-by-period}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ &  &  &  &  & \multicolumn{2}{c}{Same phase (\%)} \\
+\cmidrule(lr){6-7}
+ & Entry & Exit & Search & Contraction & Forecast & Last quarter \\
+\midrule
+\multicolumn{7}{l}{\textit{2012, 92 cases}} \\
+Observed & 82.6 & 9.8 & 1.1 & 6.5 &  &  \\
+Survey error alone & 40.4 & 9.4 & 9.5 & 40.8 &  &  \\
+\multicolumn{7}{l}{\textit{2013--2015, 276 cases}} \\
+Observed & 60.5 & 15.2 & 2.5 & 21.7 &  &  \\
+Survey error alone & 40.8 & 8.9 & 9.1 & 41.1 &  &  \\
+Forecast & 68.8 & 11.6 & 2.5 & 17.0 & 73.2 & 70.7 \\
+\multicolumn{7}{l}{\textit{2016--2019, 368 cases}} \\
+Observed & 28.5 & 8.4 & 2.2 & 60.9 &  &  \\
+Survey error alone & 41.0 & 9.2 & 9.0 & 40.8 &  &  \\
+Forecast & 34.8 & 7.6 & 2.4 & 55.2 & 80.4 & 79.3 \\
+\multicolumn{7}{l}{\textit{2020--2021, 184 cases}} \\
+Observed & 3.8 & 0.0 & 1.1 & 95.1 &  &  \\
+Survey error alone & 40.2 & 10.2 & 10.2 & 39.3 &  &  \\
+Forecast & 4.3 & 1.1 & 2.2 & 92.4 & 94.0 & 95.7 \\
+\multicolumn{7}{l}{\textit{2022--2026, 437 cases}} \\
+Observed & 15.8 & 12.6 & 2.5 & 69.1 &  &  \\
+Survey error alone & 41.4 & 8.5 & 8.5 & 41.7 &  &  \\
+Forecast & 14.6 & 12.4 & 2.7 & 70.3 & 83.8 & 83.1 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Signs of employment and participation against the usual state of the city; the forecast is one quarter ahead. Entry: expansion with entry; exit: employment with exit; search: search without jobs; contraction: contraction with exit. Same phase: share of cases in which the forecast, or the phase of the last quarter, is the observed phase. Before 2012 no city has a usual state. Described, without a test.}
+\end{table}
+
+Table~\ref{sup:tab:energy-by-group-phase} divides the energy by phase and input group.
+The two labor histories hold the largest parts in the four phases, and in a contraction with exit, the most frequent phase, they mostly bring the forecast back to the usual state.
+\begin{table}[htbp]
+\centering
+\caption{Energy that each group of inputs adds to the distance between a city and its usual state, or removes from it, by phase of the city at the forecast origin.}
+\label{sup:tab:energy-by-group-phase}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccccc}
+\toprule
+& \multicolumn{3}{c}{\shortstack{Expansion\\with entry (346)}} & \multicolumn{3}{c}{\shortstack{Employment\\with exit (123)}} & \multicolumn{3}{c}{\shortstack{Search\\without jobs (28)}} & \multicolumn{3}{c}{\shortstack{Contraction\\with exit (745)}} \\[3pt]
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Group & Add & Rem. & Conf. & Add & Rem. & Conf. & Add & Rem. & Conf. & Add & Rem. & Conf. \\
+\midrule
+Employment history & 0.431 & $-$0.445 & 61 & 0.202 & $-$0.054 & 63 & 0.045 & $-$0.113 & 46 & 0.070 & $-$0.412 & 58 \\
+Participation history & 0.330 & $-$0.603 & 56 & 0.063 & $-$0.112 & 61 & 0.167 & $-$0.023 & 54 & 0.074 & $-$0.482 & 64 \\
+Local structure & 0.020 & $-$0.038 & 32 & 0.005 & $-$0.004 & 31 & 0.001 & $-$0.001 & 32 & 0.009 & $-$0.008 & 37 \\
+Permits & 0.026 & $-$0.043 & 44 & 0.007 & $-$0.004 & 52 & 0.003 & $-$0.008 & 54 & 0.012 & $-$0.010 & 49 \\
+Demand, prices and money & 0.062 & $-$0.073 & 57 & 0.016 & $-$0.017 & 61 & 0.024 & $-$0.010 & 71 & 0.041 & $-$0.088 & 65 \\
+Taxes & 0.100 & $-$0.016 & 35 & 0.008 & $-$0.009 & 32 & 0.016 & $-$0.005 & 54 & 0.009 & $-$0.034 & 32 \\
+Graduates & 0.125 & $-$0.118 & 48 & 0.018 & $-$0.011 & 50 & 0.004 & $-$0.013 & 43 & 0.025 & $-$0.043 & 51 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Mean over cases of the positive (Add) and of the negative (Rem.) parts, one quarter ahead, 2013 to 2026, by Equation~(\ref{sup:eq:work}). Conf.: share of cases whose sign both members and both methods give (\%). In parentheses, cases. Described, without a test; the 95\% intervals are in the public folder.}
+\end{table}
+
+Neither a return to the usual state nor a turn was told apart from 2,000 random walks without return (Table~\ref{sup:tab:plane-return-turn}), so the cities are not read as a dissipative system.
+\begin{table}[htbp]
+\centering
+\caption{Return to the usual state, turn and dissipation of the plane of employment and participation.}
+\label{sup:tab:plane-return-turn}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccccc}
+\toprule
+ &  & Walks &  & Walks & \multicolumn{2}{c}{Eigenvalues of $R$} &  \\
+\cmidrule(lr){6-7}
+Plane & Decay & 95th & Turn & 2.5 to 97.5 & Smallest & Largest & Cases \\
+\midrule
+Observed, 2013--2026 & 0.118 & 0.178 & 0.009 & [$-$0.12, 0.09] & 0.086 & 0.151 & 1,035 \\
+Observed, 2016--2019 & 0.100 & 0.175 & $-$0.076 & [$-$0.13, 0.11] & 0.033 & 0.167 & 345 \\
+Observed, 2022--2026 & 0.097 & 0.122 & $-$0.044 & [$-$0.09, 0.08] & 0.041 & 0.153 & 414 \\
+Forecast, 2013--2026 & 0.085 & 0.178 & 0.068 & [$-$0.12, 0.09] & 0.018 & 0.153 & 1,035 \\
+Forecast, 2016--2019 & 0.111 & 0.175 & 0.051 & [$-$0.13, 0.11] & 0.063 & 0.158 & 345 \\
+Forecast, 2022--2026 & 0.096 & 0.122 & $-$0.071 & [$-$0.09, 0.08] & 0.023 & 0.168 & 414 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Walks: walks without return with the survey error and the common part of the data. Return is read only if the decay passes the 95th percentile of the walks; a positive semidefinite dissipation alone is met by short series without return and is not enough. A positive turn says that employment leads participation; it is read only outside the range of the walks.}
+\end{table}
+
+Table~\ref{sup:tab:usual} asks whether the forecast tells a recent rise from a lasting rate.
+One quarter ahead it does, whereas the data do not, and survey error alone would give most of the apparent return from a recent rise.
+Four quarters ahead the forecast does not separate them either, since the interval of the difference reaches zero.
+The terms for the quarter of the year were added after the planned version had been computed, because the usual rate carries the season.
+\begin{table}[htbp]
+\centering
+\caption{Slope of the change of unemployment and of its margins on the usual rate of the city and on the distance to it, in points per point, with 95\% intervals from drawing cities and years again.}
+\label{sup:tab:usual}
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+Change & Slope on & Unemployment & Employment margin & Participation margin \\
+\midrule
+\multicolumn{5}{l}{\textit{One quarter ahead, 1,058 cases}} \\
+Observed & Usual rate & $-0.05$ [$-0.17$, 0.03] & $-0.05$ [$-0.16$, 0.04] & 0.00 [$-0.07$, 0.05] \\
+ & Distance & $-0.12$ [$-0.22$, $-0.04$] & $-0.07$ [$-0.19$, 0.03] & $-0.04$ [$-0.14$, 0.03] \\
+ & Difference & $-0.07$ [$-0.16$, 0.01] & $-0.03$ [$-0.15$, 0.08] & $-0.04$ [$-0.14$, 0.05] \\
+Forecast & Usual rate & $-0.05$ [$-0.10$, $-0.03$] & $-0.11$ [$-0.17$, $-0.05$] & 0.06 [$-0.01$, 0.11] \\
+ & Distance & $-0.11$ [$-0.16$, $-0.08$] & $-0.12$ [$-0.19$, $-0.06$] & 0.02 [$-0.04$, 0.06] \\
+ & Difference & $-0.05$ [$-0.09$, $-0.02$] & $-0.01$ [$-0.09$, 0.06] & $-0.04$ [$-0.11$, 0.03] \\
+\midrule
+\multicolumn{5}{l}{\textit{Four quarters ahead, 920 cases}} \\
+Observed & Distance & $-0.19$ [$-0.41$, $-0.07$] & $-0.17$ [$-0.47$, 0.07] & $-0.02$ [$-0.22$, 0.16] \\
+ & Difference & $-0.13$ [$-0.34$, 0.05] & $-0.09$ [$-0.42$, 0.22] & $-0.04$ [$-0.26$, 0.19] \\
+Forecast & Distance & $-0.15$ [$-0.22$, $-0.09$] & $-0.19$ [$-0.29$, $-0.06$] & 0.04 [$-0.08$, 0.13] \\
+ & Difference & $-0.06$ [$-0.15$, 0.00] & 0.04 [$-0.13$, 0.19] & $-0.10$ [$-0.25$, 0.06] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright With terms for the quarter of the year. Slope on the distance expected from survey error alone: $-0.09$ for unemployment and for the employment margin, 0.00 for participation. Planned version one quarter ahead, without those terms, distance minus usual: 0.06 [$-0.04$, 0.21] in observed unemployment and 0.06 [$-0.01$, 0.19] in forecast unemployment. No correction for several comparisons.}
+\end{table}
+
+Table~\ref{sup:tab:response-to-growth} gives the response of each member to other sizes of growth.
+The trees carry most of it: with past growth alone 2 points lower, 0.13 points through employment one quarter ahead, against 0.01 in the attention network.
+\begin{table}[htbp]
+\centering
+\caption{Response of the forecast margins to a change of growth, by size of the change, member and horizon, in points of unemployment.}
+\label{sup:tab:response-to-growth}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+Quarters & & \multicolumn{2}{c}{Trees} & \multicolumn{2}{c}{Attention network} & \multicolumn{2}{c}{FORCE-Col} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ahead & Growth & Empl. & Part. & Empl. & Part. & Empl. & Part. \\
+\midrule
+\multicolumn{8}{l}{\textit{Past growth alone}} \\
+1 & 0.5 lower & 0.06 & $-$0.06 & 0.00 & 0.00 & 0.03 [0.01, 0.07] & $-$0.03 [$-$0.07, $-$0.01] \\
+ & 2 lower & 0.13 & $-$0.11 & 0.01 & $-$0.01 & 0.07 [0.02, 0.15] & $-$0.06 [$-$0.13, $-$0.01] \\
+ & 2 higher & $-$0.13 & 0.09 & $-$0.02 & 0.01 & $-$0.07 [$-$0.10, $-$0.05] & 0.05 [0.03, 0.07] \\
+4 & 0.5 lower & 0.02 & $-$0.02 & 0.01 & 0.00 & 0.01 [0.01, 0.02] & $-$0.01 [$-$0.02, 0.00] \\
+ & 2 lower & 0.08 & $-$0.07 & 0.02 & $-$0.01 & 0.05 [0.03, 0.08] & $-$0.04 [$-$0.07, $-$0.02] \\
+ & 2 higher & $-$0.17 & 0.14 & $-$0.03 & 0.02 & $-$0.10 [$-$0.13, $-$0.08] & 0.08 [0.06, 0.11] \\
+\midrule
+\multicolumn{8}{l}{\textit{Past and expected growth}} \\
+1 & 0.5 lower & 0.07 & $-$0.06 & 0.01 & 0.00 & 0.04 [0.01, 0.08] & $-$0.03 [$-$0.07, $-$0.01] \\
+ & 2 lower & 0.17 & $-$0.11 & 0.04 & $-$0.01 & 0.10 [0.04, 0.19] & $-$0.06 [$-$0.14, $-$0.01] \\
+ & 2 higher & $-$0.18 & 0.10 & $-$0.08 & 0.02 & $-$0.13 [$-$0.18, $-$0.09] & 0.06 [0.05, 0.08] \\
+4 & 0.5 lower & 0.07 & $-$0.03 & 0.02 & $-$0.01 & 0.04 [0.01, 0.09] & $-$0.02 [$-$0.04, $-$0.01] \\
+ & 2 lower & 0.15 & $-$0.09 & 0.07 & $-$0.02 & 0.11 [0.06, 0.20] & $-$0.05 [$-$0.10, $-$0.02] \\
+ & 2 higher & $-$0.71 & 0.28 & $-$0.18 & 0.05 & $-$0.45 [$-$0.59, $-$0.33] & 0.16 [0.11, 0.22] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Origins of 2022 to 2026 (19). Growth of national activity and of the department changed by the points of the second column over the last four quarters, everything else as it was. In brackets, 95\% intervals from drawing cities and years again. Empl., Part.: employment and participation margins. It changes what the forecaster reads and is not a scenario of the economy.}
+\end{table}
+
+In the cities themselves, one point more of past growth of the production of the department went with unemployment 0.05 points lower one quarter later, with an interval from $-0.12$ to 0.01, so the data do not settle that relation.

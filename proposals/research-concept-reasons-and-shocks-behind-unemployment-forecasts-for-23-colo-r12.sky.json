@@ -1,0 +1,438 @@
+{
+ "system": {
+  "id": "proposal",
+  "title": "Reasons and shocks behind unemployment forecasts for 23 Colombian cities, read in two margins",
+  "family": "Coherent and subnational labor indicators",
+  "year": 2026,
+  "planets": [
+   {
+    "id": "sun",
+    "label": "Reasons and shocks behind unemployment forecasts for 23 Colombian cities, read in two margins",
+    "slot": "sun",
+    "detail": "Reasons and shocks behind unemployment forecasts for 23 Colombian cities, read in two margins",
+    "orbit": 0,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "Reasons and shocks behind unemployment forecasts for 23 Colombian cities, read in two margins",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "topic_app",
+    "label": "Unemployment forecasts for 23 Colombian cities",
+    "slot": "topic_app",
+    "detail": "How much unemployment will change, through which margin and for which reasons.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "How much will unemployment change in each of 23 Colombian cities, through which margin, for which reasons",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "topic_ai",
+    "label": "Shapley values of two margins",
+    "slot": "topic_ai",
+    "detail": "Exact parts of the employment and the participation margin of the constrained forecast.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "The parts are exact Shapley values of these two functions.",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "problem",
+    "label": "Inconsistent forecasts with unverified reasons",
+    "slot": "problem",
+    "detail": "Forecasts of three rates that contradict each other, with reasons nobody checked.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "Mutually inconsistent forecasts of unemployment, employment and participation, with unverified reasons, across 23 Colombian cities.",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "application",
+    "label": "Reading why a city rate moves",
+    "slot": "application",
+    "detail": "Tells jobs lost apart from people who started to search.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "jobs were lost, or people started to search",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "family",
+    "label": "Coherent and subnational labor indicators",
+    "slot": "family",
+    "detail": "City rates that satisfy their accounting identity.",
+    "orbit": 2,
+    "provenance": "grouped",
+    "evidence": {
+     "quote": "It is fitted to 23 cities under one partition.",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "novelty",
+    "label": "Reasons and effects in the same two margins",
+    "slot": "novelty",
+    "detail": "Forecast attributions and shock effects read through one accounting identity; provisional.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "no work that divides forecast attributions by an accounting margin",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "contribution1",
+    "label": "A forecaster with two economic constraints",
+    "slot": "contribution",
+    "detail": "Extension of PTAH for 23 cities: identity between the rates and sign of growth, with inputs in five blocks; the cost of each constraint is measured.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "The cost of each constraint and the value of each kind of source are measured out of sample.",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "contribution2",
+    "label": "Hybrid reasons divided by margin",
+    "slot": "contribution",
+    "detail": "Shapley values and integrated gradients on two families of models; the claim is the division, tested against an undivided reason and one with opposite signs.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "more than an undivided reason and more than one reason read with opposite signs",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "contribution3",
+    "label": "Effects by margin under a causal graph",
+    "slot": "contribution",
+    "detail": "Two dated shocks in the same margins, estimated with intervals and graded by kinds of evidence; reasons are contrasted with the graph and never build it.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "The graph carries cited evidence on each edge and decides the controls before outcomes are examined.",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "contribution4",
+    "label": "Reasons set against city documents",
+    "slot": "contribution",
+    "detail": "Reports read by a fixed form with checked quotes, against the reports of other cities.",
+    "orbit": 1,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "Reports of each city are read by a fixed form with quotes checked by program",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "result1",
+    "label": "The margins add up exactly",
+    "slot": "result",
+    "detail": "Checked on synthetic numbers, by input and by margin.",
+    "orbit": 3,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "with residuals below 1e-14",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "result2",
+    "label": "Only large effects can be told from zero",
+    "slot": "result",
+    "detail": "About four points with 23 cities and the fixed controls.",
+    "orbit": 3,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "only if the true effect is about 3.6 points for the payroll cut or 3.9 for migration",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   },
+   {
+    "id": "conclusion1",
+    "label": "A margin is an account, not a channel",
+    "slot": "conclusion",
+    "detail": "A worker who loses a job and stops searching moves both margins.",
+    "orbit": 3,
+    "provenance": "stated",
+    "evidence": {
+     "quote": "a margin is an account, not a channel",
+     "origin": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r12.md",
+     "retrieved": "2026-12-30"
+    }
+   }
+  ]
+ },
+ "links": [
+  {
+   "from": "family",
+   "to_system": "vera2025",
+   "to": "family",
+   "rel": "shares-family-with"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "vera2025",
+   "to": "topic_app",
+   "rel": "about"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "girolimetto2025",
+   "to": "problem",
+   "rel": "addresses"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "girolimetto2025",
+   "to": "novelty",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution2",
+   "to_system": "buckmann2021",
+   "to": "topic_app",
+   "rel": "about"
+  },
+  {
+   "from": "contribution2",
+   "to_system": "buckmann2021",
+   "to": "topic_ai",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "blagov2026",
+   "to": "novelty",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "ferguson2019",
+   "to": "novelty",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "callaway2021",
+   "to": "problem",
+   "rel": "about"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "penaloza2022",
+   "to": "topic_app",
+   "rel": "about"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "lebow2022",
+   "to": "topic_app",
+   "rel": "about"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "fernandez2017",
+   "to": "topic_app",
+   "rel": "about"
+  },
+  {
+   "from": "contribution2",
+   "to_system": "biccari2026",
+   "to": "result1",
+   "rel": "about"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "bonilla2023",
+   "to": "result2",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "renson2026",
+   "to": "conclusion1",
+   "rel": "about"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "imbens2004",
+   "to": "result1",
+   "rel": "about"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "wang2024",
+   "to": "topic_ai",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "vidal2025",
+   "to": "topic_app",
+   "rel": "about"
+  },
+  {
+   "from": "contribution4",
+   "to_system": "rauh2026",
+   "to": "topic_app",
+   "rel": "about"
+  },
+  {
+   "from": "contribution2",
+   "to_system": "bhardwaj2026",
+   "to": "topic_ai",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution3",
+   "to_system": "cerqua2023",
+   "to": "topic_ai",
+   "rel": "about"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "florez2018",
+   "to": "result1",
+   "rel": "about"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "liu2020",
+   "to": "result1",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "koklev2025",
+   "to": "topic_ai",
+   "rel": "extends"
+  },
+  {
+   "from": "contribution1",
+   "to_system": "raies2025",
+   "to": "result1",
+   "rel": "about"
+  }
+ ],
+ "problem_tree": {
+  "central": {
+   "text": "Mutually inconsistent forecasts of unemployment, employment and participation, with unverified reasons, across 23 Colombian cities."
+  },
+  "causes": [
+   {
+    "id": "DC1",
+    "text": "Short and noisy city series weaken models fitted to one city at a time."
+   },
+   {
+    "id": "DC2",
+    "text": "Separate forecasts of three rates tied by one identity contradict each other."
+   },
+   {
+    "id": "DC3",
+    "text": "Forecast attributions stay detached from city reports and from estimated effects of dated shocks."
+   }
+  ],
+  "effects": [
+   {
+    "id": "EF1",
+    "text": "City forecasts compare poorly with simple statistical references.",
+    "caused_by": [
+     "DC1"
+    ]
+   },
+   {
+    "id": "EF2",
+    "text": "The margin that moves unemployment stays hidden from the analyst.",
+    "caused_by": [
+     "DC2"
+    ]
+   },
+   {
+    "id": "EF3",
+    "text": "Reasons of a model are read as causes of unemployment.",
+    "caused_by": [
+     "DC3"
+    ]
+   }
+  ]
+ },
+ "pillars": [
+  {
+   "id": "C1",
+   "label": "City forecasts from several kinds of sources, tied by one identity",
+   "detail": "One forecaster, an extension of the two hybrids of the earlier studies, forecasts 23 cities from five blocks of inputs under two constraints: the three rates satisfy their identity, and lower growth does not lower unemployment.",
+   "contribution": "contribution1"
+  },
+  {
+   "id": "C2",
+   "label": "Reasons by margin, checked and documented",
+   "detail": "Shapley values and integrated gradients say how much acts through employment and how much through participation; the observed margins test it and city reports document it.",
+   "contribution": "contribution2"
+  },
+  {
+   "id": "C3",
+   "label": "Effects by margin under a causal graph",
+   "detail": "The effects of dated shocks, among them the yearly rises of the minimum wage, are estimated in the same margins, with an exposure measured before each shock, controls fixed by a graph, and no verdict.",
+   "contribution": "contribution3"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "The identity costs less than 0.03 points of MAE in the employment rate against the free version, and the unemployment forecast stays within 0.10 points of the best statistical reference at one quarter (upper one-sided 95% bounds).",
+   "pillar": "C1",
+   "experiments": []
+  },
+  {
+   "id": "H2",
+   "statement": "The forecast names the margin that dominates the observed change of a city more often than simple references do, the seasonal ones included, one quarter ahead.",
+   "pillar": "C2",
+   "experiments": []
+  },
+  {
+   "id": "H3",
+   "statement": "City reports record the movement behind a last-year reason of their own city better than the reports of other cities of the same year, over the inputs that differ between cities. It is a check of documentation, not of the reason.",
+   "pillar": "C2",
+   "experiments": []
+  },
+  {
+   "id": "H4",
+   "statement": "Estimated quantity, not a tested hypothesis since r08: the effect of each shock on the unemployment rate and its two margins, between a city at the upper quartile of the dose and one at the lower quartile, with its 95% interval.",
+   "pillar": "C3",
+   "experiments": []
+  },
+  {
+   "id": "H5",
+   "statement": "The leading confirmed reason of each margin gives the direction of its observed movement more often than the leading reason of the undivided forecast.",
+   "pillar": "C2",
+   "experiments": []
+  }
+ ]
+}

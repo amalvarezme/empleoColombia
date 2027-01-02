@@ -1,0 +1,278 @@
+% Supplement, section 4: errors, intervals and stored forecasts.
+\section{Errors, intervals and stored forecasts}
+\label{sup:errors}
+\subsection{Errors by method, city, period and input}
+\label{sup:tables-of-errors}
+Table~\ref{sup:tab:rates} adds the other two rates and the squared error to the comparison of methods.
+Two ablations had a lower squared error of unemployment than FORCE-Col, which had the lowest among the compared methods.
+\begin{table}[htbp]
+\centering
+\caption{Further errors one quarter ahead over the 47 quarters, in percentage points: mean absolute error of employment (Emp.) and participation (Part.) and root mean square error (RMSE) of unemployment.}
+\label{sup:tab:rates}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc@{\hspace{1.8em}}lccc}
+\toprule
+Method & Emp. & Part. & RMSE & Method & Emp. & Part. & RMSE \\
+\midrule
+FORCE-Col & 1.154 & 1.129 & 1.265 & TabICLv2 & 1.181 & 1.155 & 1.296 \\
+\textit{Ablations} & & & & TSMixer & 1.196 & 1.190 & 1.292 \\
+Without the sign of growth & 1.153 & 1.133 & 1.255 & PSANH network & 1.231 & 1.232 & 1.326 \\
+Attention network alone & 1.168 & 1.134 & 1.287 & \quad with its linear part & 1.229 & 1.217 & 1.331 \\
+Trees alone & 1.176 & 1.148 & 1.306 & PSANH & 1.216 & 1.187 & 1.367 \\
+Free version, corrected & 1.159 & 1.139 & 1.256 & Gradient boosting & 1.284 & 1.238 & 1.397 \\
+\textit{References} & & & & Boosting and SARIMA & 1.251 & 1.197 & 1.397 \\
+AutoETS & 1.338 & 1.235 & 1.376 & LSTNet and SARIMA & 1.257 & 1.167 & 1.454 \\
+Local linear & 1.344 & 1.298 & 1.450 & LSTNet & 1.252 & 1.174 & 1.458 \\
+Pooled ridge & 1.246 & 1.162 & 1.527 & Ridge and SARIMA & 1.246 & 1.164 & 1.490 \\
+SARIMA & 1.356 & 1.263 & 1.646 & Chronos-2 & 1.267 & 1.173 & 1.420 \\
+AutoARIMA & 1.401 & 1.201 & 1.646 & TabPFN-TS & 1.324 & 1.212 & 1.485 \\
+Linear panel & 1.441 & 1.337 & 1.810 & & & & \\
+Persistence & 1.468 & 1.165 & 1.944 & & & & \\
+Seasonal naive & 1.884 & 1.762 & 2.066 & & & & \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.98\linewidth}{\footnotesize\raggedright Extra error of employment from the identity four quarters ahead: 0.047 points, with an upper bound of 0.125, above its limit of 0.03. Upper bound of the difference between FORCE-Col and a reference four quarters ahead: $-0.007$ points for persistence and the seasonal naive forecast, $-0.001$ for AutoETS. With blocks of two years, one quarter ahead, upper bounds of $-0.005$ points for the cost of the identity and of at most $-0.032$ against the references. Three rates fitted apart, one quarter ahead: unemployment 0.40 points on average from the value implied by the other two, above 0.05 in 90\% of 1,081 cases.}
+\end{table}
+
+Table~\ref{sup:tab:errors-by-city} gives the error of each city in points and in persons, beside the best of the eight references in that city.
+That reference was chosen after seeing the errors, so the comparison is harder on FORCE-Col than any single rule would be.
+\begin{table}[htbp]
+\centering
+\caption{Error of the unemployment rate one quarter ahead by city.}
+\label{sup:tab:errors-by-city}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccclcc}
+\toprule
+ & \multicolumn{2}{c}{FORCE-Col} & Fewer inputs & \multicolumn{3}{c}{Best reference} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-7}
+City & Points & Persons & Points & Method & Points & Persons \\
+\midrule
+Armenia & 1.11 & 1,612 & 1.17 & Pooled ridge & 1.17 & 1,716 \\
+Barranquilla & 0.61 & 5,617 & 0.60 & SARIMA & 0.65 & 6,012 \\
+Bogot\'a & 0.58 & 25,455 & 0.59 & Local linear & 0.62 & 27,210 \\
+Bucaramanga & 0.80 & 4,947 & 0.79 & AutoARIMA & 0.94 & 5,744 \\
+Cali & 0.64 & 7,574 & 0.64 & AutoETS & 0.80 & 9,572 \\
+Cartagena & 0.85 & 3,787 & 0.86 & Persistence & 0.82 & 3,656 \\
+C\'ucuta & 0.88 & 4,027 & 0.90 & AutoETS & 0.98 & 4,498 \\
+Florencia & 1.10 & 776 & 1.11 & Pooled ridge & 1.30 & 912 \\
+Ibagu\'e & 1.53 & 3,728 & 1.51 & AutoETS & 1.41 & 3,420 \\
+Manizales & 0.80 & 1,944 & 0.76 & AutoETS & 0.79 & 1,902 \\
+Medell\'in & 0.77 & 15,914 & 0.75 & AutoETS & 0.87 & 18,086 \\
+Monter\'ia & 1.03 & 2,044 & 1.05 & SARIMA & 1.08 & 2,148 \\
+Neiva & 0.92 & 1,504 & 0.90 & SARIMA & 0.99 & 1,624 \\
+Pasto & 0.64 & 1,082 & 0.64 & AutoETS & 0.72 & 1,220 \\
+Pereira & 1.01 & 3,303 & 1.00 & Pooled ridge & 1.07 & 3,484 \\
+Popay\'an & 0.99 & 1,321 & 0.98 & Pooled ridge & 1.20 & 1,601 \\
+Quibd\'o & 1.71 & 785 & 1.73 & AutoETS & 1.57 & 725 \\
+Riohacha & 1.15 & 701 & 1.16 & AutoETS & 1.23 & 759 \\
+Santa Marta & 0.92 & 1,984 & 0.92 & Pooled ridge & 1.01 & 2,163 \\
+Sincelejo & 0.80 & 1,010 & 0.80 & Pooled ridge & 0.80 & 996 \\
+Tunja & 1.14 & 907 & 1.12 & Local linear & 1.02 & 819 \\
+Valledupar & 1.04 & 2,093 & 1.03 & AutoETS & 1.04 & 2,099 \\
+Villavicencio & 0.77 & 1,982 & 0.78 & AutoETS & 0.86 & 2,216 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Mean absolute error over the 47 scored quarters. Persons: error in points times the labor force of the quarter over 100. Fewer inputs: without production, relative inflation, expected growth, local structure and enrolment at SENA. Best reference: the lowest of the eight economic and statistical references in that city, chosen after seeing the errors, without a test.}
+\end{table}
+
+Table~\ref{sup:tab:short-hypotheses-by-period} repeats the primary measures of H1, H2 and H5 by period and by survey region.
+No row is a test, since a period holds few years and a region at most seven cities.
+\begin{table}[htbp]
+\centering
+\caption{Primary measures of H1, H2 and H5 by period and by survey region, described without a verdict.}
+\label{sup:tab:short-hypotheses-by-period}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccrccrccc}
+\toprule
+ & \multicolumn{3}{c}{H1} & \multicolumn{3}{c}{H2} & \multicolumn{4}{c}{H5} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-11}
+ & Error & Ref. & Empl. & $n$ & Named & Diff. & $n$ & Agree & Und. & Opp. \\
+\midrule
+\multicolumn{11}{l}{\textit{By period, all the cities}} \\
+All 47 quarters & 0.95 & $-$0.09 & $-$0.023 & 964 & 66.0 & 1.5 & 1,224 & 50.2 & 3.0 & $-$0.2 \\
+2013--2015 & 0.88 & $-$0.08 & $-$0.040 & 253 & 67.2 & 1.8 & 242 & 50.0 & 8.2 & $-$1.0 \\
+2016--2019 & 0.86 & $-$0.02 & $-$0.014 & 323 & 71.8 & 3.4 & 472 & 51.9 & 3.8 & $-$0.9 \\
+2020--2021 & 4.05 & 0.02 & 0.082 & 178 & 69.1 & $-$7.1 & 228 & 47.8 & $-$0.3 & 5.9 \\
+2022--2026 & 1.06 & $-$0.16 & $-$0.019 & 388 & 60.3 & $-$0.2 & 510 & 48.6 & $-$0.8 & 0.8 \\
+\midrule
+\multicolumn{11}{l}{\textit{By survey region, 47 quarters}} \\
+Bogot\'a (1) & 0.58 & $-$0.04 & $-$0.031 & 42 & 61.9 & $-$2.1 & 54 & 51.9 & 4.9 & $-$3.5 \\
+Caribbean (7) & 0.91 & $-$0.09 & $-$0.033 & 285 & 62.1 & 4.5 & 364 & 50.3 & 4.5 & $-$0.3 \\
+Central (7) & 1.03 & $-$0.10 & $-$0.009 & 301 & 68.1 & $-$2.4 & 364 & 50.0 & 5.6 & $-$2.6 \\
+Eastern (4) & 0.90 & $-$0.09 & 0.006 & 172 & 68.0 & 0.6 & 216 & 50.5 & $-$2.6 & 1.7 \\
+Pacific (4) & 0.99 & $-$0.09 & $-$0.055 & 164 & 67.7 & 4.3 & 226 & 49.6 & $-$4.2 & 4.3 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright H1: error of FORCE-Col; its difference with the closest of the eight references; extra error of employment against the free version (points). H2: cases; share of dominant margins named (\%); smallest difference with the four references (percentage points). H5: confirmed cases; agreement of the divided reason (\%); its difference with the undivided reason and with one reason of opposite sign (percentage points). Differences are means of yearly values. Periods rest on two to five years. In 2020 and 2021 the closest reference of H1 is AutoETS, with an error of 4.03 points. In parentheses, cities of each region.}
+\end{table}
+
+Table~\ref{sup:tab:other-inputs} gives the error of the versions with fewer inputs.
+The inputs that are new in this study were not expected to lower the error; they enter because a reason can name only what the forecaster reads.
+\begin{table}[htbp]
+\centering
+\caption{Mean absolute error of unemployment, in points, of FORCE-Col with fewer inputs, by horizon and, one quarter ahead, by period.}
+\label{sup:tab:other-inputs}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Inputs & One & Four & One to four & 2013--2019 & 2022--2026 & \emph{p-value} \\
+\midrule
+All & 0.948 & 1.449 & 1.233 & 0.868 & 1.065 & -- \\
+Histories and national series & 0.947 & 1.430 & 1.229 & 0.869 & 1.064 & 1.000 \\
+Labor histories only & 0.942 & 1.493 & 1.247 & 0.875 & 1.040 & 1.000 \\
+Without the added series & 0.948 & 1.435 & 1.225 & 0.871 & 1.060 & 1.000 \\
+Histories and city records & 0.944 & 1.501 & 1.258 & 0.875 & 1.046 & 1.000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Added series: departmental production, relative inflation, expected growth, local structure and enrolment at SENA. \emph{p-value}: against all the inputs one quarter ahead, signs of years exchanged, two-sided with Holm, significance at 0.05.}
+\end{table}
+
+\subsection{Ranks by city and by year}
+\label{sup:ranks}
+Twenty-one methods were ranked by their mean absolute error of unemployment in each of the 23 cities and in each of the 12 years.
+FORCE-Col has the lowest mean rank at one quarter (Table~\ref{sup:tab:short-ranks}), over the mean of one to four quarters and at four quarters.
+By city it is separated from all but two of the others one quarter ahead, from all but three over the mean of the four and from all but one four quarters ahead; by year, from 15, 9 and 3 of the 20.
+Twelve years give the test little power, and 23 cities that share the shocks of the country give it more than they should, so the two readings bound what the data say.
+\begin{table}[htbp]
+\centering
+\caption{Mean rank of 21 methods by the error of unemployment one quarter ahead, over 23 cities and over 12 years, with the \emph{p-value} of FORCE-Col against each one.}
+\label{sup:tab:short-ranks}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccc@{\hspace{0.8em}}lcccc}
+\toprule
+ & \multicolumn{2}{c}{Cities} & \multicolumn{2}{c}{Years} & & \multicolumn{2}{c}{Cities} & \multicolumn{2}{c}{Years} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Method & Rank & \emph{p-value} & Rank & \emph{p-value} & Method & Rank & \emph{p-value} & Rank & \emph{p-value} \\
+\midrule
+FORCE-Col & 3.26 & -- & 3.33 & -- & LSTNet & 11.30 & $<$0.001 & 12.00 & 0.012 \\
+TabICLv2 & 4.22 & 0.051 & 4.67 & 0.622 & TabPFN-TS & 11.78 & $<$0.001 & 13.33 & 0.010 \\
+TSMixer & 4.70 & 0.051 & 5.00 & 0.532 & Local linear & 11.87 & $<$0.001 & 12.50 & 0.012 \\
+PSANH network, linear part & 7.13 & 0.015 & 7.83 & 0.212 & Ridge and SARIMA & 12.00 & $<$0.001 & 11.42 & 0.010 \\
+PSANH network & 7.17 & 0.015 & 7.25 & 0.212 & Pooled ridge & 12.91 & $<$0.001 & 11.75 & 0.012 \\
+PSANH & 7.35 & $<$0.001 & 7.67 & 0.012 & SARIMA & 15.35 & $<$0.001 & 16.25 & 0.010 \\
+Boosting and SARIMA & 8.61 & $<$0.001 & 6.42 & 0.212 & AutoARIMA & 16.26 & $<$0.001 & 16.67 & 0.010 \\
+Gradient boosting & 8.78 & $<$0.001 & 7.92 & 0.020 & Linear panel & 17.78 & $<$0.001 & 14.08 & 0.020 \\
+AutoETS & 9.61 & 0.008 & 9.50 & 0.020 & Persistence & 19.00 & $<$0.001 & 19.33 & 0.010 \\
+Chronos-2 & 10.96 & $<$0.001 & 12.92 & 0.010 & Seasonal naive & 19.91 & $<$0.001 & 19.33 & 0.010 \\
+LSTNet and SARIMA & 11.04 & $<$0.001 & 11.83 & 0.010 &  & & & &  \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Rank 1 is the lowest error. \emph{p-value}: Wilcoxon signed-rank test, two-sided, with the Holm correction over 20 methods, significant below 0.05. The Friedman test over the 21 methods gives $p$-values below 0.001 in both columns of ranks. One quarter ahead FORCE-Col has the lower error in 15 cities against TabICLv2 and in 15 against TSMixer. Ablations are not ranked.}
+\end{table}
+
+\subsection{Interval, direction and what the identity adds}
+\label{sup:readings-of-forecasts}
+Four readings of the stored forecasts were added after the results were known, and none has a verdict.
+The first builds an interval from past errors (Table~\ref{sup:tab:interval}).
+The errors of all the cities up to the origin were divided by the mean size of the quarterly change of their city, and their 90\% quantile, corrected for a finite sample, was multiplied by that size at the origin.
+Only targets already observed at the origin enter, and the first eight scored quarters only calibrate.
+Inside 2020 and 2021 the interval covered 53.3\% of the outcomes one quarter ahead, so it does not protect against a crisis.
+Zero change lies outside it in 13.4\% of the cases one quarter ahead and in 0.3\% four quarters ahead.
+\begin{table}[htbp]
+\centering
+\caption{Coverage of a nominal 90\% interval for unemployment built from past errors of FORCE-Col, without 2020 and 2021 except in the last column (\%), its mean half width (points), and the mean excess of the forecast rate of the 23 cities together over the observed one (Sum, points).}
+\label{sup:tab:interval}
+\footnotesize
+\begin{tabular}{ccccccccc}
+\toprule
+Quarters & & & Half & \multicolumn{2}{c}{Coverage by city} & Lowest & Within 2020 & \\
+ahead & Cases & Coverage & width & Lowest & Highest & year & and 2021 & Sum \\
+\midrule
+1 & 897 & 90.3 & 2.1 & 74 (Santa Marta) & 100 & 84 (2019) & 53.3 & 0.11 \\
+2 & 851 & 86.4 & 2.4 & 65 (Santa Marta) & 100 & 72 (2022) & 38.0 & 0.18 \\
+3 & 805 & 84.7 & 2.8 & 57 (Cartagena) & 97 & 55 (2022) & 25.5 & 0.34 \\
+4 & 759 & 83.9 & 2.9 & 52 (Cartagena) & 100 & 53 (2022) & 23.4 & 0.46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second asks how often a forecast gives the direction of the change of unemployment right (Table~\ref{sup:tab:direction}).
+Persistence gives no direction, and the two seasonal rules are the change of the same quarter one year before and the mean of the past changes of that quarter.
+\begin{table}[htbp]
+\centering
+\caption{Cases in which the forecast gives the direction of the change of unemployment right (\%), and advantage of FORCE-Col by year in points, with its one-sided $p$-value after the Holm correction in parentheses.}
+\label{sup:tab:direction}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{One quarter ahead} & \multicolumn{2}{c}{Change of 1 point or more} & \multicolumn{2}{c}{Four quarters ahead} \\
+Method & Right & Advantage & Right & Advantage & Right & Advantage \\
+\midrule
+FORCE-Col & 77.9 & -- & 90.1 & -- & 62.5 & -- \\
+\midrule
+Seasonal naive & 69.4 & 8.3 (0.012) & 79.6 & 10.0 (0.008) & -- & -- \\
+Local linear & 72.6 & 5.3 (0.002) & 83.1 & 8.0 (0.004) & 52.4 & 10.1 (0.078) \\
+SARIMA & 68.8 & 9.1 (0.003) & 80.3 & 10.9 (0.007) & 53.2 & 8.8 (0.140) \\
+Pooled ridge & 71.4 & 6.4 (0.086) & 80.0 & 11.2 (0.021) & 51.1 & 10.6 (0.140) \\
+AutoARIMA & 63.1 & 14.8 (0.002) & 71.5 & 19.3 (0.004) & 43.7 & 18.1 (0.002) \\
+AutoETS & 75.1 & 2.9 (0.012) & 84.9 & 6.0 (0.021) & 54.3 & 6.3 (0.154) \\
+Linear panel & 74.4 & 3.4 (0.087) & 85.8 & 5.7 (0.047) & 55.4 & 7.4 (0.154) \\
+Same quarter, one year before & 71.4 & 6.4 (0.006) & 79.1 & 11.6 (0.002) & 46.8 & 16.8 (0.029) \\
+Mean of that quarter & 75.9 & 2.1 (0.086) & 85.4 & 6.0 (0.004) & 46.0 & 15.9 (0.003) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Cases: 1,081, 604 and 1,012, in the 47 quarters. Dash: gives no direction. A $p$-value below 0.05 marks an advantage of FORCE-Col. Other learned methods, described without a test, were right one quarter ahead in 72.8 to 79.0\% of the cases; the highest were TSMixer (79.0), TabICLv2 (78.4) and the PSANH network (78.4).}
+\end{table}
+
+The third asks what the identity adds to a reason.
+The free version names another dominant margin in 13.3\% of the 1,081 cases, and it names the observed one in 65.7\% of the 964 cases scored, against 66.0\% with the identity, a difference of 0.1 points by year (lower limit $-2.1$, $p$-value 0.48).
+Corrected afterwards, it names it in 66.2\% ($p$-value 0.60).
+Its two margins miss its own forecast change of unemployment by 0.40 points on average, while that change has a mean size of 1.12 points.
+
+The fourth asks whether two cities with forecast changes no more than 0.2 points apart, but different dominant forecast margins, also have different observed ones.
+In the training of the reasons they differed in 45.1\% of the 607 pairs that the forecast separates and in 42.0\% of the others, a gain of 3.3 points by year ($p$-value 0.15).
+One of the four versions of this reading passes its test before any correction, so the gain is not taken as shown.
+
+\subsection{Forecasts of quarters not yet published}
+\label{sup:present}
+FORCE-Col was fitted with the quarters up to the end of 2025 and read the panel up to the third quarter of 2026 to forecast the next four (Table~\ref{sup:tab:present}).
+These forecasts are public since 1 January 2027 (01:27 UTC), before DANE published the first of those quarters, as the release \href{https://github.com/amalvarezme/empleoColombia/releases/tag/forecasts-2026Q4-constrained}{\texttt{forecasts-2026Q4-constrained}} of the repository, with the three forecast rates.
+The SHA-256 digest of the stored file is {\scriptsize\texttt{ca44129e8af5e8cdc1b27cea7acc1efef46b\allowbreak 1474ac956f2fcb578a26d47dc09b}}.
+They are not scored yet.
+\begin{table}[htbp]
+\centering
+\caption{Forecast unemployment rate of each city in the four quarters after the panel (\%), and the two margins of its forecast change from the third to the fourth quarter of 2026, in points.}
+\label{sup:tab:present}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{4}{c}{Unemployment rate} & \multicolumn{2}{c}{Margins of the change} \\
+City & 2026 Q4 & 2027 Q1 & 2027 Q2 & 2027 Q3 & Employment & Participation \\
+\midrule
+Armenia & 9.1 & 11.1 & 9.3 & 9.1 & $-2.45$ & 1.11 \\
+Barranquilla & 9.4 & 9.7 & 9.3 & 9.2 & $-2.45$ & 1.63 \\
+Bogot\'a & 7.1 & 8.9 & 8.0 & 7.6 & $-0.12$ & $-0.37$ \\
+Bucaramanga & 7.9 & 9.1 & 7.9 & 7.8 & $-0.84$ & 0.25 \\
+Cali & 8.1 & 10.0 & 8.6 & 8.4 & $-1.38$ & $-0.13$ \\
+Cartagena & 13.1 & 13.2 & 12.6 & 12.4 & $-1.06$ & 0.44 \\
+C\'ucuta & 9.5 & 12.2 & 10.1 & 9.7 & $-1.67$ & 0.76 \\
+Florencia & 8.8 & 11.2 & 10.5 & 9.8 & $-0.97$ & 1.57 \\
+Ibagu\'e & 10.1 & 12.4 & 11.2 & 10.2 & $-1.98$ & 0.95 \\
+Manizales & 7.8 & 8.8 & 8.0 & 7.6 & $-1.06$ & 0.29 \\
+Medell\'in & 7.4 & 8.9 & 7.6 & 7.5 & $-0.64$ & 0.24 \\
+Monter\'ia & 10.2 & 11.0 & 10.3 & 9.7 & $-1.15$ & 0.08 \\
+Neiva & 8.2 & 9.7 & 8.3 & 8.6 & $-1.26$ & $-0.97$ \\
+Pasto & 8.4 & 9.8 & 8.7 & 8.1 & $-0.71$ & $-0.14$ \\
+Pereira & 8.1 & 9.2 & 8.2 & 8.0 & $-2.40$ & 0.79 \\
+Popay\'an & 8.3 & 10.4 & 8.9 & 8.6 & $-1.28$ & 0.39 \\
+Quibd\'o & 22.7 & 25.0 & 23.6 & 23.0 & $-2.40$ & 1.70 \\
+Riohacha & 10.9 & 13.6 & 12.0 & 11.5 & $-0.75$ & 0.82 \\
+Santa Marta & 8.6 & 9.8 & 8.5 & 8.5 & $-2.10$ & 1.96 \\
+Sincelejo & 11.4 & 12.0 & 11.4 & 10.8 & $-1.74$ & 0.44 \\
+Tunja & 11.4 & 12.5 & 11.7 & 11.3 & $-1.99$ & 0.25 \\
+Valledupar & 9.5 & 10.5 & 9.3 & 9.3 & $-1.58$ & 1.03 \\
+Villavicencio & 7.0 & 8.0 & 7.4 & 7.2 & $-0.86$ & 0.15 \\
+\bottomrule
+\end{tabular}
+\end{table}

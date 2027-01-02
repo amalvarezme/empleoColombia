@@ -1,0 +1,85 @@
+% Supplement, section 2: equations of the readings that the article describes without a hypothesis.
+\section{Equations}
+\label{sup:equations}
+The notation is that of the article: $u$, $e$ and $p$ are the unemployment, employment and participation rates, $M^{e}$ and $M^{p}$ the two margins of a change in unemployment, $c$ a city and $t$ a quarter.
+
+\subsection{Phases, energy and return to the usual state}
+\label{sup:phases}
+Section 3.4 of the article defines the position $\mathbf{x}_{c,t}\in\mathbb{R}^{2}$ of a city, its distance to the usual state in units of its own scales, and the energy $H_{c,t}=\frac12\lVert\mathbf{x}_{c,t}\rVert^{2}$.
+The scales are the standard deviations of the distances of the city over all the quarters before $t$ with a usual state, at least four.
+The forecast position $\hat{\mathbf{x}}_{c,t+1}$ uses the usual state of its own quarter and the scales of the origin, so a change of scale is never read as a movement.
+Let $\boldsymbol{\chi}_{j}\in\mathbb{R}^{2}$ be the Shapley part of input group $j$ in the step $\hat{\mathbf{x}}_{c,t+1}-\mathbf{x}_{c,t}$ and $\boldsymbol{\chi}_{0}\in\mathbb{R}^{2}$ the mean step over the past origins.
+The energy is quadratic, so its change divides exactly among the $J$ groups,
+\begin{equation}
+\hat{H}_{c,t+1}-H_{c,t}=\bar{\mathbf{x}}_{c,t}^{\top}\boldsymbol{\chi}_{0}+\sum_{j=1}^{J}W_{j},\qquad W_j=\bar{\mathbf{x}}_{c,t}^{\top}\boldsymbol{\chi}_{j},\qquad \bar{\mathbf{x}}_{c,t}=\tfrac12\bigl(\mathbf{x}_{c,t}+\hat{\mathbf{x}}_{c,t+1}\bigr).
+\label{sup:eq:work}
+\end{equation}
+A positive $W_j$ says that the group takes the forecast away from the usual state, and a negative one that it brings it back.
+The energy of an economic block is the sum of its groups.
+The policy rate belongs to one group and to another block, so its part was approximated; the same approximation applied to every series has a correlation of 0.997 with the exact energy.
+
+One step of the plane, common to all the cities, splits into two parts,
+\begin{equation}
+\mathbf{x}_{c,t+1}-\mathbf{x}_{c,t}=(\boldsymbol{\Omega}-\mathbf{R})\,\mathbf{x}_{c,t}+\boldsymbol{\xi}_{c,t},\qquad \boldsymbol{\Omega}^{\top}=-\boldsymbol{\Omega},\quad \mathbf{R}^{\top}=\mathbf{R},
+\label{sup:eq:step}
+\end{equation}
+where $\boldsymbol{\Omega}\in\mathbb{R}^{2\times2}$ turns the state and keeps its energy, $\mathbf{R}\in\mathbb{R}^{2\times2}$ takes energy away and $\boldsymbol{\xi}_{c,t}\in\mathbb{R}^{2}$ is the error.
+For forecasts, $\hat{\mathbf{x}}_{c,t+1}$ takes the place of $\mathbf{x}_{c,t+1}$.
+The decay is half the trace of $\mathbf{R}$, and the sign of the turn says which rate leads the other.
+The cities can be read as a dissipative Hamiltonian system, one that returns to its usual state, only under two conditions.
+The first is a positive semidefinite $\mathbf{R}$, which short series meet even when nothing returns: it held in every simulated sample of 23 cities whose rates never return.
+The second is therefore a decay above the 95th percentile of the one that such walks without return give.
+
+\subsection{Division by group of persons}
+\label{sup:groups}
+Let $\ell$ be a group of persons, $\nu_\ell$ its share of the population of working age and $e_\ell$ and $p_\ell$ its rates, so that $e=\sum_\ell\nu_\ell e_\ell$ and $p=\sum_\ell\nu_\ell p_\ell$.
+Between a state $a$ and a state $b$, each margin divides exactly into what the groups did and how their shares changed,
+\begin{equation}
+M^{q}(a,b)=\kappa^{q}\sum_{\ell}\Bigl[\underbrace{\tfrac{\nu_{\ell,a}+\nu_{\ell,b}}{2}\,(q_{\ell,b}-q_{\ell,a})}_{\text{behavior}}+\underbrace{\Bigl(\tfrac{q_{\ell,a}+q_{\ell,b}}{2}-\tfrac{q_a+q_b}{2}\Bigr)(\nu_{\ell,b}-\nu_{\ell,a})}_{\text{composition}}\Bigr],\qquad q\in\{e,p\},
+\label{sup:eq:groups}
+\end{equation}
+with $\kappa^{e}=-50\,(1/p_a+1/p_b)$ and $\kappa^{p}=50\,(e_a+e_b)/(p_a\,p_b)$.
+It is an account of who moved and not a cause, and it applies to observed changes only.
+
+\subsection{Usual and recent unemployment}
+\label{sup:usual}
+Let $\bar{u}_{c,t}$ be the usual rate of the city, the mean of the same quarter in the earlier years.
+Each margin of the later change, observed or forecast, is regressed on it and on the distance to it,
+\begin{equation}
+M^{q}_{c,t}=\theta^{q}_{0}+\theta^{q}_{1}\,\bar{u}_{c,t}+\theta^{q}_{2}\,(u_{c,t}-\bar{u}_{c,t})+\eta^{q}_{c,t}.
+\label{sup:eq:usual}
+\end{equation}
+A negative $\theta^{q}_{2}$ says that a recent rise is undone, and through which margin.
+An error in $u_{c,t}$ pushes $\theta_{2}$ below zero by itself, so the size expected from survey error alone is given beside it.
+
+\subsection{Permutation tests of the contrasts}
+\label{sup:permutation}
+For the payroll cut, let $\tilde{y}_{c}(\beta_0)$ be the change of the outcome in city $c$ minus $\beta_0$ times its dose, and $\tilde{E}_{c}$ the exposure, both after removing the controls.
+The statistic and its probability with $B$ reassignments $\tilde{E}^{(b)}$ of the exposure among the cities are
+\begin{equation}
+\mathcal{T}(\tilde{E},\beta_0)=\frac{\bigl|\sum_{c}\tilde{E}_{c}\,\tilde{y}_{c}(\beta_0)\bigr|}{\sqrt{\sum_{c}\tilde{E}_{c}^{2}\,\tilde{y}_{c}(\beta_0)^{2}}},\qquad
+\pi(\beta_0)=\frac{1+\sum_{b=1}^{B}\mathbf{1}\bigl[\mathcal{T}(\tilde{E}^{(b)},\beta_0)\geq\mathcal{T}(\tilde{E},\beta_0)\bigr]}{1+B},
+\label{sup:eq:probability}
+\end{equation}
+and the 95\% interval holds the values with $\pi(\beta_0)>0.05$.
+Dividing by the standard error keeps the test valid in large samples when the variables are uncorrelated but not independent \cite{yu2020}.
+
+For the minimum wage, $\tilde{D}_{c,y}$ is the dose of city $c$ in year $y$ and $r_{c,y}(\theta_0)$ the outcome minus $\theta_0$ times the dose, both without the means of city and year.
+The statistic is
+\begin{equation}
+\mathcal{S}(\theta_0)=\Bigl|\sum_{c,y}\tilde{D}_{c,y}\,r_{c,y}(\theta_0)\Bigr|,
+\label{sup:eq:wage}
+\end{equation}
+compared with two sets of draws: the rises dealt again among the years, and the bites dealt again among the cities.
+It is not divided by its error, because the bite of a city changes so little that the divided one could reject no size.
+
+\subsection{Agreement of the reasons with the graph}
+\label{sup:agreement}
+Let $\mathcal{A}$ be the arrows of the causal graph from a series $j$ to a margin $q$ that carry a sign $\sigma_{jq}\in\{-1,1\}$, and $\mathcal{N}_{jq}$ the cases in which the reason of that series is confirmed in that margin and larger than 95\% of its parts in the panel without signal.
+With $\phi^{q}_{j}$ the part of the series and $\delta_{j}$ its change from the past origins to the case, the agreement is
+\begin{equation}
+A=\frac{1}{|\mathcal{A}|}\sum_{(j,q)\in\mathcal{A}}\frac{1}{|\mathcal{N}_{jq}|}\sum_{(c,t)\in\mathcal{N}_{jq}}\mathbf{1}\bigl[\operatorname{sign}\phi^{q}_{j}(c,t)\,\operatorname{sign}\delta_{j}(c,t)=\sigma_{jq}\bigr],
+\label{sup:eq:agreement}
+\end{equation}
+and its probability is the share of draws, with the signs dealt again among the arrows, that reach it.
+Every arrow weighs the same, so a series with many cases does not decide.

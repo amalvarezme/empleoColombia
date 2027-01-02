@@ -1,0 +1,26 @@
+{
+  "components": [
+    "data",
+    "compared methods",
+    "axes of comparison",
+    "measures by component",
+    "tests with their unit",
+    "readings without a hypothesis",
+    "illustrative examples"
+  ],
+  "encodings": [
+    "solid arrows",
+    "dashed arrow",
+    "light gray fill",
+    "green panels"
+  ],
+  "caption": "Flow of the assessment, from the data to the tests and the illustrative examples. Circles: axes of comparison. Green: measures of the four components. Gray: readings without a hypothesis. Dashed arrow: illustration only.",
+  "widthFraction": 1.0,
+  "provenance": {
+    "script": {
+      "path": "paper/Figures/assessment-workflow.tex",
+      "sha256": "e3fc4ccf9237cd1336b28ca9aa3a279f75dc0948485f73a0d3f6b31a62412dfa"
+    },
+    "inputs": []
+  }
+}

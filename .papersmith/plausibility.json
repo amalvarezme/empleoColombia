@@ -1,0 +1,8 @@
+{
+ "idea": "Unemployment in 23 Colombian cities is described by three answers kept apart: how each change divides between employment and participation, what identified shocks changed, and what a coherent forecast used. For each shock separately, we test whether more exposed cities followed a different employment path than placebo dates and exposures produce, and we draw a conclusion only where the design could detect an effect of published size. The payroll contribution cut of Law 1607 of 2012 and Venezuelan migration are estimated with both exposures in the same model, and their correlation is reported before outcomes are examined. A causal graph, supported by quantitative and qualitative studies, justifies the controls. The coherent forecast comes from a neural network pooled across cities, compared with statistical references, and its reasons are explained with Shapley values.",
+ "idea_sha256": "2d2331a5026294d538fb10c280332f0e910c0cca627c93d30d98c64c78778328",
+ "accepted_by": "operator",
+ "accepted_at": "2026-12-26T17:46:53Z",
+ "pool_sha256": "83a6811a3476857a9d4bb2c70e1b1bdde890b9f3bc72f18c2776042260fd7684",
+ "top5": []
+}

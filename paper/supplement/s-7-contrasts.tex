@@ -1,0 +1,194 @@
+% Supplement, section 7: causal graph and every version of the contrasts.
+\section{Causal graph and contrasts of the shocks}
+\label{sup:effects}
+\subsection{Arrows of the causal graph and their sources}
+\label{sup:arrows}
+Table~\ref{sup:tab:arrows-and-sources} gives the source behind each arrow, or says that it is assumed.
+Where both appear, the study speaks of that relation, but the graph was closed with the arrow as assumed.
+Three language models judged 20 statements taken from the arrows of the shocks and two false ones mixed in, and rejected both false ones; a person then accepted the graph.
+The signs of the assumed arrows come from economic argument and were not part of that review.
+Permits precede work in building, activity and production raise the demand for labor, a higher policy rate makes credit dearer, a minimum wage closer to local wages makes formal work costlier, and graduates enter the search for work.
+For the policy rate, the only coefficient found, a control variable in a study of the minimum wage \cite{arango2020}, has the sign opposite to the assumed one.
+
+\begin{table}[htbp]
+\centering
+\caption{Arrows of the accepted causal graph and the source behind each one: from the shocks to the margins above, from the inputs of the forecaster to the employment rate ($e$) and the participation rate ($p$) below.}
+\label{sup:tab:arrows-and-sources}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Arrow & Level & Sign & Source \\
+\midrule
+Coverage in 2010 $\times$ payroll cut $\to$ formal jobs & city & $+$ & \cite{kugler2017}; Law 1607 of 2012 \\
+Coverage in 2010 $\times$ payroll cut $\to$ informal jobs & city & $-$ & \cite{fernandez2017}; Law 1607 of 2012 \\
+Migration $\to$ participation & city & not fixed & \cite{bonilla2023} \\
+Migration $\to$ employment & city & not fixed & assumed; \cite{penaloza2022,lebow2022} \\
+Ties with Venezuela before 2013 $\to$ migrant share in 2013 & city & none & assumed \\
+Ties with Venezuela $\times$ crisis $\to$ employment & city & none & assumed \\
+Mining share $\times$ fall of oil prices $\to$ employment & department & none & assumed \\
+Manufacturing share $\to$ coverage in 2010 & city & none & assumed \\
+Manufacturing share $\to$ later employment & city & none & assumed \\
+Migration $\to$ prices of what is not traded & city & none & assumed \\
+Migration $\to$ production of the department & department & none & assumed \\
+Minimum wage against local wages $\to$ informality & city & $+$ & assumed; \cite{arango2020} \\
+Minimum wage against local wages $\to$ employment & city & $-$ & assumed; \cite{garcia2025,arango2020} \\
+Sensitivity to the cycle $\times$ national activity $\to$ employment & city and country & none & assumed \\
+\midrule
+Building permits & city & $e$: $+$; $p$: none & assumed \\
+National activity & country & $e$: $+$; $p$: no sign & assumed; \cite{arango2020} \\
+Production of the department & department & $e$: $+$; $p$: no sign & assumed \\
+Expected growth & country & $e$: $+$; $p$: no sign & assumed \\
+Policy rate & country & $e$: $-$; $p$: none & assumed \\
+Minimum wage against local wages & city & $e$: $-$; $p$: no sign & assumed; \cite{garcia2025,arango2020} \\
+Graduates (technical, university, postgraduate) & city & $e$: none; $p$: $+$ & assumed \\
+Enrolment at SENA & city & $e$: none; $p$: no sign & assumed \\
+Taxes; inflation of the city; informality & country, city & $e$: none; $p$: none & assumed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The graph implies that some variables are independent once others are given.
+Of the 21 pairs that the panel can examine before the shocks, tested with the estimate already known, two were rejected after the Holm correction: cities with more manufacturing also had a minimum wage closer to local wages (correlation 0.68, $p$-value 0.025) and less mining ($-0.44$, $p$-value 0.040).
+The graph was not redrawn.
+
+\subsection{Payroll cut}
+\label{sup:payroll}
+Table~\ref{sup:tab:effect} gives every version of the contrast, with the statistic of Section~\ref{sup:permutation} and 9,999 reassignments.
+The three controls were chosen before the outcomes were opened.
+The causal graph, read by a program, asks only for the share of manufacturing, and the plan was to use the list of the program, so the article reports both estimates.
+Removing or reversing each doubtful arrow leads to that control or to none.
+After the three controls only 29\% of the variation of the dose is left, although exposure and dose have a correlation of 0.97, and the quartiles of the dose are 10 points of coverage apart.
+Earlier formality is not a control because it is the dose under another name.
+
+The employment and the participation of a year are the means of the quarters present in both years compared, and unemployment and its margins are computed from those means.
+An effect was to be named only if its interval excluded zero and that of the false date did not.
+Public employment, calculated last, moved with the dose, so the plan withdraws the causal reading.
+A published study states that the cut excluded government employees \cite{fernandez2017}, and the law leaves out public entities that file no income tax; some state-owned companies do file it, so a small part of public employment may have been covered.
+
+The second estimate compares each city with a forecast of FORCE-Col trained on nothing later than the last quarter before the shock, $T_k$,
+\begin{equation}
+M^{q}\bigl(\hat{\mathbf{s}}_{c,T_k+h\mid T_k},\mathbf{s}_{c,T_k+h}\bigr)=\check{\beta}^{q,k}_{h}D^{k}_{c}+\check{\boldsymbol{\gamma}}^{q\top}_{h}\mathbf{r}_{c}+\check{\varepsilon}^{q}_{c,h},
+\label{sup:eq:gap}
+\end{equation}
+where $\mathbf{s}$ holds the rates, $D^{k}_{c}$ is the dose, $\mathbf{r}_{c}$ holds the controls, and the check marks the counterparts of the terms of the main regression.
+It reaches four quarters, so it is compared with the first estimate for 2013.
+Studies that compare affected and unaffected workers found more formal employment \cite{kugler2017} and less informality \cite{fernandez2017}, whereas moving a worker from an informal to a formal job changes neither margin of a city.
+
+\begin{table}[htbp]
+\centering
+\caption{Every version of the difference between cities by dose of the payroll cut from 2012 to 2015, in points between cities one quartile distance apart in the dose, with 95\% intervals from the exchange of exposures between cities.}
+\label{sup:tab:effect}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+Version & Unemployment & Employment margin & Participation margin \\
+\midrule
+Main: three controls, 23 cities & 0.42 [$-0.80$, 1.59] & $-1.38$ [$-4.35$, 2.88] & 1.81 [$-2.04$, 4.25] \\
+Without C\'ucuta & 0.43 [$-0.77$, 1.57] & $-1.27$ [$-4.18$, 2.86] & 1.70 [$-2.07$, 4.07] \\
+Manufacturing as only control & 0.10 [$-0.59$, 1.43] & $-1.69$ [$-3.92$, 1.46] & 1.79 [$-0.37$, 3.83] \\
+Migration exposure as only control & 0.14 [$-0.59$, 1.00] & $-0.72$ [$-2.71$, 1.12] & 0.85 [$-0.54$, 2.58] \\
+Without earlier unemployment & 0.72 [$-0.40$, 2.06] & $-1.31$ [$-4.36$, 2.79] & 2.03 [$-1.22$, 4.35] \\
+Without manufacturing & $-0.07$ [$-0.60$, 0.69] & $-0.76$ [$-2.63$, 1.04] & 0.68 [$-0.68$, 2.36] \\
+Without the share born in Venezuela & 0.09 [$-0.53$, 1.20] & $-1.69$ [$-3.90$, 1.35] & 1.78 [$-0.54$, 3.91] \\
+No control & 0.07 [$-0.62$, 0.95] & $-0.84$ [$-2.74$, 1.02] & 0.90 [$-0.45$, 2.54] \\
+With the earlier trend added & 0.43 [$-0.79$, 1.60] & $-1.38$ [$-4.35$, 2.88] & 1.81 [$-2.03$, 4.24] \\
+With size of firms added & 0.56 [$-2.00$, 3.01] & $-1.59$ [$-9.19$, 5.93] & 2.16 [$-4.00$, 8.21] \\
+With schooling added & 0.26 [$-1.30$, 1.61] & $-1.94$ [$-4.77$, 3.66] & 2.20 [$-3.00$, 4.46] \\
+With age added & 0.43 [$-0.70$, 1.59] & $-1.11$ [$-4.03$, 3.10] & 1.54 [$-2.24$, 4.05] \\
+One region left out, five times & 0.20 to 0.41 & $-2.70$ to $-0.91$ & 1.27 to 3.04 \\
+One city left out, 23 times & 0.04 to 0.70 & $-2.04$ to $-0.36$ & 0.70 to 2.27 \\
+Synthetic comparison of thirds & 0.20 & $-0.74$ & 1.12 \\
+\midrule
+2013 only & 0.21 [$-0.50$, 0.83] & $-0.42$ [$-2.05$, 2.07] & 0.63 [$-1.83$, 2.13] \\
+2013 against the forecast & 0.17 [$-0.97$, 1.15] & 0.04 [$-1.94$, 2.79] & 0.13 [$-2.34$, 1.68] \\
+\midrule
+False date, 2009 to 2012 & $-0.82$ [$-2.76$, 1.03] & $-2.11$ [$-6.81$, 2.20] & 1.29 [$-2.12$, 4.94] \\
+Changes from 2007 to 2012 & 0.35 [$-1.75$, 2.83] & 0.56 [$-5.56$, 5.82] & $-0.21$ [$-4.09$, 5.00] \\
+Migration shock, 2007 to 2012 & $-1.15$ [$-2.44$, 0.34] & $-3.27$ [$-6.03$, $-0.94$] & 2.12 [0.18, 4.72] \\
+Public employment, 2012 to 2015 & \multicolumn{3}{c}{$-0.45$ [$-0.80$, $-0.21$] per 100 people aged 15 or more} \\
+Public employment, 2009 to 2012 & \multicolumn{3}{c}{$-0.42$ [$-0.91$, 0.12]} \\
+Public employment, 2010 to 2011 & \multicolumn{3}{c}{$-0.01$ [$-0.39$, 0.34]} \\
+\midrule
+Omitted cause, relative to manufacturing & 0.15 & 0.27 & 0.23 \\
+Omitted cause, relative to the share born in Venezuela & 0.55 & 1.05 & 1.76 \\
+Omitted cause, relative to earlier unemployment & 1.28 & 12.03 & 6.16 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Rows without brackets give ranges or single estimates. Last three rows: strength that would cancel the estimate. Public employment: mostly not covered by the cut; the two earlier windows have the unemployment before 2009 as control. Planted effects were covered in 93.3\% of the samples for the payroll cut and in 92.9\% for migration.}
+\end{table}
+
+\subsection{Minimum wage}
+\label{sup:wage}
+The rules for the minimum wage were fixed after the other results were known, and its statistic was changed once, after a check on shuffled data and a first reading of the rise of the following year, and before the effect itself was read.
+Planted effects of 0, 0.5 and 1 point had to be covered in at least 93\% of the simulated samples, 1,000 with the cities exchanged and 1,000 with the years.
+In shuffled data the design finds an effect of about 0.34 points of unemployment in 80\% of the samples.
+The check with the following year was repeated, beyond the plan, without 2025, whose following rise, that of 2026, is far larger than the others.
+Table~\ref{sup:tab:wage} gives every version and Figure~\ref{sup:fig:wage} the contrast year by year.
+The parts of the relative minimum wage in the reasons of the forecast averaged 0.02 points in each margin.
+The panel ends with a rise of the minimum wage of 23\% and the earthquake of 10 August 2026, which are marked in time and not estimated.
+
+\begin{table}[htbp]
+\centering
+\caption{Every version of the contrast of the yearly rise of the minimum wage, in points between a city at the upper and one at the lower quartile of the bite in a year with the mean rise, with 95\% intervals from the exchange of years or of cities, the wider of the two.}
+\label{sup:tab:wage}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+Version & Unemployment & Employment margin & Participation margin \\
+\midrule
+Main: 15 rises, 23 cities & $-0.03$ [$-0.71$, 0.34] & 0.40 [$-0.23$, 1.54] & $-0.43$ [$-1.55$, $-0.05$] \\
+\emph{p-value} after Holm & 0.81 & 0.27 & 0.18 \\
+\midrule
+With the bite as a control & $-0.16$ [$-0.81$, 0.49] & 0.65 [$-0.71$, 2.06] & $-0.82$ [$-1.97$, 0.30] \\
+Mean bite of two years & 0.02 [$-0.73$, 0.40] & 0.56 [$-0.33$, 1.58] & $-0.54$ [$-1.55$, 0.05] \\
+Rise above inflation & $-0.16$ [$-2.04$, 1.02] & 0.03 [$-3.55$, 2.15] & $-0.19$ [$-2.31$, 2.73] \\
+Without 2023 & 0.15 [$-0.82$, 0.94] & 0.20 [$-1.21$, 1.64] & $-0.05$ [$-1.17$, 0.99] \\
+Without the Caribbean region & 0.06 [$-0.58$, 0.62] & 0.17 [$-0.48$, 1.32] & $-0.12$ [$-1.12$, 0.44] \\
+With the response to national growth & $-0.04$ [$-0.82$, 0.21] & 0.39 [$-0.35$, 1.47] & $-0.43$ [$-1.59$, $-0.07$] \\
+The same response, from 2013 on & $-0.06$ [$-0.63$, 0.13] & 0.35 [$-0.08$, 1.83] & $-0.41$ [$-1.98$, 0.02] \\
+One year left out, 15 times & $-0.10$ to 0.15 & 0.20 to 0.53 & $-0.53$ to $-0.05$ \\
+One city left out, 23 times & $-0.11$ to 0.06 & 0.32 to 0.48 & $-0.51$ to $-0.32$ \\
+\midrule
+Rise of the following year & $-0.04$ [$-1.04$, 0.86] & $-1.00$ [$-2.16$, 0.15] & 0.96 [$-0.05$, 1.96] \\
+The same, without 2025 & 0.12 [no limits] & $-0.93$ [no limits] & 1.05 [no limits] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright \emph{p-value} from the exchange of years or cities, the larger of the two, significance at 0.05. Planted effects were covered in at least 95.8\% of the samples for unemployment, 93.6\% for employment and 90.1\% for participation; the unemployment interval is conservative when years are exchanged (97.2\%). Margins of opposite sign: 83\% of 1,288 changes between the same quarter of two years, 82\% from survey error alone.}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/effect-wage.pdf}
+\caption{Rise of the minimum wage in each year against the slope on the bite that year, scaled to the distance between its quartiles, for the change of unemployment (a), its employment margin (b) and its participation margin (c). Filled: the 15 years compared; hollow: first three quarters of 2026, described only.}
+\label{sup:fig:wage}
+\end{figure}
+
+\subsection{Evidence of several kinds and its grade}
+\label{sup:grades}
+One estimate with 23 cities cannot settle a small effect, so evidence of other kinds was set beside it, under four grades fixed beforehand.
+A case is supported by several kinds if the interval excludes zero, the placebo checks pass, the sign holds without each region, and a law or record and a published estimate of the same sign exist.
+It is an estimate only if the first two hold without the rest, and documented only if laws, reports or studies state the effect while the interval contains zero.
+Any other case is open, which is not a finding of no effect.
+Table~\ref{sup:tab:grades} applies the rule, whose use for the minimum wage was added after its estimate was known.
+For migration, C\'ucuta alone holds 77\% of the exposure left after the controls, so a result with all the cities would compare it with the rest.
+The reasons of the forecast never count as evidence of an effect.
+\begin{table}[htbp]
+\centering
+\caption{Grade of the evidence for each shock and margin, and what decides it.}
+\label{sup:tab:grades}
+\footnotesize
+\begin{tabular}{L{3.9cm}L{2.5cm}L{8.2cm}}
+\toprule
+Shock, margin & Grade & What decides it \\
+\midrule
+Payroll cut, both margins & open & interval contains zero; public employment moved with the dose; studies on formal jobs only \\
+Minimum wage, employment & documented only & interval contains zero; a decree and published studies in which employment falls \\
+Minimum wage, participation & open & interval excludes zero, but the check of the following year has no limits without 2025; coverage 90.1\% \\
+Migration, both margins & open & not estimated: the placebo fails and the coverage is below 93\%; 11 of 211 passages of reports name it \\
+\bottomrule
+\end{tabular}
+\end{table}

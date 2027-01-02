@@ -1,0 +1,128 @@
+% Supplement, section 8: data on people, groups, regions and elements not executed.
+\section{People, regions and elements not executed}
+\label{sup:people}
+\subsection{Versions with data on people}
+\label{sup:versions-people}
+Data on people were tried on the forecaster without the sign of growth and not on FORCE-Col, so they say nothing of the final model by themselves.
+Seven versions read none, the name of the city as a control, the rates of 12 groups by sex, age and education, traits of households that enter through gates, and group rates smoothed by boosted trees, by TabNet \cite{arik2019} or by a transformer adapted to tables \cite{gorishniy2021}, which learns a code for each category, such as a level of education or a stratum.
+A piece of data stayed if it lowered the error of unemployment one quarter ahead from 2013 to 2019, and the chosen version was scored once from 2022 to 2026 (Table~\ref{sup:tab:people-versions}).
+No difference was told apart from no data on people: the Friedman $p$-value over the 7 years of selection is 0.098, and every paired $p$-value is 1.0 after the Holm correction.
+\begin{table}[htbp]
+\centering
+\caption{Versions with data on people, on the forecaster without the sign of growth: error of unemployment one quarter ahead, in points, and log loss of the table model, the mean negative logarithm of the probability given to the observed state of a person.}
+\label{sup:tab:people-versions}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Error} & \multicolumn{2}{c}{Log loss} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Version & 2013--2019 & 2022--2026 & 2013--2019 & 2022--2026 \\
+\midrule
+No data on people & 0.856 & 1.035 & -- & -- \\
+With city name & 0.856 & -- & -- & -- \\
+With group rates & 0.860 & -- & -- & -- \\
+With gated traits (chosen) & 0.847 & 1.034 & -- & -- \\
+Table model, trees & 0.864 & -- & 0.687 & 0.684 \\
+Table model, TabNet & 0.868 & -- & 0.696 & 0.694 \\
+Table model, transformer & 0.863 & -- & 0.696 & 0.698 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Years of the quarter in which the forecast is made, so each period has one scored quarter fewer than in Table~5 of the article, where the version without data on people has 0.869 and 1.045. Dash: not a table model, or not scored in 2022 to 2026 because it was not chosen.}
+\end{table}
+
+Respondents are few once divided by field of study: in one month of 2024 a typical city had 129 with a university degree or more in business and law, 59 in engineering, industry and construction, and 5 in agriculture, so no rate by field and city is given.
+Gender identity and sexual orientation, asked in recent years, were left out because respondents are few and the data are sensitive.
+
+\subsection{Groups behind a change, and regions}
+\label{sup:groups-results}
+Table~\ref{sup:tab:groups-two-periods} divides the observed yearly change of unemployment by group of persons with Equation~(\ref{sup:eq:groups}), in the pandemic and after it.
+In the pandemic, the behavior of women raised unemployment by about 2.8 points through employment and lowered it by 2.0 through participation, against 1.2 and 0.6 for men.
+Phone surveys of 2020 likewise showed that women lost their jobs more often than men in thirteen Latin American countries, Colombia among them \cite{berniell2023}.
+Composition is small in every period.
+When the contrasts of the article are applied to what each group adds to a margin, no group stands apart.
+\begin{table}[htbp]
+\centering
+\caption{Division of the observed yearly change of unemployment by group of persons, in points, with 95\% intervals.}
+\label{sup:tab:groups-two-periods}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Employment margin} & \multicolumn{2}{c}{Participation margin} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Group & Behavior & Composition & Behavior & Composition \\
+\midrule
+\multicolumn{5}{l}{\textit{2020--2021}} \\
+Men & 1.23 [1.13, 1.35] & $-$0.14 [$-$0.21, $-$0.08] & $-$0.55 [$-$0.64, $-$0.48] & 0.10 [0.05, 0.15] \\
+Women & 2.80 [2.68, 2.90] & $-$0.04$^{\circ}$ [$-$0.09, 0.02] & $-$2.02 [$-$2.11, $-$1.93] & $-$0.04$^{\circ}$ [$-$0.10, 0.01] \\
+15--24 & 0.90 [0.82, 0.98] & $-$0.18 [$-$0.22, $-$0.14] & $-$0.67 [$-$0.74, $-$0.60] & 0.12 [0.08, 0.15] \\
+25--54 & 2.31 [2.20, 2.44] & $-$0.09 [$-$0.14, $-$0.03] & $-$1.33 [$-$1.41, $-$1.25] & 0.06 [0.01, 0.10] \\
+55+ & 0.81 [0.74, 0.89] & 0.08 [0.05, 0.12] & $-$0.57 [$-$0.63, $-$0.50] & $-$0.11 [$-$0.15, $-$0.08] \\
+Sec. or less & 3.10 [2.96, 3.22] & 0.20 [0.13, 0.27] & $-$2.00 [$-$2.10, $-$1.90] & $-$0.19 [$-$0.24, $-$0.12] \\
+Above sec. & 0.93 [0.84, 1.03] & $-$0.38 [$-$0.43, $-$0.33] & $-$0.57 [$-$0.65, $-$0.50] & 0.24 [0.20, 0.28] \\
+\midrule
+\multicolumn{5}{l}{\textit{2022--2026}} \\
+Men & $-$0.53 [$-$0.58, $-$0.48] & $-$0.07 [$-$0.09, $-$0.04] & 0.05 [0.02, 0.09] & 0.05 [0.02, 0.07] \\
+Women & $-$1.19 [$-$1.24, $-$1.13] & $-$0.10 [$-$0.12, $-$0.07] & 0.59 [0.54, 0.62] & 0.06 [0.04, 0.09] \\
+15--24 & $-$0.25 [$-$0.28, $-$0.22] & $-$0.19 [$-$0.21, $-$0.18] & 0.04 [0.01, 0.07] & 0.16 [0.14, 0.17] \\
+25--54 & $-$1.15 [$-$1.20, $-$1.11] & $-$0.11 [$-$0.13, $-$0.08] & 0.46 [0.42, 0.49] & 0.10 [0.08, 0.12] \\
+55+ & $-$0.31 [$-$0.34, $-$0.28] & 0.13 [0.12, 0.15] & 0.14 [0.11, 0.17] & $-$0.15 [$-$0.17, $-$0.13] \\
+Sec. or less & $-$1.30 [$-$1.35, $-$1.24] & $-$0.03$^{\circ}$ [$-$0.06, 0.00] & 0.60 [0.56, 0.64] & $-$0.02$^{\circ}$ [$-$0.05, 0.01] \\
+Above sec. & $-$0.42 [$-$0.46, $-$0.37] & $-$0.14 [$-$0.16, $-$0.11] & 0.04 [0.00, 0.07] & 0.13 [0.11, 0.15] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Sec.: upper secondary education. Mean of cities and quarters, by the period of the last quarter of the change. Intervals from 500 resamples of persons within city and quarter hold the survey error, not the variation between quarters. Circle: the interval holds zero, so the part is not named. An account of who moved, not a cause.}
+\end{table}
+
+Table~\ref{sup:tab:shares-by-level} divides the yearly changes of unemployment and its margins by level: the city holds 53 to 83\% outside the pandemic and 8 to 25\% in it, the country 3 to 35\% and 59 to 91\%, and the region 1 to 17\% in every period.
+The share of the city never exceeded in unemployment what noise independent between cities gives, so a large share does not show that a city has its own dynamics.
+\begin{table}[htbp]
+\centering
+\caption{Shares of the yearly changes that are common to the 23 cities, to a survey region and to one city, in percent.}
+\label{sup:tab:shares-by-level}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Data} & Random & \multicolumn{2}{c}{Noise} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+Period & Country & Region & City & Region & Country & City \\
+\midrule
+\multicolumn{7}{l}{\textit{Unemployment}} \\
+2007--12 & 11 & 14 & 75 & 16 & 4 & 81 \\
+2013--15 & 7 & 14 & 80 & 17 & 4 & 81 \\
+2016--19 & 16 & 14 & 69 & 15 & 4 & 80 \\
+2020--21 & 82 & 6 & 12 & 3 & 4 & 79 \\
+2022--26 & 35 & 12 & 53 & 12 & 4 & 79 \\
+\midrule
+\multicolumn{7}{l}{\textit{Employment margin}} \\
+2007--12 & 14 & 16 & 71 & 16 & 4 & 81 \\
+2013--15 & 13 & 12 & 75 & 16 & 4 & 81 \\
+2016--19 & 7 & 17 & 75 & 17 & 4 & 80 \\
+2020--21 & 91 & 1 & 8 & 2 & 4 & 79 \\
+2022--26 & 30 & 14 & 57 & 13 & 4 & 80 \\
+\midrule
+\multicolumn{7}{l}{\textit{Participation margin}} \\
+2007--12 & 13 & 12 & 75 & 16 & 4 & 82 \\
+2013--15 & 13 & 10 & 77 & 16 & 4 & 81 \\
+2016--19 & 3 & 14 & 83 & 18 & 4 & 79 \\
+2020--21 & 59 & 15 & 25 & 7 & 4 & 79 \\
+2022--26 & 14 & 17 & 69 & 16 & 4 & 80 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.96\linewidth}{\footnotesize\raggedright Random: mean share of regions of the same sizes formed at random. Noise: mean of 9,999 draws of independent normal noise with the spread of each city. Period of the last quarter of the change. Of the 15 regional shares, only that of participation in 2020 and 2021 passes the 95th percentile of 9,999 random regions.}
+\end{table}
+
+\subsection{Elements planned and not executed}
+\label{sup:omitted}
+The main one is a comparison with the yearly projections of unemployment of the central bank, which could not be gathered in full.
+The recent reports on urban labor markets of 13 metropolitan areas were not read.
+The planned contrast of the pandemic by the exposure of the sectors was exploratory, and its check before the pandemic failed, so it has no causal reading.
+Two principal components replaced the planned map of the city states with UMAP (\texttt{city-states.png} in the folder \texttt{supplement-tables}).
+The planned curve of the loss with its terms apart is not shown, because the trees minimize a single term and the penalty of the sign of growth is zero in most batches of the network once the sign holds.
+The range drawn around the forecast examples was planned over the trees and the 15 networks, and it spans the trees and the 5 repetitions, each a mean of 3 networks.
+The maps of the learned categories of education and stratum, and by period, are not shown.
+None of these omissions changes a declared criterion.

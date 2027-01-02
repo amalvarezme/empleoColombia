@@ -1,0 +1,124 @@
+% Closing diagram of the experimental setup, block es-assessment.
+% The markers name the seven levels that the caption enumerates.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\definecolor{pgink}{HTML}{20252B}
+\definecolor{pgaccent}{HTML}{4E9A83}
+\newcommand{\labelsize}{\fontsize{8.4}{10.1}\selectfont}
+\newcommand{\titlesize}{\fontsize{9.4}{11.3}\selectfont\bfseries}
+\newcommand{\name}[1]{{\bfseries #1}}
+\tikzset{
+  every node/.style={font=\labelsize, text=pgink, align=center, inner sep=0pt, outer sep=0pt},
+  own/.style={draw=pgink, line width=0.9pt, rounded corners=1.5pt, fill=white},
+  neutral/.style={own},
+  frame/.style={draw=pgink, line width=0.9pt, rounded corners=3pt, fill=white},
+  component/.style={draw=pgink, line width=1.6pt, rounded corners=3pt, fill=pgaccent!25},
+  reading/.style={rounded corners=1.5pt, fill=black!12},
+  swatch/.style={minimum width=7mm, minimum height=3.6mm},
+  title/.style={font=\titlesize, anchor=north west, align=left},
+  badge/.style={circle, fill=pgink, text=white, font=\titlesize, minimum size=5mm},
+  stop/.style={circle, draw=pgink, line width=0.9pt, fill=white, minimum size=2mm},
+  line/.style={draw=pgink, line width=0.9pt, rounded corners=1.5pt},
+  flow/.style={line, -{Stealth[length=2mm]}},
+  main line/.style={draw=pgink, line width=1.6pt},
+  main flow/.style={main line, -{Stealth[length=2.6mm]}},
+  illustrates/.style={flow, dash pattern=on 3pt off 2pt},
+}
+\begin{document}
+\begin{tikzpicture}
+% ------------------------------------------------ measures by component (the other rows hang from this one)
+% node: measures by component
+\node[component, minimum width=33mm, minimum height=29.5mm] (c1) {};
+\node[component, minimum width=56mm, minimum height=29.5mm, right=3mm of c1] (c2) {};
+\node[component, minimum width=30mm, minimum height=29.5mm, right=8.5mm of c2] (c3) {};
+\node[component, minimum width=29.5mm, minimum height=29.5mm, right=2.5mm of c3] (c4) {};
+\foreach \n/\t in {1/{Constrained\\forecaster},2/{Divided reasons},3/{Agreement\\with reports},4/{Contrasts\\by margin}}{
+  \node[badge, below right=1.5mm and 1.5mm of c\n.north west] (b\n) {\n};
+  \node[title, right=1.3mm of b\n.north east, anchor=north west, yshift=-0.7mm] {\t};
+}
+\node[own, minimum width=30.2mm, minimum height=14mm, above=1.5mm of c1.south] {error, cost of each\\constraint, interval,\\direction of the rate};
+\node[own, minimum width=28mm, minimum height=9mm, below right=8.5mm and 1.5mm of c2.north west] (named) {dominant margin\\named};
+\node[own, minimum width=20.5mm, minimum height=9mm, right=4.5mm of named] (direction) {agreement\\in direction};
+\node[own, minimum width=28mm, minimum height=9mm, above right=1.5mm and 1.5mm of c2.south west] (faith) {deletion, relevance\\by city, biplot};
+\node[reading, minimum width=20.5mm, minimum height=9mm, right=4.5mm of faith] (phases) {phases, return,\\energy};
+\node[own, minimum width=27mm, minimum height=14mm, above=1.5mm of c3.south] {own report minus\\others, decoys,\\a person reads};
+\node[own, minimum width=27mm, minimum height=14mm, above=1.5mm of c4.south] {payroll cut,\\minimum wage,\\signs of the graph};
+
+% ------------------------------------------------ axes: four stops on one arrow
+% node: axes of comparison
+\coordinate (a0) at ([shift={(3mm,7mm)}]c1.north west);
+\node[stop, right=19mm of a0] (a2) {};
+\node[stop, right=30mm of a2] (a3) {};
+\node[stop, right=30mm of a3] (a4) {};
+\node[above=1mm of a2] {47 or 55\\quarters};
+\node[above=1mm of a3] {One to four\\quarters ahead};
+\node[above=1mm of a4] {Period, city,\\input source};
+
+% ------------------------------------------------ compared methods
+% node: compared methods
+\node[frame, minimum width=93mm, minimum height=17.5mm, above right=17.5mm and 0mm of c1.north west] (methods) {};
+\node[title, below right=1.3mm and 2mm of methods.north west] {Compared methods, 5 repetitions};
+\node[neutral, minimum width=21.5mm, minimum height=9.3mm, above right=1.5mm and 1.5mm of methods.south west] (m1) {\name{FORCE-Col}};
+\node[neutral, minimum width=19mm, minimum height=9.3mm, right=1.5mm of m1] (m2) {\name{Eight}\\references};
+\node[neutral, minimum width=26.5mm, minimum height=9.3mm, right=1.5mm of m2] (m3) {\name{Twelve} learned\\and hybrid ones};
+\node[neutral, minimum width=18.5mm, minimum height=9.3mm, right=1.5mm of m3] (m4) {\name{Ablations}};
+
+% ------------------------------------------------ data
+% node: data
+\node[neutral, minimum width=93mm, minimum height=7mm, above=4mm of methods] (panel) {\name{City panel:} 23 cities, 79 quarters};
+\node[neutral, minimum width=30mm, minimum height=10mm] (reports) at (c3 |- methods) {\name{City reports}\\64, 2013 to 2015};
+
+% ------------------------------------------------ tests, each with its unit
+% node: tests with their unit
+\node[neutral, minimum width=68mm, minimum height=10mm, below right=4.5mm and 0mm of c1.south west] (t1) {\name{Signs exchanged over years}\\12 years, Holm over three hypotheses};
+\node[neutral, minimum width=30mm, minimum height=10mm] (t2) at (c3 |- t1) {\name{Signs exchanged}\\23 cities};
+\node[neutral, minimum width=29.5mm, minimum height=10mm] (t3) at (c4 |- t1) {\name{Dose reassigned}\\cities or years};
+
+% ------------------------------------------------ illustrative examples and readings without a hypothesis
+% node: illustrative examples
+\node[own, minimum width=47mm, minimum height=10mm, below right=3.5mm and 0mm of t1.south west] (examples) {\name{Four cities fixed beforehand}\\forecasts, outcomes, parts};
+\node[neutral, minimum width=32mm, minimum height=10mm, right=3mm of examples] (micro) {\name{Survey microdata}\\12 groups};
+% node: readings without a hypothesis
+\node[reading, minimum width=37.5mm, minimum height=10mm, right=6mm of micro] (people) {\name{Data about people}\\seven versions, 7 years};
+\node[reading, minimum width=31.5mm, minimum height=10mm, anchor=east] (regions) at (c4.east |- examples) {\name{Regions}\\country, region, city};
+
+% ------------------------------------------------ comparison: methods, axes, measures
+\draw[main flow] (panel) -- (methods);
+\draw[main line] (a0 |- methods.south) -- (a0) -- (a2) -- (a3) -- (a4);
+\coordinate (fan) at ([yshift=-3.2mm]a4.south);
+\draw[main flow] (a4.south) -- (fan) -| (c1.north);
+\draw[main flow] (fan -| c2.north) -- (c2.north);
+\draw[flow] (named) -- (direction);
+\draw[flow] (named) -- (faith);
+\draw[flow] (direction) -- (phases);
+
+% ------------------------------------------------ data that skip the compared methods
+\draw[flow] (reports) -- (c3);
+\draw[flow] (panel.east) -| (c4.north);
+\coordinate (out) at ([xshift=3mm]c4.east);
+\draw[flow] ([yshift=5mm]c4.north) -- ([yshift=5mm]c4.north -| out) -- (out |- regions) -- (regions.east);
+\node[below left=1.2mm and 1.5mm of panel.east -| c4] {yearly means};
+\draw[flow] (micro) -- (people);
+
+% ------------------------------------------------ measures to tests and examples
+\draw[flow] (c1.south) -- (c1.south |- t1.north);
+\draw[flow] ([xshift=16mm]c2.south west) -- ([xshift=16mm]c2.south west |- t1.north);
+\draw[flow] (c3) -- (t2);
+\draw[flow] (c4) -- (t3);
+\draw[flow] (direction) -- (direction -| c3.west);
+\path (c2.east |- direction) -- node[above=1.2mm] {same} node[below=1.2mm] {input} (c3.west |- direction);
+\coordinate (ex) at ([xshift=-3mm]c1.west);
+\draw[illustrates] (c1.west) -- (ex) |- (examples.west);
+
+% ------------------------------------------------ key
+\coordinate[below right=4mm and 0.5mm of examples.south west] (k1);
+\draw[flow] (k1) -- ++(9mm,0) node[right=1.5mm] (l1) {Comparison};
+\coordinate[right=6mm of l1] (k2);
+\draw[illustrates] (k2) -- ++(9mm,0) node[right=1.5mm] (l2) {Illustrates};
+\node[swatch, reading, right=6mm of l2] (k3) {};
+\node[right=1.5mm of k3] {No hypothesis};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+{
+  "components": [
+    "household interviews",
+    "administrative records",
+    "economic series",
+    "release rule",
+    "quarterly panel"
+  ],
+  "encodings": [
+    "framed pictograms",
+    "arrows",
+    "shaded row"
+  ],
+  "caption": "Acquisition protocol of the panel: sources (left), the rule that keeps only values public at the forecast origin (center) and the rows by city and quarter (right).",
+  "widthFraction": 1.0,
+  "provenance": {
+    "script": {
+      "path": "paper/Figures/acquisition-protocol.tex",
+      "sha256": "4aad6baec6ee9e7716fea62d2ec830a860f549943b691eca92a0814a9cd14450"
+    },
+    "inputs": []
+  }
+}

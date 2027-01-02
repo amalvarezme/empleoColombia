@@ -1,0 +1,45 @@
+{
+  "components": [
+    "National activity and expected growth",
+    "Policy rate",
+    "Payroll cut",
+    "Fall of oil prices",
+    "Pandemic",
+    "Decree of the minimum wage",
+    "Production of the department",
+    "Ties with Venezuela",
+    "Residents born in Venezuela, 2013",
+    "Residents born in Venezuela, 2019",
+    "Prices of what is not traded",
+    "Minimum wage against local wages",
+    "Informality",
+    "Building permits",
+    "Sensitivity to the cycle",
+    "Graduates and enrolment at SENA",
+    "Coverage of contributions, 2010",
+    "Coverage of contributions, 2012",
+    "Manufacturing share",
+    "Formal and informal jobs",
+    "Mining share and oil prices",
+    "Employment",
+    "Participation",
+    "Unemployment"
+  ],
+  "encodings": [
+    "solid blue",
+    "dashed orange",
+    "double",
+    "Dotted frame",
+    "Bars",
+    "pale gray boxes"
+  ],
+  "caption": "Causal graph by territorial level (rows) and period (columns): assumptions, not estimates. Bars act in every period; pale gray boxes enter through the box that names them. Arrows: solid blue, supported by studies; dashed orange, assumed; double, definition or identity. Dotted frame: no measure. Signs refer to the rate reached. The shock comparisons leave out 2020 and 2021; 2026 is only described.",
+  "widthFraction": 1.0,
+  "provenance": {
+    "script": {
+      "path": "paper/Figures/causal-levels.tex",
+      "sha256": "f29d8815ad3365e0894a8eab9e5bc7ae8bbf4138ee78602974dcbb4126bffb61"
+    },
+    "inputs": []
+  }
+}

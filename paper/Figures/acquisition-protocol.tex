@@ -1,0 +1,125 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning}
+\tikzset{
+  pg paper/.style={pg ink, fill=white},
+  pg cool/.style={pg ink, pg fill cool},
+  pg warm/.style={pg ink, pg fill warm},
+}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\definecolor{pgink}{HTML}{20252B}
+\definecolor{pgcool}{HTML}{4F7CAC}
+\definecolor{pgwarm}{HTML}{D96855}
+\newcommand{\labelsize}{\fontsize{8.4}{10.1}\selectfont}
+\newcommand{\titlesize}{\fontsize{9.4}{11.3}\selectfont\bfseries}
+\tikzset{
+  pg ink/.style={draw=pgink, line width=0.9pt, line cap=round, line join=round},
+  pg fill cool/.style={fill=pgcool!18},
+  pg fill warm/.style={fill=pgwarm!20},
+  % Head and shoulders of one person, centred under the head.
+  pics/pg person/.style={code={
+    \draw[pg warm] (-0.2,-0.42) .. controls (-0.19,-0.16) and (-0.1,-0.13) .. (0,-0.13)
+      .. controls (0.1,-0.13) and (0.19,-0.16) .. (0.2,-0.42) -- cycle;
+    \draw[pg paper] (0,0) circle (0.13);
+  }},
+  % A dwelling with two people talking inside.
+  pics/pg household interview/.style={code={
+    \draw[pg cool] (-0.62,0.12) -- (-0.62,-0.7) -- (0.62,-0.7) -- (0.62,0.12) -- cycle;
+    \draw[pg paper] (-0.8,0.1) -- (0,0.75) -- (0.8,0.1) -- cycle;
+    \pic at (-0.28,-0.28) {pg person};
+    \pic at (0.28,-0.28) {pg person};
+  }},
+  % Two stacked forms with a seal.
+  pics/pg record forms/.style={code={
+    \draw[pg cool] (-0.35,-0.5) rectangle (0.65,0.75);
+    \draw[pg paper] (-0.6,-0.72) rectangle (0.4,0.53);
+    \foreach \y in {0.3,0.08,-0.14}{\draw[pg ink] (-0.42,\y) -- (0.22,\y);}
+    \draw[pg warm] (0.12,-0.45) circle (0.14);
+  }},
+  % A public institution: pediment, columns and steps.
+  pics/pg institution/.style={code={
+    \draw[pg cool] (-0.75,0.25) -- (0,0.7) -- (0.75,0.25) -- cycle;
+    \foreach \x in {-0.5,-0.17,0.17,0.5}{
+      \draw[pg paper] (\x-0.07,-0.42) rectangle (\x+0.07,0.25);}
+    \draw[pg warm] (-0.75,-0.62) rectangle (0.75,-0.42);
+  }},
+  % A calendar page with one marked day.
+  pics/pg calendar/.style={code={
+    \draw[pg paper] (-0.7,-0.65) rectangle (0.7,0.55);
+    \draw[pg cool] (-0.7,0.25) rectangle (0.7,0.55);
+    \draw[pg ink] (-0.35,0.42) -- (-0.35,0.7) (0.35,0.42) -- (0.35,0.7);
+    \foreach \y in {0.03,-0.2,-0.43}{
+      \draw[draw=pgink, line width=1.8pt, line cap=round, dash pattern=on 0pt off 2.64mm] (-0.45,\y) -- (0.46,\y);}
+    \draw[pg warm] (0.15,-0.2) circle (0.11);
+  }},
+  frame/.style={draw=pgink, line width=1.3pt, rounded corners=3pt, fill=white, inner sep=0pt},
+  source/.style={frame, minimum width=64mm, minimum height=16.5mm},
+  stage/.style={frame, minimum height=54.5mm},
+  text block/.style={font=\labelsize, text=pgink, inner sep=0pt, align=left},
+  centred/.style={text block, align=center},
+  flow/.style={-{Stealth[length=2.6mm]}, draw=pgink, line width=1.6pt},
+  rule line/.style={draw=pgink, line width=1.1pt},
+}
+\begin{document}
+\begin{tikzpicture}[node distance=2.5mm and 9mm]
+  % node: household interviews
+  \node[source] (interviews) {};
+  \pic[scale=0.8] at ([xshift=10mm]interviews.west) {pg household interview};
+  \node[text block, right=20mm of interviews.west, text width=42mm]
+    {{\titlesize Household interviews}\\Employment, participation,\\local structure\\DANE};
+
+  % node: administrative records
+  \node[source, below=of interviews] (records) {};
+  \pic[scale=0.8] at ([xshift=10mm]records.west) {pg record forms};
+  \node[text block, right=20mm of records.west, text width=42mm]
+    {{\titlesize Administrative records}\\Permits, taxes, graduates\\DANE, DIAN,\\Ministry of Education};
+
+  % node: economic series
+  \node[source, below=of records] (series) {};
+  \pic[scale=0.8] at ([xshift=10mm]series.west) {pg institution};
+  \node[text block, right=20mm of series.west, text width=42mm]
+    {{\titlesize Economic series}\\Demand, prices and money\\DANE, IMF, central bank};
+
+  % node: release rule
+  \node[stage, minimum width=40mm, right=of records] (rule) {};
+  \node[centred, below=3mm of rule.north] {\titlesize Release rule};
+  \pic[scale=0.75] at ([yshift=-13.5mm]rule.north) {pg calendar};
+  \coordinate (quarter end) at ([shift={(6mm,-22.5mm)}]rule.north west);
+  \coordinate[below=10mm of quarter end] (origin);
+  \coordinate[below=7mm of origin] (later);
+  \draw[rule line] (quarter end) -- (origin);
+  \draw[rule line, dashed] (origin) -- (later);
+  \draw[rule line, fill=white] (quarter end) circle (1mm);
+  \draw[rule line, fill=pgwarm] (origin) circle (1.3mm);
+  \node[text block, right=3.5mm of quarter end] {Quarter ends};
+  \node[text block, right=3.5mm of quarter end, yshift=-5mm] {about one month};
+  \node[text block, right=3.5mm of origin] {\bfseries Forecast origin};
+  \node[text block, right=3.5mm of origin, yshift=-5mm] {later values left out};
+  \node[centred, above=2.2mm of rule.south, text width=36mm]
+    {Only values public at the\\forecast origin are kept};
+
+  % node: quarterly panel
+  \node[stage, minimum width=35.5mm, right=of rule] (panel) {};
+  \node[centred, below=3mm of panel.north] {\titlesize Quarterly panel};
+  \begin{scope}[shift={([shift={(-16.25mm,-8.5mm)}]panel.north)}, x=1mm, y=1mm]
+    \fill[pgcool!18] (0,0) rectangle (32.5,-5.5);
+    \draw[pg ink, fill=pgwarm!35] (0,-9.5) rectangle (32.5,-13.5);
+    \foreach \y in {-5.5,-17.5}{\draw[pg ink] (0,\y) -- (32.5,\y);}
+    \foreach \x in {7.9,20.9}{\draw[pg ink] (\x,0) -- (\x,-21);}
+    \draw[pg ink] (0,0) rectangle (32.5,-21);
+    \node[centred] at (3.95,-2.75) {City};
+    \node[centred] at (14.4,-2.75) {Quarter};
+    \node[centred] at (26.7,-2.75) {Values};
+  \end{scope}
+  \node[centred, below=31.5mm of panel.north, text width=32mm]
+    {Shaded row: one city,\\one quarter};
+  \node[centred, above=2.2mm of panel.south, text width=32mm]
+    {23 city areas\\79 quarters\\2007Q1 to 2026Q3};
+
+  \draw[flow] (interviews.east) -- (interviews.east -| rule.west);
+  \draw[flow] (records.east) -- (rule.west);
+  \draw[flow] (series.east) -- (series.east -| rule.west);
+  \draw[flow] (rule.east) -- (panel.west);
+\end{tikzpicture}
+\end{document}

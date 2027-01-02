@@ -1,0 +1,49 @@
+% Supplement of the article in paper/main.tex. Built by docs/probes/so3_build_supplement.py, which fills the outcomes and copies the bibliography.
+\documentclass[11pt,onecolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[skip=5pt]{caption}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\title{Supplementary material\\[0.6ex]\large FORCE-Col: Explainable and Constrained Forecasting of Unemployment in Colombian Cities}
+\author{Diego Alejandro Manrique-Cabezas, Guberney Mu\~{n}et\'{o}n-Santa,\\ and Andr\'{e}s~Marino~\'{A}lvarez-Meza}
+\date{}
+\begin{document}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\input{s-1-plan}
+\input{s-2-equations}
+\input{s-3-data}
+\input{s-4-errors}
+\input{s-5-reasons}
+\input{s-6-reports}
+\input{s-7-contrasts}
+\input{s-8-people}
+\clearpage
+\small
+\setlength{\bibsep}{3pt plus 1pt}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

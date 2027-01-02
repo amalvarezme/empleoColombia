@@ -1,0 +1,309 @@
+{
+  "title": "Novelty graph — Reasons and shocks behind unemployment forecasts for 23 Colombian cities, read in two margins",
+  "summary": "One hybrid forecaster pooled over 23 Colombian cities gives unemployment, employment and participation without contradicting their identity. Its reasons and the effects of two dated shocks are divided into the same two margins, employment and participation, and the reasons are contrasted with city reports.",
+  "nodes": [
+    {
+      "id": "core",
+      "group": "core",
+      "label": "Reasons and shocks behind unemployment forecasts for 23 Colombian cities, read in two margins",
+      "category": "Proposal",
+      "badge": "CORE",
+      "desc": "One hybrid forecaster pooled over 23 Colombian cities gives unemployment, employment and participation without contradicting their identity. Its reasons and the effects of two dated shocks are divided into the same two margins, employment and participation, and the reasons are contrasted with city reports."
+    },
+    {
+      "id": "problem",
+      "group": "problem",
+      "label": "Mutually inconsistent forecasts of unemployment, employment…",
+      "category": "Central problem",
+      "badge": "PROBLEM",
+      "desc": "Mutually inconsistent forecasts of unemployment, employment and participation, with unverified reasons, across 23 Colombian cities."
+    },
+    {
+      "id": "DC1",
+      "group": "problem",
+      "label": "Short and noisy city series weaken models fitted to one…",
+      "category": "Proposed cause",
+      "badge": "DC1",
+      "desc": "Short and noisy city series weaken models fitted to one city at a time.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "DC2",
+      "group": "problem",
+      "label": "Separate forecasts of three rates tied by one identity…",
+      "category": "Proposed cause",
+      "badge": "DC2",
+      "desc": "Separate forecasts of three rates tied by one identity contradict each other.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "DC3",
+      "group": "problem",
+      "label": "Forecast attributions stay detached from city reports and…",
+      "category": "Proposed cause",
+      "badge": "DC3",
+      "desc": "Forecast attributions stay detached from city reports and from estimated effects of dated shocks.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "EF1",
+      "group": "problem",
+      "label": "City forecasts compare poorly with simple statistical…",
+      "category": "Potential consequence",
+      "badge": "EF1",
+      "desc": "City forecasts compare poorly with simple statistical references.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "EF2",
+      "group": "problem",
+      "label": "The margin that moves unemployment stays hidden from the…",
+      "category": "Potential consequence",
+      "badge": "EF2",
+      "desc": "The margin that moves unemployment stays hidden from the analyst.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "EF3",
+      "group": "problem",
+      "label": "Reasons of a model are read as causes of unemployment",
+      "category": "Potential consequence",
+      "badge": "EF3",
+      "desc": "Reasons of a model are read as causes of unemployment.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "C1",
+      "group": "novelty",
+      "label": "City forecasts from several kinds of sources, tied by one identity",
+      "category": "Pillar",
+      "badge": "C1",
+      "desc": "One forecaster, an extension of the two hybrids of the earlier studies, forecasts 23 cities from five blocks of inputs under two constraints: the three rates satisfy their identity, and lower growth does not lower unemployment.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "C2",
+      "group": "novelty",
+      "label": "Reasons by margin, checked and documented",
+      "category": "Pillar",
+      "badge": "C2",
+      "desc": "Shapley values and integrated gradients say how much acts through employment and how much through participation.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "C3",
+      "group": "novelty",
+      "label": "Effects by margin under a causal graph",
+      "category": "Pillar",
+      "badge": "C3",
+      "desc": "The effects of two dated shocks are estimated in the same margins, with controls decided by a graph.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H1",
+      "group": "novelty",
+      "label": "The identity has a small cost in employment",
+      "category": "Hypothesis",
+      "badge": "H1",
+      "desc": "The identity costs less than 0.03 points of MAE in the employment rate against the free version, and the unemployment forecast stays within 0.10 points of the best statistical reference at one quarter (upper one-sided 95% bounds).",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H2",
+      "group": "novelty",
+      "label": "The forecast names the right margin",
+      "category": "Hypothesis",
+      "badge": "H2",
+      "desc": "The forecast names the margin that dominates the observed change of a city more often than simple references do, the seasonal ones included, one quarter ahead.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H3",
+      "group": "novelty",
+      "label": "City reports record their own city",
+      "category": "Hypothesis",
+      "badge": "H3",
+      "desc": "City reports record the movement behind a last-year reason of their own city better than the reports of other cities of the same year, over the inputs that differ between cities. It is a check of documentation, not of the reason.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H5",
+      "group": "novelty",
+      "label": "A reason for each margin says more than one reason",
+      "category": "Hypothesis",
+      "badge": "H5",
+      "desc": "The leading confirmed reason of each margin gives the direction of its observed movement more often than the leading reason of the undivided forecast.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r02",
+      "section_ref": "",
+      "paper_blocks": []
+    },
+    {
+      "id": "H4",
+      "group": "novelty",
+      "label": "Estimated effects of the shocks, without a verdict",
+      "category": "Hypothesis",
+      "badge": "H4",
+      "desc": "Estimated quantity, not a tested hypothesis since r08: the effect of each shock on the unemployment rate and its two margins, between a city at the upper quartile of the dose and one at the lower quartile, with its 95% interval.",
+      "rhetorical_question": "",
+      "paragraph_text": "",
+      "metrics": "",
+      "novelty_claim": "",
+      "thesis_ref": "proposal r08",
+      "section_ref": "",
+      "paper_blocks": []
+    }
+  ],
+  "links": [
+    {
+      "source": "problem",
+      "target": "core",
+      "relation": "motivates"
+    },
+    {
+      "source": "DC1",
+      "target": "problem",
+      "relation": "causes"
+    },
+    {
+      "source": "DC2",
+      "target": "problem",
+      "relation": "causes"
+    },
+    {
+      "source": "DC3",
+      "target": "problem",
+      "relation": "causes"
+    },
+    {
+      "source": "problem",
+      "target": "EF1",
+      "relation": "leads to"
+    },
+    {
+      "source": "problem",
+      "target": "EF2",
+      "relation": "leads to"
+    },
+    {
+      "source": "problem",
+      "target": "EF3",
+      "relation": "leads to"
+    },
+    {
+      "source": "C1",
+      "target": "core",
+      "relation": "pillar of"
+    },
+    {
+      "source": "C2",
+      "target": "core",
+      "relation": "pillar of"
+    },
+    {
+      "source": "C3",
+      "target": "core",
+      "relation": "pillar of"
+    },
+    {
+      "source": "H1",
+      "target": "C1",
+      "relation": "tests"
+    },
+    {
+      "source": "H2",
+      "target": "C2",
+      "relation": "tests"
+    },
+    {
+      "source": "H3",
+      "target": "C2",
+      "relation": "tests"
+    },
+    {
+      "source": "H5",
+      "target": "C2",
+      "relation": "tests"
+    },
+    {
+      "source": "H4",
+      "target": "C3",
+      "relation": "tests"
+    }
+  ]
+}

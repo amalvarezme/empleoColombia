@@ -1,0 +1,167 @@
+{
+ "scores": [
+  {
+   "type": "applied-ai",
+   "status": "available",
+   "line": "experimental",
+   "score": 100,
+   "raw": 4.0,
+   "matched": [
+    "network",
+    "neural",
+    "model"
+   ],
+   "pool_matched": [
+    "machine learning",
+    "deep learning",
+    "classifier",
+    "outperform",
+    "algorithm",
+    "baseline",
+    "network",
+    "neural",
+    "propos",
+    "model"
+   ],
+   "variant": null
+  },
+  {
+   "type": "review",
+   "status": "available",
+   "line": "review",
+   "score": 25,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "state of the art",
+    "literature",
+    "systematic",
+    "review"
+   ],
+   "variant": null
+  },
+  {
+   "type": "observational-measurement",
+   "status": "available",
+   "line": "observational-measurement",
+   "score": 25,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "cross-sectional",
+    "econometric",
+    "sensitivity",
+    "validation",
+    "population",
+    "panel data",
+    "prediction",
+    "regression",
+    "indicator",
+    "weighting",
+    "territor",
+    "accuracy",
+    "survey",
+    "policy",
+    "index"
+   ],
+   "variant": "observational"
+  },
+  {
+   "type": "experiment-intervention",
+   "status": "available",
+   "line": "experiment-intervention",
+   "score": 50,
+   "raw": 2.0,
+   "matched": [
+    "placebo"
+   ],
+   "pool_matched": [
+    "intervention",
+    "treatment",
+    "randomi",
+    "plots"
+   ],
+   "variant": "human-trial"
+  },
+  {
+   "type": "qualitative-participatory",
+   "status": "available",
+   "line": "qualitative-participatory",
+   "score": 44,
+   "raw": 1.75,
+   "matched": [
+    "qualitative"
+   ],
+   "pool_matched": [
+    "case study",
+    "consensus",
+    "didactic"
+   ],
+   "variant": "qualitative-mixed"
+  },
+  {
+   "type": "hardware",
+   "status": "available",
+   "line": "hardware",
+   "score": 12,
+   "raw": 0.5,
+   "matched": [],
+   "pool_matched": [
+    "instrument",
+    "embedded"
+   ],
+   "variant": null
+  },
+  {
+   "type": "lab-simulation",
+   "status": "available",
+   "line": "lab-simulation",
+   "score": 19,
+   "raw": 0.75,
+   "matched": [],
+   "pool_matched": [
+    "monte carlo",
+    "simulation",
+    "synthesis"
+   ],
+   "variant": "modelling-simulation"
+  },
+  {
+   "type": "data-resource",
+   "status": "available",
+   "line": "data-resource",
+   "score": 25,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "benchmark",
+    "challenge",
+    "database",
+    "dataset"
+   ],
+   "variant": null
+  },
+  {
+   "type": "restructured-draft",
+   "status": "available",
+   "line": "restructure",
+   "score": 0,
+   "raw": 0.0,
+   "matched": [],
+   "pool_matched": [],
+   "variant": null
+  }
+ ],
+ "suggested": "applied-ai",
+ "confidence": "high",
+ "idea_sha256": "2d2331a5026294d538fb10c280332f0e910c0cca627c93d30d98c64c78778328",
+ "pool_sha256": "83a6811a3476857a9d4bb2c70e1b1bdde890b9f3bc72f18c2776042260fd7684",
+ "computed_at": "2026-12-26T17:46:53Z",
+ "agreed": "applied-ai",
+ "agreed_variant": null,
+ "agreed_by": "operator",
+ "agreed_at": "2026-12-26T18:16:50Z",
+ "agreed_idea_sha256": "2d2331a5026294d538fb10c280332f0e910c0cca627c93d30d98c64c78778328",
+ "agreed_rationale": "The operator chose applied AI after reading the scores, the advisor's observational suggestion and the power result: the main claim concerns the pooled city forecaster, and the causal part reports intervals.",
+ "agreed_stale": false
+}

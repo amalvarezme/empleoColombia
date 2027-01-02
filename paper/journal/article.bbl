@@ -1,0 +1,299 @@
+\begin{thebibliography}{51}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Alvarez et~al.(2025)Alvarez, Ferman and Wüthrich}]{alvarez2025}
+\bibinfo{author}{Alvarez, L.}, \bibinfo{author}{Ferman, B.}, \bibinfo{author}{Wüthrich, K.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{Inference with few treated units}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2504.19841} .
+%Type = Article
+\bibitem[{Ansari et~al.(2025)Ansari, Shchur, Küken, Auer, Han, Mercado, Rangapuram, Shen, Stella, Zhang, Goswami, Kapoor, Maddix, Guerron, Hu, Yin, Erickson, Desai, Wang, Rangwala, Karypis, Wang and Bohlke-Schneider}]{ansari2025}
+\bibinfo{author}{Ansari, A.F.}, \bibinfo{author}{Shchur, O.}, \bibinfo{author}{Küken, J.}, \bibinfo{author}{Auer, A.}, \bibinfo{author}{Han, B.}, \bibinfo{author}{Mercado, P.}, \bibinfo{author}{Rangapuram, S.S.}, \bibinfo{author}{Shen, H.B.}, \bibinfo{author}{Stella, L.}, \bibinfo{author}{Zhang, X.Y.}, \bibinfo{author}{Goswami, M.}, \bibinfo{author}{Kapoor, S.}, \bibinfo{author}{Maddix, D.C.}, \bibinfo{author}{Guerron, P.}, \bibinfo{author}{Hu, T.}, \bibinfo{author}{Yin, J.M.}, \bibinfo{author}{Erickson, N.}, \bibinfo{author}{Desai, P.M.}, \bibinfo{author}{Wang, H.}, \bibinfo{author}{Rangwala, H.}, \bibinfo{author}{Karypis, G.}, \bibinfo{author}{Wang, Y.Y.}, \bibinfo{author}{Bohlke-Schneider, M.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{Chronos-2: From Univariate to Universal Forecasting}}.
+\newblock \bibinfo{journal}{ArXiv} \bibinfo{volume}{abs/2510.15821}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2510.15821}.
+%Type = Article
+\bibitem[{Arango-Thomas and Flórez(2020)}]{arango2020}
+\bibinfo{author}{Arango-Thomas, L.E.}, \bibinfo{author}{Flórez, L.A.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{Regional Labour Informality in Colombia and a Proposal for a Differential Minimum Wage}}.
+\newblock \bibinfo{journal}{The Journal of Development Studies} \bibinfo{volume}{57}, \bibinfo{pages}{1016--1037}.
+\newblock \DOIprefix\doi{10.1080/00220388.2020.1841170}.
+%Type = Article
+\bibitem[{Arik and Pfister(2019)}]{arik2019}
+\bibinfo{author}{Arik, S.O.}, \bibinfo{author}{Pfister, T.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{{TabNet: Attentive Interpretable Tabular Learning}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:1908.07442} .
+%Type = Article
+\bibitem[{Aronow et~al.(2024)Aronow, Chang and Lopatto}]{aronow2024}
+\bibinfo{author}{Aronow, P.M.}, \bibinfo{author}{Chang, H.}, \bibinfo{author}{Lopatto, P.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Randomization-based confidence sets for the local average treatment effect}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2404.18786} .
+%Type = Article
+\bibitem[{Athanasopoulos et~al.(2023)Athanasopoulos, Hyndman, Kourentzes and Panagiotelis}]{athanasopoulos2023}
+\bibinfo{author}{Athanasopoulos, G.}, \bibinfo{author}{Hyndman, R.J.}, \bibinfo{author}{Kourentzes, N.}, \bibinfo{author}{Panagiotelis, A.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{Forecast reconciliation: A review}}.
+\newblock \bibinfo{journal}{International Journal of Forecasting} \bibinfo{volume}{40}, \bibinfo{pages}{430--456}.
+\newblock \DOIprefix\doi{10.1016/j.ijforecast.2023.10.010}.
+%Type = Article
+\bibitem[{Ball et~al.(2017)Ball, Leigh and Loungani}]{ball2017}
+\bibinfo{author}{Ball, L.M.}, \bibinfo{author}{Leigh, D.}, \bibinfo{author}{Loungani, P.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Okun's Law: Fit at 50?}}
+\newblock \bibinfo{journal}{Journal of money, credit and banking} \bibinfo{volume}{49}, \bibinfo{pages}{1413--1441}.
+\newblock \DOIprefix\doi{10.1111/jmcb.12420}.
+%Type = Article
+\bibitem[{Bhardwaj and Bajaj(2026)}]{bhardwaj2026}
+\bibinfo{author}{Bhardwaj, S.}, \bibinfo{author}{Bajaj, C.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{PHAST: Port-Hamiltonian Architecture for Structured Temporal Dynamics Forecasting}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2602.17998} .
+%Type = Article
+\bibitem[{Biccari et~al.(2026)Biccari, de~Opakua, Mato, Millet, Morales and Zuazua}]{biccari2026}
+\bibinfo{author}{Biccari, U.}, \bibinfo{author}{de~Opakua, A.I.}, \bibinfo{author}{Mato, J.M.}, \bibinfo{author}{Millet, {\relax Ó}.}, \bibinfo{author}{Morales, R.}, \bibinfo{author}{Zuazua, E.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Fair feature attribution for multi-output prediction: a Shapley-based perspective}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2602.22882} .
+%Type = Misc
+\bibitem[{Blagov and Krause(2026)}]{blagov2026}
+\bibinfo{author}{Blagov, B.}, \bibinfo{author}{Krause, C.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Does it add up? Reconciling forecasts and impulse responses for hierarchical macroeconomic data}}.
+\newblock \DOIprefix\doi{10.4419/96973409}.
+%Type = Article
+\bibitem[{Buckmann et~al.(2021)Buckmann, Joseph and Robertson}]{buckmann2021}
+\bibinfo{author}{Buckmann, M.}, \bibinfo{author}{Joseph, A.C.}, \bibinfo{author}{Robertson, H.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{Opening the Black Box: Machine Learning Interpretability and Inference Tools with an Application to Economic Forecasting}}.
+\newblock \bibinfo{journal}{Springer eBooks} , \bibinfo{pages}{43--63}\DOIprefix\doi{10.1007/978-3-030-66891-4_3}.
+%Type = Article
+\bibitem[{Buleshnyi et~al.(2026)Buleshnyi, Loftus and Hansen}]{buleshnyi2026}
+\bibinfo{author}{Buleshnyi, M.}, \bibinfo{author}{Loftus, J.R.}, \bibinfo{author}{Hansen, S.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{PE-SHAP: Causally Interpretable Path-Wise Shapley Explanations}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2612.00527} .
+%Type = Article
+\bibitem[{Callaway et~al.(2026)Callaway, Goodman-Bacon and Sant’Anna}]{callaway2026}
+\bibinfo{author}{Callaway, B.}, \bibinfo{author}{Goodman-Bacon, A.}, \bibinfo{author}{Sant’Anna, P.H.C.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Difference-in-Differences with a Continuous Treatment}}.
+\newblock \bibinfo{journal}{American Economic Review} \bibinfo{volume}{116}, \bibinfo{pages}{4437--4483}.
+\newblock \DOIprefix\doi{10.1257/aer.20240137}.
+%Type = Article
+\bibitem[{Chen et~al.(2023)Chen, Li, Yoder, Arik and Pfister}]{chen2023}
+\bibinfo{author}{Chen, S.A.}, \bibinfo{author}{Li, C.L.}, \bibinfo{author}{Yoder, N.}, \bibinfo{author}{Arik, S.{\relax Ö}.}, \bibinfo{author}{Pfister, T.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{TSMixer: An all-MLP Architecture for Time Series Forecasting}}.
+\newblock \bibinfo{journal}{Trans. Mach. Learn. Res.} \bibinfo{volume}{2023}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2303.06053}.
+%Type = Article
+\bibitem[{Cortés et~al.(2020)Cortés, Jaimovich, Nekarda and Siu}]{cortes2020}
+\bibinfo{author}{Cortés, G.M.}, \bibinfo{author}{Jaimovich, N.}, \bibinfo{author}{Nekarda, C.J.}, \bibinfo{author}{Siu, H.E.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{The dynamics of disappearing routine jobs: A flows approach}}.
+\newblock \bibinfo{journal}{Labour Economics} \bibinfo{volume}{65}, \bibinfo{pages}{101823}.
+\newblock \DOIprefix\doi{10.1016/j.labeco.2020.101823}.
+%Type = Article
+\bibitem[{Dubé et~al.(2025)Dubé, Girardi, Jordà and Taylor}]{dube2025}
+\bibinfo{author}{Dubé, A.}, \bibinfo{author}{Girardi, D.}, \bibinfo{author}{Jordà, {\relax Ò}.}, \bibinfo{author}{Taylor, A.M.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{A Local Projections Approach to Difference‐in‐Differences}}.
+\newblock \bibinfo{journal}{Journal of Applied Econometrics} \bibinfo{volume}{40}, \bibinfo{pages}{741--758}.
+\newblock \DOIprefix\doi{10.1002/jae.70000}.
+%Type = Article
+\bibitem[{Elsby et~al.(2012)Elsby, Hobijn and {\relax Ş}ahin}]{elsby2012}
+\bibinfo{author}{Elsby, M.W.L.}, \bibinfo{author}{Hobijn, B.}, \bibinfo{author}{{\relax Ş}ahin, A.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{{Unemployment Dynamics in the OECD}}.
+\newblock \bibinfo{journal}{The Review of Economics and Statistics} \bibinfo{volume}{95}, \bibinfo{pages}{530--548}.
+\newblock \DOIprefix\doi{10.1162/rest_a_00277}.
+%Type = Article
+\bibitem[{Ferguson et~al.(2019)Ferguson, McCann, Katikireddi, Thomson, Green, Smıth and Lewsey}]{ferguson2019}
+\bibinfo{author}{Ferguson, K.D.}, \bibinfo{author}{McCann, M.}, \bibinfo{author}{Katikireddi, S.V.}, \bibinfo{author}{Thomson, H.}, \bibinfo{author}{Green, M.J.}, \bibinfo{author}{Smıth, D.J.}, \bibinfo{author}{Lewsey, J.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{{Evidence synthesis for constructing directed acyclic graphs (ESC-DAGs): a novel and systematic method for building directed acyclic graphs}}.
+\newblock \bibinfo{journal}{International Journal of Epidemiology} \bibinfo{volume}{49}, \bibinfo{pages}{322--329}.
+\newblock \DOIprefix\doi{10.1093/ije/dyz150}.
+%Type = Article
+\bibitem[{Fernández and Villar(2017)}]{fernandez2017}
+\bibinfo{author}{Fernández, C.}, \bibinfo{author}{Villar, L.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{The Impact of Lowering the Payroll Tax on Informality in Colombia}}.
+\newblock \bibinfo{journal}{Economía} \bibinfo{volume}{18}, \bibinfo{pages}{125--155}.
+\newblock \DOIprefix\doi{10.1353/eco.2017.a676998}.
+%Type = Article
+\bibitem[{Flórez et~al.(2018)Flórez, Pulido‐Mahecha and Ramos-Veloza}]{florez2018}
+\bibinfo{author}{Flórez, L.A.}, \bibinfo{author}{Pulido‐Mahecha, K.L.}, \bibinfo{author}{Ramos-Veloza, M.A.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{{Okun's law in Colombia: a non-linear cointegration}}.
+\newblock \bibinfo{journal}{Repositorio Institucional - BanRep} \DOIprefix\doi{10.32468/be.1039}.
+%Type = Article
+\bibitem[{Germani et~al.(2026)Germani, Nardone and Meloni}]{germani2026}
+\bibinfo{author}{Germani, A.R.}, \bibinfo{author}{Nardone, C.}, \bibinfo{author}{Meloni, W.P.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{How does labour force participation respond to unemployment? A regional and gender-based exploration of Italy}}.
+\newblock \bibinfo{journal}{The Annals of Regional Science} \bibinfo{volume}{75}, \bibinfo{pages}{124}.
+\newblock \DOIprefix\doi{10.1007/s00168-026-01559-7}.
+%Type = Article
+\bibitem[{Girolimetto et~al.(2025)Girolimetto, Panagiotelis, Fonzo and Li}]{girolimetto2025}
+\bibinfo{author}{Girolimetto, D.}, \bibinfo{author}{Panagiotelis, A.}, \bibinfo{author}{Fonzo, T.D.}, \bibinfo{author}{Li, H.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{Forecast reconciliation with non-linear constraints}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2510.21249} .
+%Type = Article
+\bibitem[{Godahewa et~al.(2023)Godahewa, Webb, Schmidt and Bergmeir}]{godahewa2022}
+\bibinfo{author}{Godahewa, R.}, \bibinfo{author}{Webb, G.I.}, \bibinfo{author}{Schmidt, D.F.}, \bibinfo{author}{Bergmeir, C.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{SETAR-Tree: a novel and accurate tree algorithm for global time series forecasting}}.
+\newblock \bibinfo{journal}{Machine Learning} \bibinfo{volume}{112}, \bibinfo{pages}{2555--2591}.
+\newblock \DOIprefix\doi{10.1007/s10994-023-06316-x}.
+%Type = Article
+\bibitem[{Grinsztajn et~al.(2022)Grinsztajn, Oyallon and Varoquaux}]{grinsztajn2022}
+\bibinfo{author}{Grinsztajn, L.}, \bibinfo{author}{Oyallon, E.}, \bibinfo{author}{Varoquaux, G.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Why do tree-based models still outperform deep learning on tabular data?}}
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2207.08815} .
+%Type = Article
+\bibitem[{Hoo et~al.(2025)Hoo, Müller, Salinas and Hutter}]{hoo2025}
+\bibinfo{author}{Hoo, S.B.}, \bibinfo{author}{Müller, S.}, \bibinfo{author}{Salinas, D.}, \bibinfo{author}{Hutter, F.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{From Tables to Time: Extending TabPFN-v2 to Time Series Forecasting}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2501.02945} .
+%Type = Article
+\bibitem[{Hornstein and Kudlyak(2026)}]{hornstein2026}
+\bibinfo{author}{Hornstein, A.}, \bibinfo{author}{Kudlyak, M.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Trends in Labor Force Participation and Unemployment, 1976-2024}}.
+\newblock \bibinfo{journal}{Federal Reserve Bank of San Francisco, Working Paper Series} \bibinfo{volume}{2026}, \bibinfo{pages}{01--36}.
+\newblock \DOIprefix\doi{10.24148/wp2026-11}.
+%Type = Article
+\bibitem[{Hyndman and Khandakar(2008)}]{hyndman2008}
+\bibinfo{author}{Hyndman, R.J.}, \bibinfo{author}{Khandakar, Y.}, \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{{Automatic Time Series Forecasting: The forecast Package for R}}.
+\newblock \bibinfo{journal}{Journal of Statistical Software} \bibinfo{volume}{27}.
+\newblock \DOIprefix\doi{10.18637/jss.v027.i03}.
+%Type = Article
+\bibitem[{Jullum et~al.(2021)Jullum, Redelmeier and Aas}]{jullum2021}
+\bibinfo{author}{Jullum, M.}, \bibinfo{author}{Redelmeier, A.}, \bibinfo{author}{Aas, K.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{groupShapley: Efficient prediction explanation with Shapley values for feature groups}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2106.12228} .
+%Type = Article
+\bibitem[{Koklev(2025)}]{koklev2025}
+\bibinfo{author}{Koklev, P.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{What's the Price of Monotonicity? A Multi-Dataset Benchmark of Monotone-Constrained Gradient Boosting for Credit PD}}.
+\newblock \bibinfo{journal}{SSRN Electronic Journal} \DOIprefix\doi{10.2139/ssrn.5905722}.
+%Type = Article
+\bibitem[{Koop et~al.(2022)Koop, McIntyre, Mitchell and Poon}]{koop2022}
+\bibinfo{author}{Koop, G.M.}, \bibinfo{author}{McIntyre, S.G.}, \bibinfo{author}{Mitchell, J.}, \bibinfo{author}{Poon, A.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{Using stochastic hierarchical aggregation constraints to nowcast regional economic aggregates}}.
+\newblock \bibinfo{journal}{International Journal of Forecasting} \bibinfo{volume}{40}, \bibinfo{pages}{626--640}.
+\newblock \DOIprefix\doi{10.1016/j.ijforecast.2022.04.002}.
+%Type = Article
+\bibitem[{Kugler et~al.(2017)Kugler, Kügler and Herrera-Prada}]{kugler2017}
+\bibinfo{author}{Kugler, A.D.}, \bibinfo{author}{Kügler, M.}, \bibinfo{author}{Herrera-Prada, L.O.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Do Payroll Tax Breaks Stimulate Formality? Evidence from Colombia’s Reform}}.
+\newblock \bibinfo{journal}{Economía} \bibinfo{volume}{18}, \bibinfo{pages}{3--40}.
+\newblock \DOIprefix\doi{10.1353/eco.2017.a676995}.
+%Type = Inproceedings
+\bibitem[{Lai et~al.(2017)Lai, Chang, Yang and Liu}]{lai2018}
+\bibinfo{author}{Lai, G.K.}, \bibinfo{author}{Chang, W.C.}, \bibinfo{author}{Yang, Y.}, \bibinfo{author}{Liu, H.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Modeling Long- and Short-Term Temporal Patterns with Deep Neural Networks}}, in: \bibinfo{booktitle}{The 41st International ACM SIGIR Conference on Research \& Development in Information Retrieval}, pp. \bibinfo{pages}{95--104}.
+\newblock \DOIprefix\doi{10.1145/3209978.3210006}.
+%Type = Article
+\bibitem[{Lebow(2022)}]{lebow2022}
+\bibinfo{author}{Lebow, J.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{The labor market effects of Venezuelan migration to Colombia: reconciling conflicting results}}.
+\newblock \bibinfo{journal}{IZA Journal of Development and Migration} \bibinfo{volume}{13}, \bibinfo{pages}{20220005}.
+\newblock \DOIprefix\doi{10.2478/izajodm-2022-0005}.
+%Type = Article
+\bibitem[{Lenza and Primiceri(2022)}]{lenza2022}
+\bibinfo{author}{Lenza, M.}, \bibinfo{author}{Primiceri, G.E.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{{How to Estimate a VAR after March 2020}}.
+\newblock \bibinfo{journal}{Journal of Applied Econometrics} \bibinfo{volume}{37}, \bibinfo{pages}{688--699}.
+\newblock \DOIprefix\doi{10.1002/jae.2895}.
+%Type = Article
+\bibitem[{Liu et~al.(2020)Liu, Han, Zhang and Liu}]{liu2020}
+\bibinfo{author}{Liu, X.}, \bibinfo{author}{Han, X.}, \bibinfo{author}{Zhang, N.}, \bibinfo{author}{Liu, Q.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{Certified Monotonic Neural Networks}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2011.10219} .
+%Type = Article
+\bibitem[{Manrique-Cabezas et~al.(2027)Manrique-Cabezas, Mu{\~n}et{\'o}n-Santa and {\'A}lvarez-Meza}]{manrique2027}
+\bibinfo{author}{Manrique-Cabezas, D.A.}, \bibinfo{author}{Mu{\~n}et{\'o}n-Santa, G.}, \bibinfo{author}{{\'A}lvarez-Meza, A.M.}, \bibinfo{year}{2027}.
+\newblock \bibinfo{title}{{Hybrid Unemployment Forecasting and Explainability with Evidence from Public Reports}}.
+\newblock \bibinfo{journal}{arXiv preprint, number pending} .
+%Type = Misc
+\bibitem[{Manrique-Cabezas et~al.(2026)Manrique-Cabezas, Muñetón-Santa and {\relax Á}lvarez-Meza}]{manrique2026}
+\bibinfo{author}{Manrique-Cabezas, D.A.}, \bibinfo{author}{Muñetón-Santa, G.}, \bibinfo{author}{{\relax Á}lvarez-Meza, A.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Explainable Pooled Hybrid Forecasting of Unemployment with Shapley Attributions and Phase-Plane Cycles}}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2612.42420}.
+%Type = Article
+\bibitem[{Menyhárt et~al.(2021)Menyhárt, Weltz and Győrffy}]{menyhart2021}
+\bibinfo{author}{Menyhárt, O.}, \bibinfo{author}{Weltz, B.}, \bibinfo{author}{Győrffy, B.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{MultipleTesting.com: A tool for life science researchers for multiple hypothesis testing correction}}.
+\newblock \bibinfo{journal}{PLoS ONE} \bibinfo{volume}{16}, \bibinfo{pages}{e0245824}.
+\newblock \DOIprefix\doi{10.1371/journal.pone.0245824}.
+%Type = Article
+\bibitem[{Mitruț et~al.(2024)Mitruț, Moise, Moldoveanu, Moldoveanu, Leordeanu and Petrescu}]{mitrut2024}
+\bibinfo{author}{Mitruț, O.}, \bibinfo{author}{Moise, G.}, \bibinfo{author}{Moldoveanu, A.D.B.}, \bibinfo{author}{Moldoveanu, F.}, \bibinfo{author}{Leordeanu, M.}, \bibinfo{author}{Petrescu, L.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{Clarity in complexity: how aggregating explanations resolves the disagreement problem}}.
+\newblock \bibinfo{journal}{Artificial Intelligence Review} \bibinfo{volume}{57}, \bibinfo{pages}{338}.
+\newblock \DOIprefix\doi{10.1007/s10462-024-10952-7}.
+%Type = Article
+\bibitem[{Petropoulos et~al.(2020)Petropoulos, Apiletti, Assimakopoulos, Babai, Barrow, Taieb, Bergmeir, Bessa, Bijak, Boylan, Browell, Carnevale, Castle, Cirillo, Clements, Cordeiro, Oliveira, Baets, Dokumentov, Ellison, Fiszeder, Franses, Frazier, Gilliland, Gönül, Goodwin, Grossi, Grushka-Cockayne, Guidolin, Guidolin, Gunter, Guo, Guseo, Harvey, Hendry, Hollyman, Januschowski, Jeon, Jose, Kang, Koehler, Kolassa, Kourentzes, Leva, Li, Litsiou, Makridakis, Martin, Martinez, Meeran, Modis, Nikolopoulos, {\relax Ö}nkal, Paccagnini, Panagiotelis, Panapakidis, Pavía, Pedio, Pedregal, Pinson, Ramos, Rapach, Reade, Rostami-Tabar, Rubaszek, Sermpinis, Shang, Spiliotis, Syntetos, Talagala, Talagala, Tashman, Thomakos, Thorarinsdottir, Todini, Arenas, Wang, Winkler, Yusupova and Ziel}]{petropoulos2022}
+\bibinfo{author}{Petropoulos, F.}, \bibinfo{author}{Apiletti, D.}, \bibinfo{author}{Assimakopoulos, V.}, \bibinfo{author}{Babai, M.Z.}, \bibinfo{author}{Barrow, D.K.}, \bibinfo{author}{Taieb, S.B.}, \bibinfo{author}{Bergmeir, C.}, \bibinfo{author}{Bessa, R.}, \bibinfo{author}{Bijak, J.}, \bibinfo{author}{Boylan, J.}, \bibinfo{author}{Browell, J.}, \bibinfo{author}{Carnevale, C.}, \bibinfo{author}{Castle, J.}, \bibinfo{author}{Cirillo, P.}, \bibinfo{author}{Clements, M.P.}, \bibinfo{author}{Cordeiro, C.}, \bibinfo{author}{Oliveira, F.C.C.}, \bibinfo{author}{Baets, S.D.}, \bibinfo{author}{Dokumentov, A.}, \bibinfo{author}{Ellison, J.}, \bibinfo{author}{Fiszeder, P.}, \bibinfo{author}{Franses, P.}, \bibinfo{author}{Frazier, D.T.}, \bibinfo{author}{Gilliland, M.}, \bibinfo{author}{Gönül, M.S.}, \bibinfo{author}{Goodwin, P.}, \bibinfo{author}{Grossi, L.}, \bibinfo{author}{Grushka-Cockayne, Y.}, \bibinfo{author}{Guidolin, M.}, \bibinfo{author}{Guidolin, M.}, \bibinfo{author}{Gunter, U.}, \bibinfo{author}{Guo, X.J.}, \bibinfo{author}{Guseo, R.}, \bibinfo{author}{Harvey, N.}, \bibinfo{author}{Hendry, D.}, \bibinfo{author}{Hollyman, R.}, \bibinfo{author}{Januschowski, T.}, \bibinfo{author}{Jeon, J.}, \bibinfo{author}{Jose, V.R.}, \bibinfo{author}{Kang, Y.F.}, \bibinfo{author}{Koehler, A.B.}, \bibinfo{author}{Kolassa, S.}, \bibinfo{author}{Kourentzes, N.}, \bibinfo{author}{Leva, S.}, \bibinfo{author}{Li, F.}, \bibinfo{author}{Litsiou, K.}, \bibinfo{author}{Makridakis, S.}, \bibinfo{author}{Martin, G.}, \bibinfo{author}{Martinez, A.B.}, \bibinfo{author}{Meeran, S.}, \bibinfo{author}{Modis, T.}, \bibinfo{author}{Nikolopoulos, K.}, \bibinfo{author}{{\relax Ö}nkal, D.}, \bibinfo{author}{Paccagnini, A.}, \bibinfo{author}{Panagiotelis, A.}, \bibinfo{author}{Panapakidis, I.}, \bibinfo{author}{Pavía, J.}, \bibinfo{author}{Pedio, M.}, \bibinfo{author}{Pedregal, D.}, \bibinfo{author}{Pinson, P.}, \bibinfo{author}{Ramos, P.}, \bibinfo{author}{Rapach, D.}, \bibinfo{author}{Reade, J.}, \bibinfo{author}{Rostami-Tabar, B.}, \bibinfo{author}{Rubaszek, M.}, \bibinfo{author}{Sermpinis, G.}, \bibinfo{author}{Shang, H.L.}, \bibinfo{author}{Spiliotis, E.}, \bibinfo{author}{Syntetos, A.}, \bibinfo{author}{Talagala, P.}, \bibinfo{author}{Talagala, T.}, \bibinfo{author}{Tashman, L.}, \bibinfo{author}{Thomakos, D.}, \bibinfo{author}{Thorarinsdottir, T.}, \bibinfo{author}{Todini, E.}, \bibinfo{author}{Arenas, J.T.}, \bibinfo{author}{Wang, X.Q.}, \bibinfo{author}{Winkler, R.}, \bibinfo{author}{Yusupova, A.}, \bibinfo{author}{Ziel, F.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{Forecasting: theory and practice}}.
+\newblock \bibinfo{journal}{ArXiv} \bibinfo{volume}{abs/2012.03854}.
+\newblock \DOIprefix\doi{10.1016/j.ijforecast.2021.11.001}.
+%Type = Article
+\bibitem[{Porras-Arena and Román(2023)}]{porras2023}
+\bibinfo{author}{Porras-Arena, M.S.}, \bibinfo{author}{Román, {\relax Á}.M.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{{The heterogeneity of Okun's law: A metaregression analysis}}.
+\newblock \bibinfo{journal}{Economic Modelling} \bibinfo{volume}{128}, \bibinfo{pages}{106490}.
+\newblock \DOIprefix\doi{10.1016/j.econmod.2023.106490}.
+%Type = Article
+\bibitem[{Pérez-Rosero et~al.(2025)Pérez-Rosero, Manrique-Cabezas, Triana-Martinez, {\relax Á}lvarez-Meza and Castellanos-Dominguez}]{perezrosero2025}
+\bibinfo{author}{Pérez-Rosero, D.A.}, \bibinfo{author}{Manrique-Cabezas, D.A.}, \bibinfo{author}{Triana-Martinez, J.C.}, \bibinfo{author}{{\relax Á}lvarez-Meza, A.M.}, \bibinfo{author}{Castellanos-Dominguez, G.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{An Explainable Framework Integrating Local Biplots and Gaussian Processes for Unemployment Rate Prediction in Colombia}}.
+\newblock \bibinfo{journal}{Computation} \bibinfo{volume}{13}, \bibinfo{pages}{116}.
+\newblock \DOIprefix\doi{10.3390/computation13050116}.
+%Type = Misc
+\bibitem[{Pérez-Rosero et~al.(2026)Pérez-Rosero, Pérez-Aguirre, Iturriago-Salas, Méndez-Rondón, Canamejoy-Alegría, Caicedo-Ultengo, Montes-Monsalve, Castellanos-Domínguez and {\relax Á}lvarez-Meza}]{perezrosero2026papersmith}
+\bibinfo{author}{Pérez-Rosero, D.A.}, \bibinfo{author}{Pérez-Aguirre, C.A.}, \bibinfo{author}{Iturriago-Salas, L.M.}, \bibinfo{author}{Méndez-Rondón, J.S.}, \bibinfo{author}{Canamejoy-Alegría, C.A.}, \bibinfo{author}{Caicedo-Ultengo, A.F.}, \bibinfo{author}{Montes-Monsalve, J.I.}, \bibinfo{author}{Castellanos-Domínguez, G.}, \bibinfo{author}{{\relax Á}lvarez-Meza, A.M.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production}}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2612.04686}, \href{http://arxiv.org/abs/2612.04686}{{\tt arXiv:2612.04686}}.
+%Type = Article
+\bibitem[{Qu et~al.(2026)Qu, Holzmüller, Varoquaux and Morvan}]{qu2026}
+\bibinfo{author}{Qu, J.G.}, \bibinfo{author}{Holzmüller, D.}, \bibinfo{author}{Varoquaux, G.}, \bibinfo{author}{Morvan, M.L.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{TabICLv2: A better, faster, scalable, and open tabular foundation model}}.
+\newblock \bibinfo{journal}{ArXiv} \bibinfo{volume}{abs/2602.11139}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2602.11139}.
+%Type = Article
+\bibitem[{Raies and Mimoun(2025)}]{raies2025}
+\bibinfo{author}{Raies, A.}, \bibinfo{author}{Mimoun, M.B.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{Augmented Okun’s Law: Does Institutional Quality Shape the Unemployment-Growth Relationship? Insights From Developing and Emerging Economies}}.
+\newblock \bibinfo{journal}{Administration \& Society} \bibinfo{volume}{57}, \bibinfo{pages}{915--941}.
+\newblock \DOIprefix\doi{10.1177/00953997251345146}.
+%Type = Article
+\bibitem[{Rauh(2026)}]{rauh2026}
+\bibinfo{author}{Rauh, C.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Text-based measurement of regional economic information}}.
+\newblock \bibinfo{journal}{SERIEs} \DOIprefix\doi{10.1007/s13209-026-00346-z}.
+%Type = Article
+\bibitem[{Renson et~al.(2026)Renson, Dukes and Shahn}]{renson2026}
+\bibinfo{author}{Renson, A.}, \bibinfo{author}{Dukes, O.}, \bibinfo{author}{Shahn, Z.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Using Causal Diagrams to Assess Parallel Trends in Difference‐in‐Differences Studies}}.
+\newblock \bibinfo{journal}{Statistics in Medicine} \bibinfo{volume}{45}, \bibinfo{pages}{e70459}.
+\newblock \DOIprefix\doi{10.1002/sim.70459}.
+%Type = Article
+\bibitem[{Stuhler et~al.(2025)Stuhler, Ton and Ollion}]{stuhler2025}
+\bibinfo{author}{Stuhler, O.}, \bibinfo{author}{Ton, C.D.}, \bibinfo{author}{Ollion, {\relax É}.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{From Codebooks to Promptbooks: Extracting Information from Text with Generative Large Language Models}}.
+\newblock \bibinfo{journal}{Sociological Methods \& Research} \bibinfo{volume}{54}, \bibinfo{pages}{794--848}.
+\newblock \DOIprefix\doi{10.1177/00491241251336794}.
+%Type = Article
+\bibitem[{Sundararajan et~al.(2017)Sundararajan, Taly and Yan}]{sundararajan2017}
+\bibinfo{author}{Sundararajan, M.}, \bibinfo{author}{Taly, A.}, \bibinfo{author}{Yan, Q.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{Axiomatic Attribution for Deep Networks}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:1703.01365} .
+%Type = Article
+\bibitem[{Vera-Jaramillo(2025)}]{verajaramillo2025}
+\bibinfo{author}{Vera-Jaramillo, J.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{Reconstructing Subnational Labor Indicators in Colombia: An Integrated Machine and Deep Learning Approach}}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2508.12514} .
+%Type = Article
+\bibitem[{Wang et~al.(2024)Wang, Wu, Dong, Qin, Zhang, Liu, Qiu, Wang and Long}]{wang2024}
+\bibinfo{author}{Wang, Y.}, \bibinfo{author}{Wu, H.}, \bibinfo{author}{Dong, J.}, \bibinfo{author}{Qin, G.}, \bibinfo{author}{Zhang, H.}, \bibinfo{author}{Liu, Y.}, \bibinfo{author}{Qiu, Y.}, \bibinfo{author}{Wang, J.}, \bibinfo{author}{Long, M.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{TimeXer: Empowering Transformers for Time Series Forecasting with Exogenous Variables}}.
+\newblock \bibinfo{journal}{neural information processing systems} \bibinfo{volume}{37}, \bibinfo{pages}{469--498}.
+\newblock \DOIprefix\doi{10.52202/079017-0015}.
+
+\end{thebibliography}

@@ -1,0 +1,2194 @@
+\documentclass[11pt,onecolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+\title{}
+\author{}
+\date{}
+\setlength{\emergencystretch}{1.5em}
+% Floats: a tall table may take the top of a text page, so that none waits until the end of the document
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.86}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\begin{document}
+%% paper-writing block title-and-keywords.title begin sha256=d596dee5edf749a39d998b2a26b83a9d2e34819db44d5d1974de8d1f2bb894e7
+\title{FORCE-Col: Explainable and Constrained Forecasting of Unemployment in Colombian Cities}
+\author{%
+\begin{minipage}[t]{\dimexpr\textwidth-2\tabcolsep\relax}
+\centering
+Diego Alejandro Manrique-Cabezas$^{1,*}$, Guberney Mu\~{n}et\'{o}n-Santa$^{2}$, and Andr\'{e}s~Marino~\'{A}lvarez-Meza$^{1}$\\[1ex]
+\small
+$^{1}$Laboratorio de Inteligencia Artificial (LIA-UNAL) and Signal Processing and Recognition Group, Universidad Nacional de Colombia, Sede Manizales, Manizales, Colombia\\
+$^{2}$Instituto de Estudios Regionales (INER), Universidad de Antioquia, Medell\'{i}n, Colombia\\[1ex]
+E-mails: \texttt{dimanriquec@unal.edu.co}, \texttt{guberney.muneton@udea.edu.co}, \texttt{amalvarezme@unal.edu.co}\\
+$^{*}$Corresponding author: \texttt{dimanriquec@unal.edu.co}
+\end{minipage}}
+%% paper-writing block title-and-keywords.title end
+\maketitle
+\begin{abstract}
+%% paper-writing block abstract.slot-1 begin sha256=7347a6b940ba99982dcfb52646dc0ce78882305451cd27ab3bb8bed2611b268d
+Those who plan employment services in a city watch unemployment, which rises when jobs are lost but also when more people look for work.
+%% paper-writing block abstract.slot-1 end
+%% paper-writing block abstract.slot-2 begin sha256=81eca18e836d33ff0ce49ab4cc4ce55fb291306819cd1e33dfba4779dbaaeb66
+However, models trained on few quarters can give rates that contradict each other, or unemployment that falls when the economy slows, and struggle to separate employment from participation.
+Their reasons go unchecked against local evidence.
+%% paper-writing block abstract.slot-2 end
+%% paper-writing block abstract.slot-3 begin sha256=bff1fbd8fdfda448f87e9aec33ac287d32190ae833e53ff70217b620576f1aee
+This work introduces Forecasts, Reasons and Contrasts by Exposure (FORCE-Col), a framework that forecasts city unemployment under two economic constraints and divides each change exactly between two margins, employment and participation.
+%% paper-writing block abstract.slot-3 end
+%% paper-writing block abstract.slot-4 begin sha256=2eee3cb259dc169df3b8f47c8775045925f2da3ac944a38beb6ae952d9ce579e
+FORCE-Col has four components: (i) a constrained forecaster, which derives employment and is trained so that slower growth does not lower unemployment, a constraint added after results without it were known; (ii) divided reasons, with Shapley values for each input's part through each margin and integrated gradients to check signs; (iii) agreement with city reports, against other cities; and (iv) contrasts of a dated shock by margin, between cities unequally exposed to a payroll cut and minimum wage rises.
+%% paper-writing block abstract.slot-4 end
+%% paper-writing block abstract.slot-5 begin sha256=1cd6cbafd7c4048857595c45f7c85052f1b517d5bcdaa9e1ce12c1e56910203a
+Labor rates of 23 Colombian cities were forecast one quarter ahead over 47 quarters from 2013 to 2026, without 2020 and 2021.
+Forecasts were compared with statistical and learned models by mean absolute error, reasons with observed direction, reports through language models, and contrasts by permutation.
+%% paper-writing block abstract.slot-5 end
+%% paper-writing block abstract.slot-6 begin sha256=9a80490dbc1c57d7fea04a1b61032efab6faffeed46c7034caf57e2a526e8ff6
+FORCE-Col's mean absolute unemployment error was 0.948 points, against 1.036 for the best of eight references, and neither constraint added a measurable error.
+City reports agreed with their own city's data 21.0 percentage points more often than other cities' reports.
+Divided reasons matched the observed direction in 50.2\% of confirmed cases, no more often than one reason with opposite signs and less often than the forecast's sign.
+No shock effect is named.
+%% paper-writing block abstract.slot-6 end
+%% paper-writing block abstract.slot-7 begin sha256=7d4a3f852319adbc9acd8121ffe80f6b748d265d87674e5db5fa63cd864246da
+FORCE-Col shows through which margin each input moves a constrained forecast.
+%% paper-writing block abstract.slot-7 end
+\end{abstract}
+%% paper-writing block title-and-keywords.keywords begin sha256=f2016fab058ff2c890a4b109a13086468ad06d5ae7cdca7717594a20630298f6
+{\small\noindent\textbf{Keywords:} labor market; shape constraints; integrated gradients; causal graph; language models\par\medskip}
+%% paper-writing block title-and-keywords.keywords end
+
+\section{Introduction}\label{sec:introduction}
+%% paper-writing block introduction.block-1 begin sha256=65d4c2ab92c880d1257057f899cef66a8263df17cbc3b5ed07938b5dbcea9e5a
+Aggregate unemployment joins changes within groups of people with changes in the composition of the population, so the series alone can obscure where a long movement comes from \cite{hornstein2026}.
+Estimates of its relation with output differ with the territory that they cover and the type of data \cite{porras2023}.
+In Colombia, 47\% of the workers interviewed by phone lost their job at some point in the first months of COVID-19, the highest share among thirteen Latin American countries \cite{berniell2023}.
+The rate also hides why it moves, because the same rise may mean that jobs were lost or that people outside the labor force started to search, and each case calls for a different answer.
+In Colombian metropolitan areas, the arrival of people from Venezuela showed no effect on the unemployment of natives, while the participation of those under 25 fell, although that fall was not robust to leaving out areas near the border \cite{lebow2022}.
+The difference matters to a city government or its labor observatory, which chooses between acting on hiring and on the search for work. It matters to the labor ministry, which places services and training, and to the central bank and the planning office, which ask how a slowdown would reach the cities.
+They need to know how much unemployment is likely to change in each city, through which of these movements, and for which reasons.
+%% paper-writing block introduction.block-1 end
+%% paper-writing block introduction.block-2 begin sha256=58415ae5c220b7f16307ef2042f096ff31c514fe5666f01dea613a3c0263ebb7
+
+Machine learning has entered the forecasting of unemployment, and for changes one year ahead in the United States it mostly outperformed conventional econometric models \cite{buckmann2021}.
+Bringing such models to the cities of one country, with reasons that can be checked, leads to three specific problems.
+The first is that a forecaster trained on few quarters can break relations that economics takes as given.
+Its labor rates can be incoherent, because unemployment is a ratio and forecasts produced separately need not respect that nonlinear constraint \cite{girolimetto2025}.
+Its answer to the economy can also have the wrong sign, although output and unemployment moved against each other in most of 20 advanced economies since 1980 \cite{ball2017}.
+The second is that feature attributions, the reasons behind a forecast, are not divided by margin, that is, between employment and participation, because an attribution that satisfies the usual Shapley axioms works on each output apart \cite{biccari2026}.
+A model of the unemployment rate therefore gives each input a single part, silent about employment and participation, and so about the phase of a city, such as being below its usual state in both.
+The third is that reasons can go unchecked against other evidence, even though standard variants of Shapley explanations capture associations and not causes \cite{buleshnyi2026}.
+For Colombian cities, the first and the third are premises that this work examines.
+Reading unemployment in a city therefore requires constrained forecasts, reasons divided by margin and read by the phase of each city, a comparison of those reasons with city reports, and contrasts of dated shocks by margin under a causal graph.
+%% paper-writing block introduction.block-2 end
+%% paper-writing block introduction.block-3 begin sha256=0434910a759724772a76542aedba103a1618afa66886d5c16fd16e5fb5a646a1
+
+Work on the incoherence of forecasts begins with forecast reconciliation, which adjusts forecasts until they respect the constraints among series.
+In Colombia, reconciliation under accounting identities has served to reconstruct monthly labor indicators for 33 territories, a product that rebuilds past months and does not forecast \cite{verajaramillo2025}.
+Learning models trained across many series address the shortage of data, because each series borrows information from the others \cite{godahewa2022}.
+Boosted trees can also be made monotone, at a cost that on five credit datasets was almost null for the large ones and higher for the small ones \cite{koklev2025}.
+A third family, analyses of labor market dynamics, looks behind the rate.
+In fourteen OECD economies they showed that inflows and outflows both contribute to the variation of unemployment, a division of observed rates and not of forecasts \cite{elsby2012}.
+
+Attribution methods do explain forecasts, by dividing a prediction among its inputs.
+For the unemployment rate of Colombia, kernel relevance has measured the importance of monetary and socioeconomic variables \cite{perezrosero2025}.
+Different explainers may nevertheless disagree on the features, signs and ranks that they report for the same case \cite{mitrut2024}.
+Other evidence can come from text and from causal graphs.
+Topics drawn from regional newspapers in Canada carried information about unemployment in the provinces \cite{rauh2026}.
+Causal graphs can be assembled from published studies, as a guide for a later analysis and not as its result \cite{ferguson2019}.
+Panel designs measure effects of dated events, and one of them found a rise in formal employment among the workers affected by the Colombian payroll tax reform of 2012 \cite{kugler2017}.
+Inference in such designs may be unreliable when few units are treated \cite{alvarez2025}.
+No family reviewed here simultaneously offers coherent forecasts for cities that answer growth with the right sign, reasons divided between employment and participation, and a comparison of those reasons with city reports and with contrasts of dated shocks in the same margins.
+%% paper-writing block introduction.block-3 end
+%% paper-writing block introduction.block-4a begin sha256=d13ed4121f1797257e4f49ac44c2980cf8a3ba59f05bf2e1fb6bf17a1b096039
+
+To address these limitations, this work introduces Forecasts, Reasons and Contrasts by Exposure (FORCE-Col), a framework that forecasts the unemployment of 23 Colombian cities under two economic constraints and divides the reasons of each forecast by margin.
+Its forecaster extends to cities a hybrid built for the national rate \cite{manrique2027}, and its Hamiltonian reading of phases comes from another, built for groups of economies \cite{manrique2026}.
+Its core idea is that one exact division of a change in unemployment serves the forecast, the attribution and the estimate alike.
+One panel of 23 cities joins labor, administrative, department, price, national and survey sources, and the value of the sources added to the labor histories is measured out of sample.
+The proposed FORCE-Col has four components:
+%% paper-writing block introduction.block-4a end
+%% paper-writing block introduction.block-4b begin sha256=06a09c6718983df4e0e0f14f65a3112324012e1cfd10bc2757edf38ae519deb5
+\begin{itemize}
+\item Constrained forecaster: a mean of boosted trees and an attention network, trained on the 23 cities together, in which employment is derived from the other two rates and slower growth cannot lower unemployment except by small amounts; neither constraint had a measurable cost in accuracy one quarter ahead, outside 2020 and 2021.
+\item Divided reasons: a hybrid explanation, in which Shapley values give the part of each input in each margin and integrated gradients check its sign on both families of models; the parts add up by series and by economic block and are read over the phases of each city, with a Hamiltonian energy that measures the distance to its usual state.
+\item Agreement with city reports: statements in the report of a city and in those of others are compared with its data, to learn whether an institution recorded the movement.
+\item Contrasts of a dated shock by margin: cities are compared by how strongly the 2012 cut in payroll contributions and the yearly rises of the minimum wage reached them, under a directed acyclic graph that states beforehand which causes are supported by studies and which are assumed, and with checks that decide whether a difference can be read as an effect.
+\end{itemize}
+%% paper-writing block introduction.block-4b end
+%% paper-writing block introduction.block-5 begin sha256=d398f706c410e4fa3dd66da800853c8172f6a41aacd5b47ac76ec9d1f682ec3c
+
+The proposed FORCE-Col was evaluated out of sample on 23 Colombian cities.
+The constrained forecaster was compared by absolute error with statistical, learning and pretrained models and with versions that drop a constraint or read fewer sources, and by how often slower growth moved its forecasts the wrong way.
+Divided reasons were compared with undivided ones by the observed direction of each margin and read over the phases of each city, and agreement with city reports was measured against the reports of other cities.
+Contrasts of a dated shock by margin were estimated with permutation intervals and a continuous dose \cite{callaway2026}.
+The forecasts improved on the statistical references but not measurably on the best learning models, and reports agreed more with their own city.
+Divided reasons explain through which margin each input moved the forecast, but were not shown to anticipate the direction of change better, and the 23 cities settle neither the effect of the payroll cut nor that of the minimum wage.
+A city observatory can thus read whether a forecast moves through jobs or through the search for work, but no reader has tested this use.
+%% paper-writing block introduction.block-5 end
+%% paper-writing block introduction.block-6 begin sha256=0549c534b59daea0c1c9e547f4d6f7270fd07078309ff9054d7581b1466b46f8
+
+The remainder of this paper is organized as follows: Section~\ref{sec:related-work} reviews the literature, Section~\ref{sec:materials-and-methods} describes the data and FORCE-Col, Section~\ref{sec:experimental-setup} details the experiments, Section~\ref{sec:results-and-discussion} presents the results, Section~\ref{sec:limitations} discusses their limits, and Section~\ref{sec:conclusions} concludes.
+%% paper-writing block introduction.block-6 end
+
+\section{Related Work}\label{sec:related-work}
+%% paper-writing block related-work.rw-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block related-work.rw-preamble end
+%% paper-writing block related-work.rw-panorama begin sha256=39e0ae8cd502607ba27a039b56b42860bb45e57931298b6d30a1148867201078
+
+Unemployment has long been studied through its relation with output, and attention has since widened from the slow cycle to abrupt events, and from the level of a rate to the reasons behind its changes.
+A reason can only be as sound as the forecast that it explains, so forecasts are reviewed first, then their reasons, and last the effects of events, which give a reason something to be compared with.
+The relation with output itself remains sensitive to how it is studied, since in metaregressions of 1,213 estimates the specification, the data and their spatial coverage all influence the result \cite{porras2023}.
+%% paper-writing block related-work.rw-panorama end
+%% paper-writing block related-work.rw-problem-blocks begin sha256=d92c5c045398af3e2a5d5fc17d3b5140df10be48942e683d9201b4d0adc2d08a
+
+A city gives a forecaster a short and noisy series, and its rates have to agree with each other.
+Forecast reconciliation, the family that studies this agreement, corrects forecasts so that they respect the constraints that tie the series.
+Its methods grew from hierarchies of sums, and a review of methods that ensure coherence and improve accuracy covers uses that range from the economy and energy to tourism, retail sales and population \cite{athanasopoulos2023}.
+Rates are ratios and not sums, and a projection onto a nonlinear surface now covers them, with improved accuracy in an application to unemployment \cite{girolimetto2025}.
+For regions with short histories, a mixed-frequency Bayesian model of productivity in the United Kingdom found that stochastic aggregation constraints helped more than regional predictors when the national figure was known \cite{koop2022}.
+In Colombia, reconciliation under accounting identities has served to reconstruct monthly labor series for 33 territories since 1993, presented by their author as research estimates and not as official statistics \cite{verajaramillo2025}.
+An indicator built with machine learning for Cali, Medell\'in, Bogot\'a and Popay\'an adds gender, age, informality and search data to the usual rates, but it is an index of the state of the market and not a forecast of its rates \cite{vidal2025}.
+
+Learning models answer the shortage of data in another way, by sharing what is learned across series instead of tying their totals.
+Regression trees trained globally let each series borrow information from the others \cite{godahewa2022}.
+On 45 tabular datasets, trees remained ahead of deep networks at about 10,000 samples \cite{grinsztajn2022}.
+Under equal tuning, another comparison of boosted trees with deep networks for tables found no universally superior solution \cite{gorishniy2021}.
+Among networks for time series, the Temporal Fusion Transformer handles static traits, known future inputs and series observed only in the past \cite{lim2019}.
+TimeXer separates the target from the exogenous series, with state-of-the-art accuracy on most of twelve benchmarks \cite{wang2024}.
+A pretrained tabular model of 11 million parameters was competitive without any pretraining on time series \cite{hoo2025}.
+Accuracy does not guarantee that the answers of a model make economic sense, and shape constraints address that.
+On five public credit datasets, forcing boosted trees to be monotone cost between almost nothing and 2.9\% in the area under the curve, least on the large datasets \cite{koklev2025}.
+That evidence comes from general benchmarks and credit, not from short panels of labor rates tied by an identity, and none of these works says through which margin a forecast of unemployment moves.
+
+Even a constrained forecast of a city says only that unemployment will rise or fall, not whether employment or participation moves it.
+Labor economics treats this ambiguity through the analysis of labor market dynamics, the family that studies the flows, the groups and the responses behind a movement of unemployment.
+For fourteen OECD economies, inflows and outflows both contribute to its variation \cite{elsby2012}.
+In the United States, the changing make-up of the workforce accounts for about half of the long decline in the trend of unemployment \cite{hornstein2026}.
+The decline of routine employment there came mainly from changes in the transitions from unemployment and from outside the labor force \cite{cortes2020}.
+In the 27 countries of the European Union, unemployment showed high persistence from 2000 to 2020 \cite{caporale2022}.
+In Italy, a shock to unemployment raised participation, with a size and sign that changed with the region and with gender, an analysis of observed rates and not of a forecast \cite{germani2026}.
+
+Reasons for a forecast are the subject of attribution methods, which divide a prediction among its inputs.
+Integrated gradients were derived from axioms that most earlier methods for deep networks did not satisfy \cite{sundararajan2017}.
+Shapley values have been applied to forecasts of changes in unemployment in the United States one year ahead \cite{buckmann2021}.
+For the unemployment rate of Colombia, the kernel of a Gaussian process served to measure the importance of monetary and socioeconomic inputs \cite{perezrosero2025}.
+Explanations of one case can disagree in the features, the signs and the ranks that they report \cite{mitrut2024}.
+For models with several outputs, an attribution that satisfies the classical Shapley axioms must decompose output by output \cite{biccari2026}.
+Studies of dynamics divide unemployment without explaining a forecast, attributions explain a forecast without dividing it, and no family reviewed here gives reasons by margin whose sum is the reason for the rate.
+
+Even a reason divided by margin belongs to the forecaster, so outside evidence is needed to know what moved the city.
+Text written about a region can supply such evidence, and causal diagrams state what the evidence would imply.
+In Canada, topics learned without supervision from regional newspapers carried information about manufacturing and unemployment, with some associations shared by the provinces and others specific to one of them \cite{rauh2026}.
+Large language models can fill a structured form from free text, as shown with biographical data from newspaper obituaries, but the errors in that corpus were likely not random, and such errors can bias later analyses \cite{stuhler2025}.
+A causal graph can also be assembled from the literature, by mapping the conclusions of each study and correcting the result with causal principles, a protocol illustrated with parental influences on adolescent drinking \cite{ferguson2019}.
+Given a diagram, some conditions allow parallel trends to be rejected before any estimate, among them a treatment affected by earlier outcomes \cite{renson2026}.
+Attribution and causality meet in Shapley explanations by path, whose parts sum to the share of an effect removed by fixing the mediators \cite{buleshnyi2026}.
+Their causal meaning depends on independence conditions, and they were tested on synthetic models and fairness data, not on labor markets.
+
+Diagrams and texts state what may have happened, whereas panel designs, the family that compares units before and after a dated event, estimate how much the event changed.
+Local projections were combined with a condition of clean controls to avoid possible biases of negative weights in the difference in differences \cite{dube2025}.
+With a continuous treatment, comparing effects across doses requires stronger assumptions than parallel trends \cite{callaway2026}.
+When no untreated unit exists, machine learning forecasts can take the place of the control group \cite{cerqua2023}.
+With few treated units, inference that relies on large-sample approximations can fail even when there are many observations \cite{alvarez2025}.
+In Colombia, the cut in payroll taxes enacted in 2012 was followed by a rise in formal employment among the workers it covered \cite{kugler2017}.
+Text, graphs and effect designs each supply evidence on what moved a labor market, but the works reviewed here do not set that evidence, margin by margin, against the reasons of a forecast for the same city.
+%% paper-writing block related-work.rw-problem-blocks end
+%% paper-writing block related-work.rw-closing begin sha256=2cb9a1cdb8a03bd344c60bb02be757f482d016f43cf86f45807d89ad61272cbc
+
+Each problem thus keeps a gap open.
+In constrained forecasting, no work reviewed gives city rates that agree with each other and answer growth with the right sign.
+In attribution, none divides the reasons of a forecast by margin.
+For outside evidence, none sets texts, causal graphs or effect designs against those reasons for the same city.
+FORCE-Col addresses the three simultaneously.
+Most papers were read as abstracts, so this says only that such work was not found.
+%% paper-writing block related-work.rw-closing end
+%% paper-writing block related-work.rw-synthesis-artefact begin sha256=3aba403d610b1668abec27ca3707f78c0d9100b5d93a9f608e789b1ecc1b72ab
+
+Table~\ref{tab:synthesis} compares representative works of each family with FORCE-Col on its four components: constrained forecaster, divided reasons, agreement with city reports, and contrasts of a dated shock by margin.
+\begin{table}[t]
+\centering
+\caption{Representative works of each family and the proposed FORCE-Col, compared on the four components of FORCE-Col.}
+\label{tab:synthesis}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & & & Agreement & Contrasts of \\
+ & & Constrained & Divided & with city & a dated shock \\
+Family & Work & forecaster & reasons & reports & by margin \\
+\midrule
+Reconciliation & Nonlinear reconciliation~\cite{girolimetto2025} & $\circ$ & -- & -- & -- \\
+ & Reconstructed labor indicators~\cite{verajaramillo2025} & $\circ$ & -- & -- & -- \\
+Learning models & Global threshold tree~\cite{godahewa2022} & $\circ$ & -- & -- & -- \\
+ & TimeXer~\cite{wang2024} & $\circ$ & $\circ$ & -- & -- \\
+ & Price of monotone trees~\cite{koklev2025} & $\circ$ & -- & -- & -- \\
+Labor market dynamics & Decomposition by flows~\cite{elsby2012} & -- & $\circ$ & -- & -- \\
+Attribution & Explained US unemployment~\cite{buckmann2021} & $\circ$ & $\circ$ & -- & -- \\
+ & Local biplots, Gaussian process~\cite{perezrosero2025} & $\circ$ & $\circ$ & -- & -- \\
+Text and graphs & Topics from regional news~\cite{rauh2026} & -- & -- & $\circ$ & -- \\
+ & Graphs from published studies~\cite{ferguson2019} & -- & -- & -- & $\circ$ \\
+Panel designs & Payroll taxes and formality~\cite{kugler2017} & -- & -- & -- & $\circ$ \\
+ & Migration and natives~\cite{lebow2022} & -- & -- & -- & $\circ$ \\
+\midrule
+This work & FORCE-Col & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize\raggedright \checkmark, offered, whatever its result; --, not offered; $\circ$, offered in part: series forecast, or rates tied, or answers monotone, but not the three; reasons or attention without margins, or a division of observed rates; text not compared across cities; graphs without an estimate, or effects without margins that add up.\par}
+\end{table}
+%% paper-writing block related-work.rw-synthesis-artefact end
+
+\section{Materials and Methods}\label{sec:materials-and-methods}
+%% paper-writing block materials-and-methods.mm-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block materials-and-methods.mm-preamble end
+%% paper-writing block materials-and-methods.mm-dataset begin sha256=15f74038a6b0e7dedb89db538ac9e893c58592ea9de10af3e724419fa5f1ecbb
+\subsection{Colombia, its cities and the sources of data}
+\label{sec:dataset}
+The study uses a private panel of 23 Colombian city areas followed over 79 quarters, from the first quarter of 2007 to the third quarter of 2026. Its labor rates come from the monthly household survey (Gran Encuesta Integrada de Hogares) of the Departamento Administrativo Nacional de Estad\'istica (DANE), the national statistics office, which gives employment and participation for each city. DANE also produces the building permits, the index of economic activity, the accounts of the departments and the consumer prices. The Ministry of Education keeps the national information system of higher education (SNIES), with the graduates and the students enrolled in each city, those of the national training service (SENA) among them. The tax authority (DIAN) publishes the monthly revenue of each national tax, the central bank (Banco de la Rep\'ublica) sets the policy interest rate, the International Monetary Fund (IMF) publishes the growth that it expects for each country, and a yearly decree sets the minimum wage.
+
+Figure~\ref{fig:map} places the 23 cities in their departments and in the regions of the survey. Each is a capital, and nothing is said about the departments in gray, which have no city in the panel. Activity, taxes, the policy rate and expected growth are national, production describes the department, and the other inputs belong to the city itself. Table~\ref{tab:inputs} arranges them in five blocks, by what an economist would look for in them. The seven test groups of its first column are smaller units, fixed before the results for the calculation and the tests; they add up to the blocks except for the policy rate, which was grouped with demand and prices. The results go by block, with the two labor histories apart, the tests by group, and the comparison with the causal graph by series.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.34\linewidth]{Figures/city-map.pdf}
+\caption{Departments of Colombia by region of the household survey, with the 23 cities of the panel. The survey keeps Bogot\'a apart from the four regions. Department boundaries: Instituto Geogr\'afico Agust\'in Codazzi, from geoBoundaries (CC BY 4.0); San Andr\'es and Providencia are not drawn.}
+\label{fig:map}
+\end{figure}
+
+Each row describes one city area in one quarter. The two labor rates are percentages of the population of working age, whereas unemployment is a percentage of the labor force and is computed from both rates. A sample is one city at one forecast origin, described by the eight most recent quarters of its two rates and by the latest usable value of every other variable, and its targets are the unemployment and participation rates of the same city one to four quarters later. The city, its region, the quarter of the year and two flags, one for the quarters of 2020 and 2021 and one for the sample frame in use since 2021, describe its context.
+\begin{table}[t]
+\centering
+\caption{Input variables of the panel by economic block and test group, with the territory each one describes, its source and the last value available at the forecast origin.}
+\label{tab:inputs}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{2.7cm}p{6.0cm}p{1.7cm}p{1.7cm}p{2.8cm}}
+\toprule
+Test group & Variables & Territory & Source & Last usable value \\
+\midrule
+\multicolumn{5}{l}{\textit{State of the labor market}} \\
+Employment history & Employment rate, eight quarters & City & DANE & Origin quarter \\
+Participation history & Participation rate, eight quarters & City & DANE & Origin quarter \\
+\midrule
+\multicolumn{5}{l}{\textit{Demand and prices}} \\
+Demand, prices, money & Growth of the economic activity index & Country & DANE & Second month of quarter \\
+ & Growth of production without mining & Department & DANE & Year before, from Q2 \\
+ & Growth expected over the next four quarters & Country & IMF & Last release in quarter \\
+ & Yearly inflation minus the national one & City & DANE & Last month of quarter \\
+Building permits & Growth of area approved, four quarters over four & City & DANE & Second month of quarter \\
+\midrule
+\multicolumn{5}{l}{\textit{Economic policy}} \\
+Demand, prices, money & Policy interest rate & Country & Central bank & Last day of quarter \\
+Taxes & Real growth of income and value-added tax, 12 months & Country & DIAN & Second month of quarter \\
+\midrule
+\multicolumn{5}{l}{\textit{Structure and institutions}} \\
+Local structure & Informality: employed, not retired, without pension contribution & City & DANE & Year before \\
+ & Legal minimum wage over the 70th percentile of wages & City & Decree, DANE & Decree of quarter, wages of year before \\
+\midrule
+\multicolumn{5}{l}{\textit{Education}} \\
+Graduates & Technical, university and postgraduate graduates per 1,000 people of working age; shares by field (engineering, health, education, business, social and other), of private institutions and of distance programs & City & Ministry of Education & Two years before \\
+ & Growth of students enrolled in person at SENA & City & Ministry of Education & Two years before \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Source of the labor, permit, activity, production, price and wage data: Departamento Administrativo Nacional de Estad\'istica: www.dane.gov.co; the other series are published by the Ministry of Education (snies.mineducacion.gov.co), DIAN (www.dian.gov.co), the Banco de la Rep\'ublica (suameca.banrep.gov.co) and the IMF (www.imf.org).}
+\end{table}
+
+All these series were aligned by a release rule that fixes the forecast origin on the day DANE publishes the last month of the quarter, about one month after the quarter ends. A value enters a row only if it was public on that day, so slow sources, such as administrative records, arrive with the delays of Table~\ref{tab:inputs} (last column), observed in 2026 and assumed equal for earlier years. Some inputs come from the same survey as the targets, and their dates are what keeps them from leaking the answer: the past rates end at the origin quarter, which precedes every target quarter, and informality and wages belong to the year before. One dependence remains, since the last observed rate carries the sampling error of the survey, and that error also enters the change measured from it. The quarterly panel has 1,817 rows with complete labor rates; the labor rates and the activity index are present versions, not those that stood in real time. Section S3 of the supplement lists the sources that were left out, the inputs with gaps and the revisions. Figure~\ref{fig:acquisition} summarizes the protocol.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figures/acquisition-protocol.pdf}
+\caption{Acquisition protocol of the panel: sources (left), the rule that keeps only values public at the forecast origin (center) and the rows by city and quarter (right).}
+\label{fig:acquisition}
+\end{figure}
+%% paper-writing block materials-and-methods.mm-dataset end
+%% paper-writing block materials-and-methods.mm-borrowed-machinery begin sha256=9118acbf1f2ea33336eebc207dddaa45d7d4ec3c995f79ebbf7b299c3e0252c4
+\subsection{Background: earlier hybrids, attribution methods and dated shocks}
+\label{sec:identity}
+Let $c\in\{1,\dots,C\}$ index cities, $t$ quarters and $h\in\{1,\dots,4\}$ the forecast horizon in quarters.
+For each city and quarter, $e_{c,t}$ and $p_{c,t}$ denote the employed and the active population as percentages of the population of working age, with $0<e_{c,t}\le p_{c,t}\le 100$, and $u_{c,t}$ denotes the unemployed as a percentage of the active population.
+The three rates obey one identity,
+\begin{equation}
+u_{c,t}=100\left(1-\frac{e_{c,t}}{p_{c,t}}\right),
+\label{eq:identity}
+\end{equation}
+so any two of them determine the third, and $u_{c,t}$ lies between 0 and 100.
+
+The inputs known at the origin form the vector $\mathbf{z}_{c,t}\in\mathbb{R}^{d}$, and $\mathbf{v}_{c,t}\in\mathbb{R}^{d_v}$ holds the context that the model also reads.
+Forecasting with exogenous variables, in which outside series are read to predict a target but are not predicted themselves, gives the setting of the forecaster \cite{wang2024}.
+The forecaster extends the Pooled Tree--Attention Hybrid (PTAH), built for the national rate \cite{manrique2027}.
+The phase planes and the local biplot come from another earlier study, that of the pooled seasonal autoregressive--neural hybrid (PSANH) \cite{manrique2026}.
+Neither is counted here as a contribution.
+Brought to the cities, the base taken from PTAH is one model trained on all of them, and for each fitted rate $m\in\{u,p\}$ it adds to the last observation the mean of two members, an ensemble of trees $g^{\mathrm{T}}_{m,h}$ and an attention network $g^{\mathrm{A}}_{m,h}$,
+\begin{equation}
+\hat{m}_{c,t+h}=m_{c,t}+\tfrac12\left[g^{\mathrm{T}}_{m,h}(\mathbf{z}_{c,t},\mathbf{v}_{c,t})+g^{\mathrm{A}}_{m,h}(\mathbf{z}_{c,t},\mathbf{v}_{c,t})\right],
+\label{eq:base}
+\end{equation}
+where a hat marks a forecast and each member returns a change in percentage points.
+Both members read every input and belong to different families of models, which allows the same question to be asked of each of them.
+
+Nothing in this base links a separately fitted employment rate to the other two, and Equation~(\ref{eq:identity}) is a ratio, so forecasts that meet it one by one no longer do so once they are averaged.
+A projection onto the nonlinear surface of the constraint can repair such forecasts after they are made \cite{girolimetto2025}.
+It does not divide a change in unemployment between jobs and the search for work, and it does not say how the forecast should answer its inputs.
+Output and unemployment move against each other as a whole in 115 developing and emerging countries \cite{raies2025}.
+They did so in Colombia from 1984 to 2016, with a response that takes years \cite{florez2018}.
+A forecaster trained on few quarters can still learn the opposite answer, above all where growth leaves the range seen in training.
+In boosted trees the splits can be restricted so that the answer is monotone in chosen inputs \cite{koklev2025}.
+In networks, a penalty on the answers with the wrong sign asks for the same, although it cannot guarantee it for every input \cite{liu2020}.
+
+\label{sec:attribution}
+For the attribution of a forecast to its inputs, let the entries of $\mathbf{z}_{c,t}$ be divided into $J$ disjoint groups, with $\mathcal{G}_j$ the entries of group $j$, and let $f(\mathbf{z})$ be a scalar output of the forecaster with the context held fixed.
+A reference is needed to say what the absence of a group means, and here it is taken from $N$ past origins in the same quarter of the year.
+For past origin $n$ and a set of groups $S\subseteq\{1,\dots,J\}$, the composite input $\mathbf{z}_{n}(S)\in\mathbb{R}^{d}$ takes the present values for the groups in $S$ and the values of origin $n$ for all the others.
+
+Shapley values can be defined for groups of inputs by putting each group in the place of a single input, and they measure its importance from the value that the output takes on such sets \cite{jullum2021}.
+With the weight $\omega(S)=|S|!\,(J-1-|S|)!/J!$, the part of group $j$ is
+\begin{equation}
+\phi_j(f)=\frac1N\sum_{n=1}^{N}\;\sum_{S\subseteq\{1,\dots,J\}\setminus\{j\}}\omega(S)\left[f\bigl(\mathbf{z}_{n}(S\cup\{j\})\bigr)-f\bigl(\mathbf{z}_{n}(S)\bigr)\right],
+\label{eq:shapley}
+\end{equation}
+which has the unit of $f$ and may take either sign.
+The parts add up to the output minus its mean over the $N$ past origins, and with few groups the sum is computed exactly by evaluating the $2^{J}$ sets of each origin.
+
+Integrated gradients reach an attribution by another route, through the gradient of the model along a path from a reference to the present input \cite{sundararajan2017}.
+With $\lambda\in[0,1]$ the position on the straight line $\boldsymbol{\zeta}_{n}(\lambda)\in\mathbb{R}^{d}$ from past origin $n$ to the present, and $z_i$ and $z_{n,i}$ the present and past values of entry $i$, the part of group $j$ is
+\begin{equation}
+\psi_j(f)=\frac1N\sum_{n=1}^{N}\sum_{i\in\mathcal{G}_j}\bigl(z_i-z_{n,i}\bigr)\int_0^1\frac{\partial f}{\partial z_i}\bigl(\boldsymbol{\zeta}_{n}(\lambda)\bigr)\,d\lambda .
+\label{eq:ig}
+\end{equation}
+Trees have no gradient, so for them the line is walked in finite steps and the parts $\psi_j$ add up only approximately.
+
+For a model with several outputs, an attribution rule that satisfies the four classical axioms of the Shapley value must act on each output apart \cite{biccari2026}.
+The choice of the output is therefore the choice of the question, and when $f$ is the unemployment rate each group receives a single number with two opposite readings, because a positive part may stand for jobs lost or for people who started to search.
+
+\label{sec:shock}
+For the effect of a dated shock, let $k$ index shocks, let $t_k$ be the first year in which shock $k$ acts, and let $\kappa\ge 0$ count the years after it.
+City $c$ has an exposure $E^{k}_{c}$ measured before the shock, a dose $D^{k}_{c}$ received from it, both in percentage points, and a vector of controls $\mathbf{r}_{c}\in\mathbb{R}^{d_r}$ that begins with a constant.
+For a treatment that a unit either receives or not, local projections with a clean control condition give an estimator of the difference in differences that admits covariates \cite{dube2025}.
+Here every city receives some dose, so no city is a clean control, and one regression for each year after the shock relates the change of an outcome since the year before it, $t_k-1$, to the dose.
+When the dose is continuous and some units are untreated, parallel trends identify effects on the treated, whereas comparing doses requires stronger assumptions \cite{callaway2026}.
+The exposure is the instrument of the dose, and since it is measured in earlier interviews than the state before the shock, it does not share the survey error of that state.
+Which controls belong in $\mathbf{r}_{c}$ is a causal question that a directed acyclic graph answers, and such a graph can be built from the conclusions of published studies \cite{ferguson2019}.
+These tools are stated for one outcome, so applied to the unemployment rate they hide movements of employment and participation that offset each other, and neither a reason nor an effect then says through which margin it acts.
+%% paper-writing block materials-and-methods.mm-borrowed-machinery end
+%% paper-writing block materials-and-methods.mm-proposal begin sha256=fef31e7ed984dca2a8cc981c5642907c02c42e45a45ef658d8880a39907fa08d
+\subsection{Constrained forecaster}
+\label{sec:coherent}
+This work introduces Forecasts, Reasons and Contrasts by Exposure (FORCE-Col, where Col stands for Colombia), which states every forecast, every reason and every contrast as a change through employment plus a change through participation, whose sum is the change in unemployment. Its four components are defined below, one subsection each, in the order that the assessment (Table~\ref{tab:components}) and the results follow. FORCE-Col also names the constrained forecaster and its forecasts.
+
+The constrained forecaster keeps the two members of Equation~(\ref{eq:base}) and their equal weights, derives employment from its two fitted rates and changes how the members are trained. The first constraint is the identity. Let $\mathbf{s}_{c,t}=(e_{c,t},p_{c,t})^{\top}\in\mathbb{R}^{2}$ be the state of the labor market of city $c$. Unemployment and participation are fitted, and employment is not fitted but derived,
+\begin{equation}
+\hat{e}_{c,t+h}=\hat{p}_{c,t+h}\left(1-\frac{\hat{u}_{c,t+h}}{100}\right),
+\label{eq:employment}
+\end{equation}
+so the forecast state $\hat{\mathbf{s}}_{c,t+h}=(\hat{e}_{c,t+h},\hat{p}_{c,t+h})^{\top}$ meets the identity by construction. The two members are averaged before this step, since averaging coherent rates afterwards would break the identity, as Section~\ref{sec:identity} explains. The derived rate stays between 0 and $\hat{p}_{c,t+h}$ whenever $\hat{u}_{c,t+h}$ lies between 0 and 100, a range that this additive form does not impose.
+
+The second constraint is the sign of growth. Let $\mathcal{I}$ be the three inputs of growth, which are the growth of national activity, that of the production of the department and the growth expected for the next four quarters, and let $\mathbf{z}\ominus\boldsymbol{\delta}$ be the inputs $\mathbf{z}$ with those three series lowered by $\boldsymbol{\delta}\in\mathbb{R}^{3}_{\ge0}$, in percentage points, and every other entry as it was. With $\sigma_{u}=-1$ for unemployment and $\sigma_{p}=1$ for participation, each member $r\in\{\mathrm{T},\mathrm{A}\}$ is asked to meet
+\begin{equation}
+\sigma_{m}\left[g^{r}_{m,h}(\mathbf{z}\ominus\boldsymbol{\delta},\mathbf{v})-g^{r}_{m,h}(\mathbf{z},\mathbf{v})\right]\le 0\qquad\text{for every }\boldsymbol{\delta}\ge\mathbf{0},
+\label{eq:sign}
+\end{equation}
+so that slower growth, with everything else equal, raises forecast unemployment or leaves it, and lowers forecast participation or leaves it. The mean of two members that meet this condition meets it too. In Equation~(\ref{eq:employment}) both factors then fall or stay while forecast unemployment lies between 0 and 100, so forecast employment cannot rise with slower growth either, and its sign follows from the two constraints together without being imposed.
+
+The members meet the condition in different ways. A tree accepts a split on a series of $\mathcal{I}$ only when the forecasts on its two sides keep the order of Equation~(\ref{eq:sign}). The network receives a penalty during training. Let $\tilde{g}^{\mathrm{A}}_{m,h}$ be its output before the return to percentage points, that is, in units of the typical change of the city (supplement, Section S3.2), $\mathcal{L}^{\mathrm{fit}}_{m}$ its loss of fit and $\mathcal{O}$ a set of training cases whose growth was lowered in common by a random amount, zero in about half of them, which gives the inputs $\mathbf{z}^{0}_{o}$, with context $\mathbf{v}_{o}$. A further random lowering $\boldsymbol{\delta}_{o}$ of each case completes the loss,
+\begin{equation}
+\mathcal{L}_{m}=\mathcal{L}^{\mathrm{fit}}_{m}+\frac{w}{4|\mathcal{O}|}\sum_{o\in\mathcal{O}}\sum_{h=1}^{4}\max\Bigl\{0,\;\sigma_{m}\bigl[\tilde{g}^{\mathrm{A}}_{m,h}(\mathbf{z}^{0}_{o}\ominus\boldsymbol{\delta}_{o},\mathbf{v}_{o})-\tilde{g}^{\mathrm{A}}_{m,h}(\mathbf{z}^{0}_{o},\mathbf{v}_{o})\bigr]\Bigr\},
+\label{eq:penalty}
+\end{equation}
+where $w>0$ is the weight of the penalty. In $\mathcal{L}^{\mathrm{fit}}_{m}$, the targets that fall in a crisis enter with a weight $w_{\mathrm{c}}\in(0,1]$, and each series is hidden from the network at random with probability $\pi$, so that it learns to forecast without one. Only the answers with the wrong sign add to the loss, and the common lowering asks for the right sign also where growth is slower than in any training quarter. A penalty makes the sign likely and does not prove it, and small wrong movements can also remain in the trees, so the forecasts that still move the wrong way are counted in Section~\ref{sec:error}.
+
+The two constraints differ in strength. The identity is a definition, while the sign of growth is an economic regularity for unemployment, and for participation it also assumes that a slowdown takes no more people into the labor force than out of it. A sign that was imposed is no evidence that growth moves employment, and only the size of the answer, its horizon and its division by margin remain results. No other input has its sign imposed: a constraint is kept only where the data can support it and separate it from other causes (supplement, Section S1.2). The history of unemployment is derived from those of employment and participation and is not an input, because replacing it alone would describe labor markets that cannot exist. The context $\mathbf{v}_{c,t}$ keeps its present values in every replacement, so the name of a city can never become a reason. Coherence guarantees that the three rates agree with each other and says nothing about their distance from the rates later observed.
+
+\subsection{Divided reasons: hybrid explanation and a Hamiltonian reading of phases}
+\label{sec:reasons}
+For the second component, consider two states $\mathbf{s}_a=(e_a,p_a)^{\top}$ and $\mathbf{s}_b=(e_b,p_b)^{\top}$ with positive participation, and let $q\in\{\mathrm{e},\mathrm{p}\}$ name the employment and the participation margin. The rule of Equation~(\ref{eq:shapley}), borrowed in Section~\ref{sec:attribution} and not a contribution, is applied with the two rates as its only two players: it moves one rate at a time in each of the two orders and takes the mean of both results, which splits the change of unemployment into
+\begin{equation}
+\begin{aligned}
+M^{\mathrm{e}}(\mathbf{s}_a,\mathbf{s}_b)&=-50\left(\frac1{p_a}+\frac1{p_b}\right)(e_b-e_a),\\
+M^{\mathrm{p}}(\mathbf{s}_a,\mathbf{s}_b)&=-50\,(e_a+e_b)\left(\frac1{p_b}-\frac1{p_a}\right),
+\end{aligned}
+\label{eq:margins}
+\end{equation}
+where both margins are in percentage points of unemployment and their sum is exactly $u_b-u_a$. The employment margin is negative when employment rises, the participation margin is positive when participation rises, and neither has a bound of its own, so two large margins of opposite sign can leave the rate still.
+
+What the reasons explain is the forecast change, not the level. Reading the last observed state and the forecast state as functions of the inputs, each margin of the forecast is
+\begin{equation}
+F^{q}(\mathbf{z})=M^{q}\bigl(\mathbf{s}_{c,t}(\mathbf{z}),\hat{\mathbf{s}}_{c,t+h}(\mathbf{z})\bigr),\qquad F^{\mathrm{e}}(\mathbf{z})+F^{\mathrm{p}}(\mathbf{z})=\hat{u}_{c,t+h}-u_{c,t}. \label{eq:forecastmargin}
+\end{equation}
+Applying Equation~(\ref{eq:shapley}) to each function gives the part $\phi^{q}_{j}=\phi_j(F^{q})$ of input group $j$ through margin $q$, and with $\phi^{q}_{0}$ the mean of $F^{q}$ over the $N$ past origins,
+\begin{equation}
+F^{q}(\mathbf{z})=\phi^{q}_{0}+\sum_{j=1}^{J}\phi^{q}_{j},\qquad \phi_{j}=\phi^{\mathrm{e}}_{j}+\phi^{\mathrm{p}}_{j},
+\label{eq:twosums}
+\end{equation}
+where $\phi_j$ is the undivided part of the group in the change of unemployment. Parts are thus additive in two directions, over groups within a margin and over margins within a group, and all of them are in percentage points. They describe what the forecaster does with its inputs, and nothing in the division says that the observed margin will move in the same direction. Within a group, the part is divided again among its own series with the same rule, so the parts of the series add up to those of the groups. Added in another order, the parts of the series also give the five economic blocks of Table~\ref{tab:inputs}, by which the parts are described.
+
+The explanation is hybrid, because Shapley values give the amounts and integrated gradients check their signs. A reason, the part $\phi^{q}_{j}$ of a group in one margin, is confirmed by agreement of signs between two attribution methods and two families of models, a rule taken from the study of PTAH and applied here to each margin. With $\psi^{q}_{j}=\psi_j(F^{q})$ from Equation~(\ref{eq:ig}) and the superscripts $\mathrm{T}$ and $\mathrm{A}$ for the tree and the attention member, each evaluated with its own forecast state, a reason is confirmed when
+\begin{equation}
+\operatorname{sign}\phi^{q,\mathrm{T}}_{j}=\operatorname{sign}\phi^{q,\mathrm{A}}_{j}=\operatorname{sign}\psi^{q,\mathrm{T}}_{j}=\operatorname{sign}\psi^{q,\mathrm{A}}_{j}\neq 0. \label{eq:confirm}
+\end{equation}
+A part equal to zero has no direction, so a group with a zero in any of the four places is left unconfirmed, even if all four are zero. The members supply only signs, because margins are not linear in the forecast, and the amounts reported always come from the averaged forecaster. Agreement cannot reveal an error that both members learned from the same data.
+
+The same parts are also read over the phases of each city. Let $\bar{\mathbf{s}}_{c,t}\in\mathbb{R}^{2}$ be the usual state of the city, which is the mean of its states in the same quarter of all earlier years without 2020 and 2021 and is defined only when at least five such years exist, and let the diagonal matrix $\boldsymbol{\Lambda}_{c,t}\in\mathbb{R}^{2\times2}$ hold the scale of each rate, the standard deviation of its earlier distances to that state. The usual state is read as what has lasted in each city, not as an estimate of its structural unemployment. The position of the city and its energy are
+\begin{equation}
+\mathbf{x}_{c,t}=\boldsymbol{\Lambda}_{c,t}^{-1}\bigl(\mathbf{s}_{c,t}-\bar{\mathbf{s}}_{c,t}\bigr),\qquad H_{c,t}=\tfrac12\lVert\mathbf{x}_{c,t}\rVert^{2},
+\label{eq:energy}
+\end{equation}
+where neither has a unit and $H_{c,t}$, which has the form of a Hamiltonian function, is never negative and is zero only at the usual state. The signs of the two entries of $\mathbf{x}_{c,t}$ name four phases that the unemployment rate alone mixes: expansion with entry, when both rates are above usual; employment with exit, when only employment is; search without jobs, when only participation is; and contraction with exit, when both are below. A forecast moves the city in this plane, and because the energy is quadratic its change divides exactly among the input groups and the mean step of the past origins (supplement, Section S2.1), so a group either takes the forecast away from the usual state or brings it back.
+
+The cities can be read as a dissipative Hamiltonian system, one that returns to its usual state, only when one step of the plane, pooled over the cities, takes energy away and the decay of the distance exceeds the 95th percentile of that of random walks without return (supplement, Section S2.1). Short series meet the first condition even when nothing returns, hence the second, and Section~\ref{sec:results-phases} says whether each holds.
+
+\subsection{Agreement with city reports}
+\label{sec:reports}
+The third component asks whether a document written by an institution recorded the movement that a reason names. Three language models act as readers and fill in one form for each city report without seeing the forecast, and the form asks in which direction the report says that each input moved and which words say so. A program then checks every quoted passage against the report letter by letter and discards those that it does not find, and a person reads a random sample of them, since the readers can be wrong together.
+
+Reports quote the survey of their own city, so some agreement with the data is expected, and the reports of other cities show how much of it belongs to the city. Let $l$ index the series that the form asks about, one or more of which make up an input group, and let the year of the report be fixed. The report of city $c$ gives series $l$ the direction $\rho_{c,l}\in\{-1,0,1\}$ and the data show the direction $\tau_{c,l}\in\{-1,0,1\}$, for a fall, a stable series and a rise, where a change within a set width counts as stable, and $\mathcal{P}_{c,l}$ is the set of peers, that is, every other city whose report of that year states a movement of series $l$. That report is scored against those of its peers,
+\begin{equation}
+A_{c,l}=\mathbf{1}\bigl[\rho_{c,l}=\tau_{c,l}\bigr]-\frac{1}{|\mathcal{P}_{c,l}|}\sum_{c'\in\mathcal{P}_{c,l}}\mathbf{1}\bigl[\rho_{c',l}=\tau_{c,l}\bigr],
+\label{eq:advantage}
+\end{equation}
+where $\mathbf{1}[\cdot]$ equals one when its condition holds and zero otherwise, so $A_{c,l}$ lies between $-1$ and $1$ and is positive when the own report describes the city better than its peers do. A national series is the same for every city, has no advantage by construction and is not counted.
+
+A movement is documented when the report of the city gives the direction that its data show. A match shows that an institution recorded the movement and cannot verify its size. For a documented movement the form also asks whether the report names a cause, since repeating a figure and explaining it are different acts. Reports are published after the forecast origin and never enter the forecast.
+
+\subsection{Contrasts of a dated shock by margin under a causal graph}
+\label{sec:effects}
+The last component asks what a dated shock changed and answers in the margins of Equation~(\ref{eq:margins}). The first shock is the cut in payroll contributions enacted in 2012, whose dose $D^{k}_{c}$ is the share of employment covered by those contributions in 2012 and whose exposure $E^{k}_{c}$ is the same share in 2010. The second is the rise of the minimum wage that a decree sets every January, so years can be compared as well as cities.
+
+A causal graph states what a difference between cities would need to be an effect. This directed acyclic graph, drawn in Figure~\ref{fig:graph}, fixes beforehand which arrows are supported by published studies, which are only assumed and which follow from a definition; Table S23 of the supplement gives the source of each one, and three language models and then a person reviewed those of the shocks. National series and decrees reach every city, production reaches the cities of its department, and what a city was before a shock decides the dose that it receives, as its mining share does for the fall of oil prices (box of mining share and oil prices). Migration also moves the prices of what is not traded, and graduates and enrolment at SENA reach participation. The controls $\mathbf{r}_{c}$ were fixed before the outcomes of the payroll cut were examined: the share of residents born in Venezuela in 2013, the share of manufacturing in employment, and earlier unemployment. A program that reads the graph returns the smallest set of measured variables that closes the paths from the exposure to the outcomes that do not leave through the dose: for the payroll cut it is the share of manufacturing alone, and the estimate with that single control is reported beside the main one. The graph leaves out the size of firms, schooling and age, and it leaves a path open for the arrival of migrants from Venezuela, a third shock that is only described, because earlier ties with Venezuela may bring people to a city and also move its employment. Reasons use the graph as well: each arrow with a sign says which sign the reason of that input should have in the margin that it reaches when the input rises, and Section~\ref{sec:results-effects} counts how often confirmed reasons have it. No arrow is taken from the forecasts or from their reasons, because attribution methods that explain one forecaster can agree with each other where nothing causes anything.
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/causal-levels.pdf}
+\caption{Causal graph by territorial level (rows) and period (columns), with its arrows fixed before the outcomes were opened: assumptions, not estimates. Bars act in every period; pale gray boxes are national events. Solid blue: supported by studies; dashed orange: assumed; double: definition or identity; dotted frame: no measure. Signs refer to the rate reached.}
+\label{fig:graph}
+\end{figure}
+
+For the payroll cut, one regression for each margin relates its change since the last year before the shock to the dose, with the same instrument and controls,
+\begin{equation}
+M^{q}\bigl(\mathbf{s}_{c,t_k-1},\mathbf{s}_{c,t_k+\kappa}\bigr)=\beta^{q,k}_{\kappa}D^{k}_{c}+\boldsymbol{\gamma}^{q\top}_{\kappa}\mathbf{r}_{c}+\varepsilon^{q}_{c,\kappa},
+\label{eq:effect}
+\end{equation}
+where the states are here those of a year and $\beta^{q,k}_{\kappa}$ is in points of unemployment per point of dose and may take either sign, $\boldsymbol{\gamma}^{q}_{\kappa}\in\mathbb{R}^{d_r}$ holds the coefficients of the controls and $\varepsilon^{q}_{c,\kappa}$ is the error. The instrumental estimate is linear in the outcome,
+\begin{equation}
+\hat{\beta}^{q,k}_{\kappa}=\frac{\sum_{c}\tilde{E}^{k}_{c}\,M^{q}\bigl(\mathbf{s}_{c,t_k-1},\mathbf{s}_{c,t_k+\kappa}\bigr)}{\sum_{c}\tilde{E}^{k}_{c}\,D^{k}_{c}},\qquad \hat{\beta}^{\mathrm{u},k}_{\kappa}=\hat{\beta}^{\mathrm{e},k}_{\kappa}+\hat{\beta}^{\mathrm{p},k}_{\kappa},
+\label{eq:estimate}
+\end{equation}
+where $\tilde{E}^{k}_{c}$ is the exposure left after removing the controls, so the estimate for unemployment, $\hat{\beta}^{\mathrm{u},k}_{\kappa}$, divides exactly between both margins, and each of the three receives its interval from the test of Section~\ref{sec:assessment-contrasts}. The estimate is causal only if, without the shock, exposure would have been unrelated to later changes given the controls, and its own interval cannot reveal a failure of that condition.
+
+The decree of the minimum wage sets one rise for the whole country, but it binds more where local wages are low. Let $B_{c,\nu-1}$, called the bite of the decree, be the legal wage divided by the 70th percentile of city wages, both of the year before the rise, and let $\mu_{\nu}$ be the size of the rise in year $\nu$, in percent; the dose that the city receives is $B_{c,\nu-1}\,\mu_{\nu}$. Informality across Colombian regions has been studied with the same measure \cite{arango2020}. With $\mathbf{s}_{c,\nu}$ the mean of the rates of year $\nu$,
+\begin{equation}
+M^{q}\bigl(\mathbf{s}_{c,\nu-1},\mathbf{s}_{c,\nu}\bigr)=\theta^{q}B_{c,\nu-1}\,\mu_{\nu}+a^{q}_{c}+b^{q}_{\nu}+\eta^{q}_{c,\nu},\qquad \theta^{\mathrm{u}}=\theta^{\mathrm{e}}+\theta^{\mathrm{p}},
+\label{eq:wage}
+\end{equation}
+where $\theta^{q}$ is the change of the margin, in points of unemployment, per unit of dose, and may take either sign, $a^{q}_{c}$ takes out the usual yearly change of the city, $b^{q}_{\nu}$ all that is common to the country in a year, the national economy and the size of the rise included, and $\eta^{q}_{c,\nu}$ is what remains. What identifies $\theta^{q}$ is whether the cities where the decree binds more move more in the years of a higher rise. It is an effect only if those cities would not have moved differently in such years without the decree, and if all cities would respond alike to the same dose.
+
+A reason and a contrast are compared within a margin and never merged. A reason counts as causally supported only when its input is one that the shock moves, both have the same sign in that margin and the interval of the effect excludes zero. Figure~\ref{fig:force} summarizes the proposed FORCE-Col with its four components numbered as in this section, and its lower band shows what is compared by margin.
+\begin{figure}[tp]
+\centering
+\includegraphics[width=.92\linewidth]{Figures/force-col.pdf}
+\caption{FORCE-Col: inputs and the four components that order the methods, the assessment and the results. Boxes: borrowed steps (dashed), steps of this work (solid), employment (blue), participation (red); two-headed arrows join what is compared by margin.}
+\label{fig:force}
+\end{figure}
+%% paper-writing block materials-and-methods.mm-proposal end
+
+\section{Experimental Set-Up}\label{sec:experimental-setup}
+%% paper-writing block experimental-setup.es-preamble begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block experimental-setup.es-preamble end
+%% paper-writing block experimental-setup.es-assessment begin sha256=f631447d2e555e1821a827fa775a5eb41c9c7b07a7123757b1e6263b8ec0677a
+\subsection{Assessment of the constrained forecaster and the divided reasons}
+\label{sec:assessment}
+FORCE-Col is assessed component by component, in the order in which the methods define them, and Table~\ref{tab:components} gives for each one its question, its measure and the place of its result. Forecasts are split by their origin, as Section~\ref{sec:training} details, and decisions use one quarter ahead. The main span holds the 47 target quarters from 2013 to the third quarter of 2026 without 2020 and 2021, that is, 1,081 pairs of city and quarter. The scores are repeated over the 55 quarters that include both years. Errors at longer horizons and by period are secondary. The readings added after the results were known decide no hypothesis. The supplement names them (Section S1.1) and gives the settings of each check and the elements not executed (Sections S4, S5, S6.2 and S8.3).
+
+\begin{table}[tp]
+\centering
+\caption{The four components of FORCE-Col, where each is defined, how it is assessed and where its result is.}
+\label{tab:components}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.2cm}p{4.0cm}p{5.8cm}p{1.8cm}}
+\toprule
+Component & Question & Measure and comparison & Result \\
+\midrule
+1. Constrained forecaster (Section~\ref{sec:coherent}) & What do the identity and the sign of growth cost, and what do they change? & Absolute error against references, learning models and versions without one constraint; forecasts that move the wrong way when growth falls & Section~\ref{sec:examples} \\
+2. Divided reasons: hybrid explanation (Section~\ref{sec:reasons}) & Through which margin does each input act, and is the sign right? & Dominant margin named; direction of the confirmed reason against undivided reasons and opposite signs; deletion, stability, relevance by city, local biplot & Section~\ref{sec:results-reasons}; Table~\ref{tab:blocks}, Figures~\ref{fig:relevance} to~\ref{fig:biplot} \\
+\phantom{2. }Divided reasons: phases (Section~\ref{sec:reasons}) & Where does a city stand against its usual state, and does it return? & Share of each phase against survey error; decay against random walks; energy by economic block; no hypothesis & Section~\ref{sec:results-reasons}, Figure~\ref{fig:phases} \\
+3. Agreement with city reports (Section~\ref{sec:reports}) & Did an institution record the movement? & Agreement of the own report minus that of the reports of other cities & Figure~\ref{fig:reports} \\
+4. Contrasts of a dated shock by margin (Section~\ref{sec:effects}) & Did a shock change each margin, under the causal graph? & Permutation interval by margin; false date and an outcome that should not move; signs of the reasons against the arrows & Section~\ref{sec:results-effects} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a labor rate $y\in\{u,e,p\}$ the two measures of error are
+\begin{equation}
+\mathrm{MAE}^{y}_{h}=\frac{1}{|\mathcal{V}_{h}|}\sum_{(c,t)\in\mathcal{V}_{h}}\bigl|\hat{y}_{c,t+h}-y_{c,t+h}\bigr|,\qquad
+\mathrm{RMSE}^{y}_{h}=\Bigl(\frac{1}{|\mathcal{V}_{h}|}\sum_{(c,t)\in\mathcal{V}_{h}}\bigl(\hat{y}_{c,t+h}-y_{c,t+h}\bigr)^{2}\Bigr)^{1/2},
+\label{eq:errors}
+\end{equation}
+where $\mathcal{V}_{h}$ is the set of pairs of city and origin scored $h$ quarters ahead, and both are in percentage points. The absolute error decides. The cost of the identity is the extra error of employment, $\mathrm{MAE}^{e}_{1}$ of FORCE-Col minus that of a free version, which fits employment as a third rate and is equal in everything else, the sign of growth included. For the sign of growth the cost is the extra error against the ablation without that sign, the same forecaster trained without Equation~(\ref{eq:sign}). To see what that constraint changes, past and expected growth are lowered by 2 points. Two readings follow: the share of forecasts that move the wrong way by more than 0.05 points, half of the last published decimal, and the size of the answer in each margin. The hypothesis on coherent forecasts requires that the upper limit of the cost of the identity stay below 0.03 points and that of the difference in unemployment error below 0.10 points against each of eight references. Both limits, three persons in ten thousand of working age and one unit of the last decimal that DANE publishes, come from the earlier study of the national rate \cite{manrique2027}.
+
+Table~\ref{tab:comparators} groups the compared methods by family, where a reference enters a hypothesis and a described method does not. Most of them, the linear models and gradient boosting included, and the Friedman test follow that earlier study. SARIMA adds a seasonal term to an autoregressive model, and AutoARIMA and AutoETS choose by an information criterion among ARIMA models and among models of exponential smoothing \cite{hyndman2008}. PSANH, a hybrid built for groups of economies \cite{manrique2026}, is the mean of its network, called the PSANH network, and SARIMA. LSTNet joins convolutional and recurrent layers with a linear autoregressive term \cite{lai2018}, and TSMixer stacks perceptrons that mix along time and along series \cite{chen2023}. Three methods are pretrained: TabICLv2 for tables \cite{qu2026}, Chronos-2 for time series with covariates \cite{ansari2025} and TabPFN-TS, which treats forecasting as a regression on a table \cite{hoo2025}. All methods except the free version, which drops the identity, forecast unemployment and participation, and Equation~(\ref{eq:employment}) gives their employment. To value the sources, FORCE-Col was also fitted with labor histories alone, with them and either city records or national series, and without the series added in this study (supplement, Section S4.1).
+\begin{table}[tp]
+\centering
+\caption{Methods compared with FORCE-Col, by family, with the form of their forecast and their role in the assessment.}
+\label{tab:comparators}
+\footnotesize
+\begin{tabular}{p{2.6cm}p{4.7cm}p{4.9cm}p{2.0cm}}
+\toprule
+Family & Methods & Form of the forecast & Role \\
+\midrule
+Naive & Persistence; seasonal naive & $\hat{u}_{c,t+h}=u_{c,t}$; $\hat{u}_{c,t+h}=u_{c,t+h-4}$ & Reference \\
+Linear, by city & Local linear; SARIMA & Last four rates and quarter of the year; errors $(1,0,0)(1,0,0)_4$ around the other two rates of four quarters before & Reference \\
+Automatic, by city & AutoARIMA; AutoETS & Orders and terms chosen by the library, season of four quarters & Reference \\
+Linear, pooled & Ridge; linear panel & City effects, with seasonal effects by city in the ridge & Reference \\
+Trees & Gradient boosting & Inputs of the ridge, one model for each horizon & Described \\
+Networks & LSTNet; TSMixer, compact version; PSANH network with either of two linear parts & Convolution and recurrence plus a linear term; layers that mix time and series; LSTNet core with effects of city and region & Described \\
+Means with SARIMA & PSANH, LSTNet, ridge and boosting & $\frac12\bigl(\hat{u}+\hat{u}^{\mathrm{SARIMA}}\bigr)$, where the PSANH network gives PSANH & Described \\
+Pretrained & TabICLv2; Chronos-2; TabPFN-TS & Median of the forecast distribution, without training here & Described \\
+Ablations of FORCE-Col & Without the sign of growth; without the identity (free), also corrected afterwards; trees alone; attention network alone; fitted city by city & One element changed & Ablation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparisons over time that enter a hypothesis or an interval of the forecasts share one test, whose unit is the year. Differences were averaged over the cities of a quarter and then over the quarters of a year, because cities share shocks and neighboring quarters are related, which leaves 12 yearly values, or 14 with the pandemic. With few units, changing the signs of their estimates gives a valid test if their errors are independent and symmetric about zero \cite{alvarez2025}. The signs of whole years were therefore exchanged in all their $2^{12}=4{,}096$ combinations, on one side for the hypotheses and on two for the described methods, at the usual level of 5\%. Each limit is the value at which the test stops rejecting. The Holm method corrects for several tests and is less conservative than the Bonferroni one \cite{menyhart2021}. In addition, 21 methods were ranked by their error in each city and in each year, with the Friedman test over all of them and Wilcoxon signed-rank tests of FORCE-Col against each other one, corrected by Holm, as in a comparison of explanations by feature overlap \cite{mitrut2024} (supplement, Section S4.2).
+
+Four hypotheses are tested (supplement, Table S1): coherent forecasts stay within the two limits above; the forecast names the dominant margin more often than simple references; the report of a city agrees with its data more often than those of other cities; and the leading confirmed reason gives the direction of its margin more often than an undivided reason and than one reason with opposite signs. A fifth, on the effects of the payroll cut and of migration, was withdrawn before its outcomes were read. A hypothesis is supported if the whole interval meets it, refuted if the whole interval contradicts it and undecided in any other case, or partially supported if it is met only before the correction for several tests or only without 2020 and 2021.
+
+Divided reasons need a forecast that places the change in the right margin, which is measured first. The share of cases in which the dominant margin is named is
+\begin{equation}
+\mathcal{N}=\frac{1}{|\mathcal{V}'|}\sum_{(c,t)\in\mathcal{V}'}\mathbf{1}\Bigl[\arg\max_{q}\bigl|F^{q}_{c,t}\bigr|=\arg\max_{q}\bigl|M^{q}_{c,t}\bigr|\Bigr],
+\label{eq:named}
+\end{equation}
+where $F^{q}_{c,t}$ is the forecast margin of Equation~(\ref{eq:forecastmargin}) one quarter ahead, $M^{q}_{c,t}$ is the observed one and $\mathcal{V}'$ holds the scored cases with $|M^{\mathrm{e}}_{c,t}|+|M^{\mathrm{p}}_{c,t}|\ge 1$ point, since below one point survey noise can decide which margin is larger. Four references know only the past of the city: its mean margins, their mean in the same quarter, those of the same quarter one year before, and the mean of the last four quarters with the season added. The lower limit of the difference has to exceed zero against each of them. Two readings complete it: whether the dominant margin changes when the identity is not imposed, and how often the forecast gives the direction of the change of unemployment (supplement, Section S4.3).
+
+The direction of each reason is then compared with what happened. With $j^{*}$ the group of largest $|\phi^{q}_{j}|$ among those allowed to lead, the agreement in direction is
+\begin{equation}
+\mathcal{B}=\frac{1}{|\mathcal{C}|}\sum_{(c,t,q)\in\mathcal{C}}\mathbf{1}\Bigl[\operatorname{sign}\phi^{q}_{j^{*}}=\operatorname{sign}\bigl(M^{q}_{c,t}-\bar{M}^{q}_{c,t}\bigr)\Bigr],
+\label{eq:direction}
+\end{equation}
+where $\mathcal{C}$ holds the cases by margin whose leading reason meets Equation~(\ref{eq:confirm}) and $\bar{M}^{q}_{c,t}$ is the mean of the observed margin over the $N$ past origins of the case. Four groups may lead: building permits, demand with prices and money, taxes, and graduates. Labor histories and the local structure may not, because they come from the same interviews as the states that define the margin. By block, where structure and institutions may also lead, the size of the parts, the equal signs and the leading block are only described. Of the two ablations of this component, one gives both margins the sign of the leading undivided part $\phi_j$, and the other gives participation the leading reason of employment with its sign turned. The criterion is the same: a gain with a lower limit above zero over each. Power is limited, since the conditions on the direction held in 26 to 57\% of simulated samples with a real signal (supplement, Section S1.1).
+
+Three more readings are only described: the groups of cases in the biplot, by silhouette (distance within a group against distance to the nearest other) and adjusted Rand index (agreement of two groupings beyond chance); the answer of the forecast to usual and to recent unemployment; and whether documented movements have more confirmed reasons. Three others complete this test without a verdict: the divided reason is set beside the sign of the forecast margin, which needs no reason; all seven groups may lead; and, under a stricter rule, a part must also exceed the 95th percentile of the parts of its group in a synthetic panel without signal.
+
+Agreement with the outcome does not show that a reason is faithful to FORCE-Col, so the explanation has checks of its own (supplement, Section S5.2). The parts had to add up to each margin and to name the leading input of a synthetic panel where it is known, and in a second synthetic panel, without any signal, the share of leading reasons that are confirmed tests how much four equal signs prove by themselves. Reliance on the leading reason is read with the deletion ratio of the PSANH study: how much a forecast margin moves when the leading group returns to its past values, over the mean movement for the other groups. Stability compares past origins and forecasters. The two methods of attribution are compared by their share of equal signs and by the relevance that each one gives to every block in every city, that is, the mean absolute part of the block over the sum of those of all the blocks, in each margin. The attention that the network gives to a block is set beside the size of its parts.
+
+The phases decide no hypothesis. Each city was placed in a phase by its position in Equation~(\ref{eq:energy}), the share of each phase was compared with the one that survey error alone gives, and the change in the energy was divided by economic block. The return to the usual state was examined with one step of the plane, split into a part that turns and a part that takes energy away, a split that is explicit in port-Hamiltonian models of physical systems \cite{bhardwaj2026} (supplement, Section S2.1).
+
+Two instruments show single cases. The local biplot draws each case by its 12 parts, the two labor histories and the four other blocks in two margins, on a layout from UMAP, as an earlier study did with the inputs of the unemployment rate of Colombia \cite{perezrosero2025}. The illustrative examples are four cities fixed before the run, Bogot\'a, C\'ucuta, Quibd\'o and Manizales, each at two origins, the last quarter of 2018 and the third of 2025, beside AutoETS, a classical reference, and the free version, which isolates the identity. The range drawn around them spans the trees and the 5 repetitions and is not a calibrated interval; one built from past errors is read apart (supplement, Section S4.3).
+
+\subsection{Assessment of the agreement with city reports and the contrasts under the causal graph}
+\label{sec:assessment-contrasts}
+Agreement with city reports was measured on a corpus gathered for this purpose. It holds 64 public reports on the regional economy of the 23 cities, which DANE and the Banco de la Rep\'ublica publish jointly, 22 of 2013, 21 of 2014 and 21 of 2015, all with prose on the labor market. Three language models, Claude Opus 5.6, which also assisted in preparing this work, GPT-6.3 Astra and Gemini Helium, read each report once and without tools. A direction needs a majority of the readers and a movement that covers at least two quarters, half of the year that the data average, and a report that states no change counts as a movement of zero. The form asks about 12 series, of which the 8 that differ between cities are counted. The width of a stable change in the data is 0.22 times the standard deviation of yearly changes from 2007 to 2012, the ratio of the 0.3 points taken as stable in the earlier study of national unemployment rates to the standard deviation of the yearly changes of those rates. The advantage of Equation~(\ref{eq:advantage}) was averaged by city and then over cities, with the reports of other cities as its reference and as the ablation of this component. Signs were exchanged over the 23 cities, with a lower limit above zero as the criterion.
+
+The three readers may be wrong together, so one of the authors read, without the answers of the models, 100 random passages of the 211 that agreed with the data and 12 decoys, whose question named another city, with the condition, set beforehand by judgment, that at least 90 of the random ones be right. Passages about causes were read in the same way (supplement, Section S6.1). A second set, 99 regional bulletins of the Banco de la Rep\'ublica on the fourth quarters of 2013 to 2025, was read with the same form and is counted apart, without a verdict (supplement, Section S6.2).
+
+Contrasts of a dated shock by margin are read first on the payroll cut, comparing 2012 with 2015 in the 23 cities, that is, with $t_k=2013$ and $\kappa=2$. Effects are expressed between cities at the upper and the lower quartile of the dose, and the effect on unemployment, undivided, is the comparison without the division by margin. In randomized experiments with an instrumental variable, permutation gives confidence sets that are exact in finite samples when the effect is the same for every unit \cite{aronow2024}. Here that variable is the exposure, which was not randomized, and it is reassigned among cities 9,999 times, with seed 1701 as in every other draw; the 95\% interval collects the effects that these reassignments do not reject. Planted effects had to be covered in 93\% to 97\% of the simulated samples, two points around the nominal level (supplement, Section S7). A false date in 2009 had to give no effect. Employment in the public sector, which the cut mostly did not cover, was the outcome that should not move, and the plan withdraws the causal reading of the estimate if it does. The design detects large effects only, of about 3.6 points with a power of 80\% (supplement, Section S1.1). The arrival of people from Venezuela was to be estimated only if its interval passed the same coverage check, and read as causal only if a window before the shock showed no relation.
+
+The rises of the minimum wage are read with Equation~(\ref{eq:wage}) over the yearly changes of 2009 to 2019 and of 2022 to 2025, that is, 15 rises in 23 cities, by rules fixed after the other results were known. The effect is the difference between a city at the upper and one at the lower quartile of the bite in a year with the mean rise, 7.2\%. Because the rise is national, whole years or whole cities are reassigned, in two sets of 9,999 draws, and the decision uses the wider of the two intervals and the larger $p$-value, with the correction of Holm over the three outcomes. An effect is named only if its interval excludes zero, its corrected $p$-value is below 0.05, planted effects were covered and the interval for the rise of the following year, which a city cannot know yet, contains zero.
+
+When a reason is compared with a contrast, the effect must also be named, a condition added when the intervals were known. Reasons were also set against the nine arrows of the causal graph that go from an input series to a margin and carry a sign, by the share with the expected sign among the confirmed reasons above the 95th percentile of the sizes found without signal, over all the cities and city by city. Dealing the signs again among the arrows, in 9,999 draws, gives the comparison, a description without a verdict.
+
+Two further readings have no hypothesis (supplement, Section S8): whether microdata improve the forecast, tried on the ablation without the sign of growth, with each observed margin divided by group of persons, and the common, regional and city shares of the yearly changes. Figure~\ref{fig:workflow} summarizes the assessment.
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/assessment-workflow.pdf}
+\caption{Flow of the assessment, from the data to the tests and the illustrative examples. Circles: axes of comparison. Green: measures of the four components. Gray: readings without a hypothesis. Dashed arrow: illustration only.}
+\label{fig:workflow}
+\end{figure}
+%% paper-writing block experimental-setup.es-assessment end
+%% paper-writing block experimental-setup.es-training-details begin sha256=2d4a34d3d8b8a44e8af61b4ee5f2a359c01126cedc3776ac7136f7d82be62e5d
+\subsection{Training details}
+\label{sec:training}
+The quarters of 2020 and 2021 were left out of the main span of the scores, since the pandemic broke the usual movement of the labor rates, as a study of regional growth in the United Kingdom also did \cite{blagov2026}. Both years stayed in the training data of FORCE-Col, as targets with the weight $w_{\mathrm{c}}$ of Section~\ref{sec:coherent}, which is the squared error of a seasonal naive forecast in the other quarters over that in these two years, a remedy close to the one proposed for vector autoregressions of macroeconomic series \cite{lenza2022}. No rate was seasonally adjusted, because series that add up stop doing so once each one is adjusted \cite{athanasopoulos2023}. Gaps in the inputs were never filled in, and the probability of hiding a series in training was $\pi=0.15$, which prepares the network for the test origins where the relative inflation of Quibd\'o is missing, from 2019 on, as in the pretraining of a network for tables, TabNet \cite{arik2019}. The changes to be forecast were divided by their typical size in each city, so that the cities with the largest changes did not dominate the fit \cite{lim2019}.
+
+The panel was then split by the origin of the forecast and never at random. Time-series cross-validation with a growing window was used, in which the origin moves forward and past test data join the training set, because random folds would predict the past from the future \cite{petropoulos2022}. A fold was one test year from 2013 to 2026, which gives 14 folds, of which 12 are scored and those of 2020 and 2021 are shown apart. The first training held the 24 quarters from 2007 to 2012, which leave 368 cases one quarter ahead, 16 target quarters in each of the 23 cities. Within every fold the last year of training served for validation, and each model was then fitted again on all the quarters before the test year with the validated choice fixed.
+
+The reasons came from a separate training of FORCE-Col, one quarter ahead, that moved by one quarter at a time over the 55 target quarters from 2013 to the third quarter of 2026, of which 47 are scored. Each of these fits used the quarters before the year of its target and left out the outcomes of the past origins with which the case is compared, because a forecaster that had learned them would return part of them as agreement. The $N=3$ past origins were the most recent ones in the same quarter of the year, without those that fell in 2020 or 2021 or whose target did. With $J=7$ input groups, Equation~(\ref{eq:shapley}) was evaluated exactly over its 128 sets, and the line of Equation~(\ref{eq:ig}) was divided into 24 steps for both members.
+
+Both members of FORCE-Col kept the settings of the study that they come from; Section S3.2 of the supplement lists them with the scales and the limits on extreme values. The output of $g^{\mathrm{A}}_{m,h}$ was the mean of 3 networks, and the whole evaluation was repeated 5 times with seeds 1701 to 1705, 1711 to 1715 and 1721 to 1725, one from each range in every repetition. Reported forecasts average the 5 repetitions, except in the ablation fitted city by city, which was run once. The pretrained models were used without further training, and the remaining comparators kept the settings of the study or library they come from. The sign of growth of Equation~(\ref{eq:sign}) was imposed with settings written before its training and never searched. Of its two planned versions, the one named beforehand as the main one missed its limit on the error of employment, so the second, which met every condition, was used (supplement, Section S1.2). Its weight in Equation~(\ref{eq:penalty}) was $w=5$, set by judgment so that, outside the range where errors are squared, a wrong sign costs five times an error of fit of the same size.
+
+No hyperparameter search was run, since the 368 cases of the first training cannot support a validation that tells settings apart. Only the number of epochs and the penalty of the ridge regressions, one of five values from 0.001 to 10, were chosen on the validation year of each fold. The settings of both members had been chosen with errors of 2012 to 2021 in 28 economies, Colombia among them, so they are not fully independent of the test years and the quarters from 2022 on are also reported apart. Everything that required a reference, from the scales to the number of epochs, was calculated from the training partition only, and no fit used a quarter later than the first origin it served. One pretrained model, Chronos-2, escapes this control, since its authors trained it on real series that may overlap the test years.
+
+Runs used one computer and, for the versions with fewer inputs, the synthetic panels and the reasons of the PSANH network, graphics cards on remote services (supplement, Section S3.3). AI agents of the papersmith framework wrote, reviewed and ran this code, and one of the authors approved the protocol, the launch of the runs and the findings.
+%% paper-writing block experimental-setup.es-training-details end
+
+\section{Results and Discussion}\label{sec:results-and-discussion}
+%% paper-writing block results-and-discussion.rd-illustrative begin sha256=ae228e700d4baefe31a8ac30f32535662155e7ce596ddc7d912eede958a3ea95
+\subsection{Constrained forecaster: examples, error and effect of each constraint}
+\label{sec:examples}
+Figure~\ref{fig:examples} shows the forecasts of the constrained forecaster of FORCE-Col in Bogot\'a, C\'ucuta, Quibd\'o and Manizales, four cities chosen before the runs.
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/forecast-examples.pdf}
+\caption{Forecasts one to four quarters ahead in four cities, made in the last quarter of 2018 (a) and the third of 2025 (b). FORCE-Col meets the identity of the three rates; the free version fits employment apart and has the same unemployment. The range spans the trees and the five repetitions of the attention network, each a mean of three networks.}
+\label{fig:examples}
+\end{figure}
+In the upper row of panel (a), FORCE-Col anticipated the rise of unemployment in the first quarter of 2019 in all four cities. The rate of Quibd\'o went from 17.5 to 22.9\%, against a forecast of 20.8\%, while C\'ucuta shows the opposite error, with 18.8\% forecast and 17.4\% observed. The employment rows show the identity at work. In Quibd\'o in panel (b), three quarters ahead, it gives 44.1\%, against the 44.9\% of the free version, which contradicts its own unemployment and participation. The identity removes that contradiction, but it does not bring every forecast closer to the outcome.
+
+Panel (b) also shows forecasts that missed in one direction. Unemployment in Bogot\'a fell to 6.5\% in the last quarter of 2025, below the 7.9\% of FORCE-Col and below its whole range, from 7.7 to 8.0\%, and AutoETS was closer in all four quarters in Bogot\'a and Manizales. A plausible reason is that FORCE-Col adds a change to the last observed rates. That suits a rate that persists, as in the 27 countries of the European Union \cite{caporale2022}, but follows a sudden fall late. Two origins cannot rank the forecasters.
+%% paper-writing block results-and-discussion.rd-illustrative end
+%% paper-writing block results-and-discussion.rd-general-task begin sha256=8eb713d888be504df26c2f0e2ba5cd39c89eb932bde0d51b6721950cfb7475f1
+\par\label{sec:error}
+Table~\ref{tab:error} gives the error of unemployment over the 47 scored quarters in percentage points (points), and Figure~\ref{fig:error} draws the differences one quarter ahead. FORCE-Col had an error of 0.948 points, below the eight economic and statistical references, which ranged from 1.036 points with AutoETS to 1.521 with the seasonal naive forecast (Table~\ref{tab:error}, second column). The test asked whether its extra error stayed under 0.10 points against each reference, and it did against all eight (one-sided $p$-value 0.0002 in every case; last column). Even against AutoETS, the closest one, the tested bound left FORCE-Col at least 0.046 points below, or 0.020 with 2020 and 2021 included (Figure~\ref{fig:error}, panel (a)). The advantage does not hold everywhere: by city the error went from 0.58 points in Bogot\'a to 1.71 in Quibd\'o, and in six cities a reference had a lower one, in Sincelejo only beyond the second decimal (supplement, Table S4). Training on all the cities at once is a likely source of the advantage, since a model trained across many series can learn information that they share \cite{godahewa2022}; fitted city by city, without a test, FORCE-Col had an error of 1.203 points.
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/forecast-error.pdf}
+\caption{Error of unemployment one quarter ahead, each method minus FORCE-Col (a), and of employment, FORCE-Col minus the free version (b). Bars: 95\% limits from the exchange of signs between years. Dashed: limits, $-0.10$ points in (a) and 0.03 in (b). Asterisk: \emph{p-value} below 0.05, extra error significantly under the limit.}
+\label{fig:error}
+\end{figure}
+
+The two constraints of FORCE-Col cost little one quarter ahead, and each one buys a property that the errors do not show. The sign of growth raised the error of unemployment by 0.007 points before rounding, a difference that the test does not tell apart from zero ($p$-value 0.99; Table~\ref{tab:error}, second row), and by at most 0.014 points two to four quarters ahead (supplement, Table S2). With past and expected growth lowered by 2 points and everything else kept, 13.5\% of the forecasts made without the constraint lowered unemployment by more than 0.05 points, and 22.9\% raised employment by as much, although unemployment usually rises when growth slows \cite{porras2023}. With it, no forecast did either, and unemployment rises by 0.09 to 0.13 points on average, 0.14 to 0.19 more through employment and 0.04 to 0.06 less through participation (Table S2). A study of Colombia found 0.45 points for each 1\% of output after sixteen quarters \cite{florez2018}, so the answer has the direction of that relation and a much smaller size. The direction was imposed, and the exercise therefore measures how FORCE-Col behaves, not how the economy does.
+
+The identity changes only the rate of employment. Without it the forecast unemployment differed by more than 0.05 points from the one implied by the other two rates in 90\% of the 1,081 cases, and by 0.40 points on average (supplement, Table S3, note). The derived rate had an error 0.023 points lower than the rate fitted apart, with an upper bound of $-0.004$ points, under the limit of 0.03 ($p$-value 0.002 after the Holm correction; Figure~\ref{fig:error}, panel (b)). With 2020 and 2021 the bound was 0.017, also under the limit ($p$-value 0.029), whereas without the sign of growth it was 0.037, above it (supplement, Table S2, note). Four quarters ahead the bound was 0.125 points, above the limit. The lower error agrees with regional data of the United Kingdom and Germany, for which reconciled forecasts were more accurate \cite{blagov2026}. Correcting the three separate rates afterwards gave an error of unemployment of 0.942 points, so deriving employment adds no measured accuracy over that correction, and only spares the second step.
+
+The advantage shrinks against the two members of FORCE-Col and the twelve other learned and hybrid methods. By year, the unit declared for the comparisons, seven of these fourteen had a higher error after the correction of Holm ($p$-values from 0.007 to 0.022; Table~\ref{tab:error}, last column). The other seven were not separated from it: each member alone, TabICLv2, TSMixer, the two forms of the PSANH network and the mean of boosting and SARIMA. Averaging the two members therefore adds no measured accuracy to either, and what the pair provides is two families of models, which the rule of signs in Equation~(\ref{eq:confirm}) requires. Over the 23 cities, where the Friedman test finds that the mean ranks of 21 methods differ ($p$-value below 0.001), FORCE-Col has the lowest, 3.26, and is separated from 18 of the other 20, but not from TabICLv2 and TSMixer ($p$-value 0.051 in both; seventh and eighth columns). Those $p$-values take the cities as independent although they share shocks. By year it again has the lowest mean rank, 3.33, with five methods not separated from it (supplement, Table S7). FORCE-Col is thus the best placed of the 21 methods, while its lead over the best learned ones is not established, and two ablations, which were not ranked, had a slightly lower mean error (0.940 and 0.942 points).
+
+\begin{table}[p]
+\centering
+\caption{Mean absolute error of unemployment by method, in percentage points. The last three columns give the mean rank of 21 methods over the 23 cities, one quarter ahead, and the \emph{p-value} of FORCE-Col against each row, by ranks over cities and by errors over years. Bold marks the best value of each column.}
+\label{tab:error}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{47 quarters, by horizon} & \multicolumn{2}{c}{One ahead, by period} & \multicolumn{2}{c}{Ranks by city} & By year \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-9}
+Method & One & Four & One to four & 2013--2019 & 2022--2026 & Mean & \emph{p-value} & \emph{p-value} \\
+\midrule
+\multicolumn{9}{l}{\textit{FORCE-Col and its ablations}} \\
+FORCE-Col & 0.948 & 1.449 & 1.233 & 0.868 & 1.065 & \textbf{3.26} & -- & -- \\
+Without the sign of growth & \textbf{0.940} & 1.442 & 1.223 & 0.869 & \textbf{1.045} & -- & -- & 0.989 \\
+Attention network alone & 0.970 & 1.471 & 1.264 & 0.887 & 1.092 & -- & -- & 0.328 \\
+Trees alone & 0.973 & 1.489 & 1.263 & 0.882 & 1.109 & -- & -- & 0.226 \\
+Free version, corrected & 0.942 & \textbf{1.418} & \textbf{1.220} & \textbf{0.867} & 1.053 & -- & -- & -- \\
+Fitted city by city & 1.203 & 1.618 & 1.440 & 1.141 & 1.293 & -- & -- & -- \\
+\midrule
+\multicolumn{9}{l}{\textit{Economic and statistical references}} \\
+AutoETS & 1.036 & 1.575 & 1.312 & 0.913 & 1.218 & 9.61 & 0.008 & 0.0002 \\
+Local linear & 1.098 & 2.211 & 1.650 & 0.973 & 1.283 & 11.87 & $<$0.001 & 0.0002 \\
+Pooled ridge & 1.114 & 1.805 & 1.502 & 0.961 & 1.339 & 12.91 & $<$0.001 & 0.0002 \\
+SARIMA & 1.194 & 1.867 & 1.546 & 1.015 & 1.458 & 15.35 & $<$0.001 & 0.0002 \\
+AutoARIMA & 1.210 & 1.872 & 1.551 & 1.011 & 1.502 & 16.26 & $<$0.001 & 0.0002 \\
+Linear panel & 1.294 & 2.197 & 1.727 & 1.073 & 1.621 & 17.78 & $<$0.001 & 0.0002 \\
+Persistence & 1.487 & 1.545 & 1.621 & 1.491 & 1.481 & 19.00 & $<$0.001 & 0.0002 \\
+Seasonal naive & 1.521 & 1.545 & 1.521 & 1.187 & 2.012 & 19.91 & $<$0.001 & 0.0002 \\
+\midrule
+\multicolumn{9}{l}{\textit{Other learned and hybrid methods}} \\
+TabICLv2 & 0.961 & 1.528 & 1.242 & 0.873 & 1.090 & 4.22 & 0.051 & 0.989 \\
+TSMixer & 0.969 & 1.587 & 1.276 & 0.872 & 1.112 & 4.70 & 0.051 & 0.989 \\
+PSANH network & 0.997 & 1.661 & 1.360 & 0.901 & 1.138 & 7.17 & 0.015 & 0.226 \\
+PSANH network, linear part & 1.003 & 1.499 & 1.274 & 0.914 & 1.135 & 7.13 & 0.015 & 0.259 \\
+PSANH & 1.020 & 1.675 & 1.359 & 0.905 & 1.190 & 7.35 & $<$0.001 & 0.011 \\
+Gradient boosting & 1.033 & 1.718 & 1.432 & 0.920 & 1.200 & 8.78 & $<$0.001 & 0.022 \\
+Boosting and SARIMA & 1.035 & 1.709 & 1.403 & 0.887 & 1.251 & 8.61 & $<$0.001 & 0.195 \\
+Chronos-2 & 1.072 & 1.645 & 1.363 & 0.972 & 1.219 & 10.96 & $<$0.001 & 0.007 \\
+LSTNet and SARIMA & 1.078 & 1.710 & 1.383 & 0.929 & 1.298 & 11.04 & $<$0.001 & 0.007 \\
+LSTNet & 1.078 & 1.704 & 1.374 & 0.949 & 1.270 & 11.30 & $<$0.001 & 0.011 \\
+TabPFN-TS & 1.087 & 1.773 & 1.429 & 0.974 & 1.252 & 11.78 & $<$0.001 & 0.007 \\
+Ridge and SARIMA & 1.095 & 1.764 & 1.445 & 0.933 & 1.335 & 12.00 & $<$0.001 & 0.007 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize By city: Wilcoxon signed-rank test with Holm. By year: signs of years exchanged, one-sided with a limit of 0.10 points for references, two-sided with Holm for the others. Significant below 0.05. Dash: not ranked or not tested. Ablations with fewer inputs: supplement, Table S6.}
+\end{table}
+
+At longer horizons and in the periods outside the pandemic FORCE-Col stays below all the references, whereas in 2020 and 2021 its error was 4.05 points, no lower than the 4.03 of AutoETS (supplement, Table S5). Four quarters ahead its error was 1.449 points, against 1.545 for persistence and 1.575 for AutoETS (Table~\ref{tab:error}, third column), with upper bounds of those two differences barely below zero (supplement, Table S3, note). By period, it rose from 0.868 points in 2013 to 2019 to 1.065 in 2022 to 2026 (fifth and sixth columns). Forecasts of the four quarters not yet published are in the supplement (Section S4.4).
+
+One quarter ahead FORCE-Col gave the direction of unemployment right in 77.9\% of the 1,081 cases, ahead of six of nine references and seasonal rules, but not told apart from the mean change of each quarter, a rule that knows only the season and was right in 75.9\%. Over the 604 cases with an observed change of one point or more it was right in 90.1\%, ahead of all nine (supplement, Table S9). An interval built from past errors covered 90.3\% of the outcomes for a nominal 90\%, with a mean half width of 2.1 points (supplement, Section S4.3). It held 53\% of them in 2020 and 2021, so it does not protect against a crisis.
+
+Outside inputs did not lower the error of FORCE-Col by a measurable amount. Fitted with fewer of these inputs, its error lay between 0.942 and 0.948 points, and none was separated from it ($p$-value of 1.000 in the four; supplement, Table S6). The outside inputs thus stay because a reason can name only what FORCE-Col reads, and not because they make the forecast more accurate.
+%% paper-writing block results-and-discussion.rd-general-task end
+%% paper-writing block results-and-discussion.rd-contribution-blocks begin sha256=c6ef20c9ff0f23bd3c05e46427fb3ffdb7d16ffd567b139bbd39e84a115816a5
+\subsection{Divided reasons, phases of the cities and agreement with city reports}
+\label{sec:results-reasons}
+Low errors leave one question open, whether the forecast places a change in the right margin. Among the 964 cases with a movement of at least one point, FORCE-Col named the dominant margin in 66.0\%. Averaged by year, it exceeded the mean margins of the city, the mean of the same quarter and the same quarter one year before by 10.7, 10.9 and 5.5 points, with lower limits above zero (supplement, Table S11). Against the last four quarters with the season added, which named 64.2\%, the advantage was 1.5 points, and the test does not separate the two ($p$-value 0.39 after the Holm correction), so the criterion, which asks for all four references, is not met. Four quarters ahead the change compares the same quarter of two years, so the season no longer helps and no advantage is left: 54.6\% of 950 cases, against 55.4\% for that reference. Without the identity, the two margins do not add up to the forecast change, and another margin leads in 13.3\% of the forecasts, although the observed one is named about as often, in 65.7\% of the cases ($p$-value 0.48; supplement, Table S13).
+
+The largest parts of a forecast change come from the recent past of the city, as Table~\ref{tab:blocks} shows by economic block. Each history leads in its own margin, with mean parts of 0.696 and 0.616 points, and also enters the other. Outside them demand and prices lead, with 0.169 and 0.110 points, and no other block reaches 0.09. In more than four of every five cases a block pushes unemployment in opposite directions through the two margins (supplement, Table S13), which a reason for the rate alone would hide.
+\begin{table}[tp]
+\centering
+\caption{Divided reasons one quarter ahead by economic block: mean size of the part, cases in which the four signs agree, cases in which the block leads among the four outside the labor histories, and attention of the network. E: employment margin. P: participation margin.}
+\label{tab:blocks}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & & \multicolumn{2}{c}{Mean size (points)} & \multicolumn{2}{c}{Four signs (\%)} & \multicolumn{2}{c}{Leads (\%)} & \multicolumn{2}{c}{Attention (\%)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Block & Series & E & P & E & P & E & P & Given & Even \\
+\midrule
+State: employment history & 1 & 0.696 & 0.152 & 67.1 & 39.1 & -- & -- & 22.2 & 8.0 \\
+State: participation history & 1 & 0.334 & 0.616 & 43.8 & 76.4 & -- & -- & & \\
+Demand and prices & 5 & 0.169 & 0.110 & 73.6 & 63.1 & 55.8 & 41.4 & 16.9 & 20.0 \\
+Economic policy & 3 & 0.071 & 0.067 & 42.2 & 48.3 & 11.6 & 20.1 & 11.6 & 12.0 \\
+Structure and institutions & 2 & 0.026 & 0.022 & 34.1 & 36.6 & 3.1 & 4.3 & 6.8 & 8.0 \\
+Education & 13 & 0.085 & 0.074 & 50.7 & 50.0 & 29.6 & 34.2 & 42.5 & 52.0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Cases: 1,081 by margin, from the training of the reasons (Section~\ref{sec:training}), with an error of unemployment of 0.989 points against the 0.948 of the scored forecasts. Dash: the labor histories may not lead a reason. Even: the attention of a block if every series received the same. State: of the labor market; its attention, in the first row, is that given to the two other rates, since the window of the forecast rate does not pass through it.}
+\end{table}
+
+Figure~\ref{fig:relevance} gives the hybrid relevance city by city. Among the four blocks outside the labor histories, demand and prices are the largest in the employment margin of the 23 cities and in the participation margin of 22 (panel (a)), and integrated gradients give almost the same shares (figure note). The shares of those four differ between cities by 7.7 points at most, whereas the cases in which the four signs agree differ by 17.0 to 42.6 points (panel (b)), so a reason confirmed often in one city may seldom be confirmed in another. Both methods give a group the same sign in at least 86.2\% of the cases within a member, but the two members share the sign of their Shapley parts in only 59.3\% of the cases in employment and 57.4\% in participation (supplement, Table S12). Four equal signs therefore test mostly whether a reason depends on the member that gives it. Attention is not read as a reason, since education receives 42.5\% of it but gives 6 to 7\% of the size of the parts (Table~\ref{tab:blocks}, last row).
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/hybrid-relevance.pdf}
+\caption{Hybrid relevance by city and economic block one quarter ahead, by margin: share of each block in the size of the parts, with Shapley values and a color scale in square root (a), and cases in which both attribution methods give the block the same sign in both members (b).}
+\label{fig:relevance}
+\par\smallskip
+{\footnotesize Cases: 47 quarters by city, without 2020 and 2021. Outside the histories, correlation with the shares by integrated gradients: 0.986 in employment, 0.985 in participation; largest difference, 4.0 points. Range over cities: 3.0 to 7.7 points in (a), 17.0 to 42.6 in (b).\par}
+\end{figure}
+
+The leading confirmed reason was right about as often as a coin (Figure~\ref{fig:direction}). Divided reasons pointed to where the margin moved in 50.2\% of the 1,224 confirmed cases and the undivided one in 48.5\% (panel (a)), a gain by year of 3.0 points with a lower limit below zero ($p$-value 0.089; panel (b), first group). They were right no more often than one reason read with opposite signs ($-0.2$ points, $p$-value 0.60), a simpler reading that had been right more often, by 1.9 points, without the sign of growth (supplement, Table S2, note). Both fell below the sign of the forecast margin, which needs no reason and was right in 59.2\% of the cases. Neither condition on the direction is met. A reason names one group outside the labor histories, which hold the largest parts (Table~\ref{tab:blocks}); if every group may lead, dividing gains over the undivided reason but not over those two simpler readings (supplement, Section S5.3). Dividing a reason therefore adds an exact account of the forecast, whose parts leave a residual below $10^{-8}$ points in each margin, and not a better sign.
+
+Figure~\ref{fig:parts} shows such an account in the four cities of Figure~\ref{fig:examples}. From the end of 2018, unemployment was forecast to rise by a similar amount in C\'ucuta and in Quibd\'o, 3.6 and 3.2 points (panel (a)). In C\'ucuta 3.3 of them came through employment, whereas in Quibd\'o 2.1 came through participation and 1.1 through employment. The observed rise came through employment in both, with 4.6 and 6.9 points, so in Quibd\'o the forecast named the wrong margin. The two cities were chosen after the results, because their forecasts are similar.
+
+A large piece of the forecast belongs to no group: the mean of the past origins from which the parts are measured gives 1.31 points in the employment margin and 0.43 in the participation margin on average, against 0.78 and 0.66 for the sum of the parts (supplement, Table S13).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/reason-direction.pdf}
+\caption{Agreement of the leading reason with the observed direction in 1,224 confirmed cases of 2,162 (a) and the divided reason minus each alternative (b). Bars: one-sided 95\% limits from the exchange of signs between years, with its \emph{p-value}; below 0.05 it marks a gain over the alternative of the row. Hollow: another span or panel.}
+\label{fig:direction}
+\end{figure}
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/divided-reasons.pdf}
+\caption{Parts of the forecast change of unemployment one quarter ahead by economic block and margin, from the last quarter of 2018 (a) and the third of 2025 (b). Above each panel, forecast change by margin, observed one in parentheses. Hollow: the four signs do not agree. Parts and the mean of the past origins add up to the forecast. Scales differ between (a) and (b).}
+\label{fig:parts}
+\end{figure}
+
+Whether a reason is faithful to FORCE-Col is a separate question, and four equal signs are weak evidence by themselves. In the synthetic panel with planted causes the confirmed reasons named the planted group in 72.8\% of the cases in employment and 83.9\% in participation, and divided reasons beat the undivided one and opposite signs by 4.6 points each ($p$-value 0.002 in both; Figure~\ref{fig:direction}, panel (b), last group). In a panel without any signal, however, the leading reason was confirmed in 60.7\% of the cases in employment and 40.5\% in participation, close to the 62.9 and 50.3\% of the cities (supplement, Table S13). Demand, prices and money, the group with the three growth series, reached 72.1\% there in employment (Table S12, note), so a confirmed reason of this group repeats in part what was imposed. The stricter rule keeps 39.6\% of the leading reasons in the cities and 6.1\% without signal (supplement, Table S13). Returning the leading group to its past values moved the forecast 4.2 and 3.7 times as much as another group that may lead, as expected of the group with the largest part. A reason is also a property of its past origins and of its forecaster, since the leading group stayed the same in 64.0 and 60.7\% of the cases by margin when a single past origin was used, in 60.1\% when the sign of growth is not imposed and in 40.0\% when the reasons come from the network of PSANH (same table). Confirmation describes how FORCE-Col behaves and does not certify a reason.
+
+Figure~\ref{fig:biplot} gathers the reasons of 1,081 cases in one picture, with every case placed by its 12 parts, six by margin. Two groups were found, and the arrows point to where the two leading parts of each one grow, the past of employment (E) and that of participation (P). In the first group the employment history raises forecast unemployment by 0.54 points through employment and the participation history lowers it by 0.39 through participation; in the second both signs turn, with $-0.70$ and 0.72 points (supplement, Table S13). The layout is one cloud, so these are two ends of a range and not two kinds of city. Each city spends between 43 and 64\% of its quarters in the first group, and the groups do not follow the survey regions (figure note).
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.73\linewidth]{Figures/reason-biplot.pdf}
+\caption{Local biplot of the reasons one quarter ahead: cases by their 12 parts, the 23 cities at their last origin (second quarter of 2026) and, as arrows from the center of each group, its two leading parts, E for the employment history and P for the participation history.}
+\label{fig:biplot}
+\par\smallskip
+{\footnotesize Cases: 1,081, without 2020 and 2021; silhouette 0.44; adjusted Rand index against the first seed at least 0.89. Quarters of a city in the first group: 43 to 64\%. Survey regions against groups: \emph{p-value} 0.82, no relation at 0.05.\par}
+\end{figure}
+
+\label{sec:results-phases}
+The divided reasons are also read over the phases of the cities, which Figure~\ref{fig:phases} draws city by city. At the end of 2014, 18 of the 23 cities were in expansion with entry, and at the end of 2019, before the pandemic, 19 were already in contraction with exit, with fewer people at work and fewer in the labor force than usual (panel (a)). From 2022 to 2026 that phase held 69.1\% of the cases, against 41.7\% under survey error alone (supplement, Table S17), but not evenly. The usual state averages all the earlier years, 2020 and 2021 aside, so a fall of both rates that lasts, already visible in 2019, keeps a city in that phase for years. Ten cities, among them C\'ucuta, Ibagu\'e and Quibd\'o, never left it, and Medell\'in was never in it.
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/phases-by-city.pdf}
+\caption{Hamiltonian reading of the cities: phase by quarter, 2013 to 2026 (a); mean energy that each block adds to the forecast step from contraction with exit, where negative brings the city closer to its usual state (b); and phase plane of four cities, from the first year (circle) to the last (square), with the step fitted from each state as arrows (c).}
+\label{fig:phases}
+\par\smallskip
+{\footnotesize (b): 572 cases, 5 to 45 by city, without 2020 and 2021; means by block, in column order, $-0.188$, $-0.190$, $-0.020$, $-0.024$, 0.000 and $-0.021$; cities brought closer: 23, 22, 19, 21, 7 and 13. (c): moving means of four quarters.\par}
+\end{figure}
+
+The energy says which block a return would come from. Forecasts made from contraction lose energy mostly through the two labor histories, with means of $-0.19$ each, against $-0.02$ for demand and prices, for economic policy and for education (panel (b), note). Of the four cities of panel (c), all of which began 2022 in contraction, Bogot\'a came back to its usual employment with fewer people in the labor force, Manizales passed to employment with exit, and C\'ucuta and Quibd\'o stayed in contraction.
+
+No return to the usual state was told apart from random walks. The dissipative part of the plane was positive in the six fits, but the decay of the distance stayed below the 95th percentile of random walks in all of them (supplement, Table S19), so the cities are not read as a dissipative Hamiltonian system and the arrows of panel (c) are not a force that brings a city back. One quarter ahead FORCE-Col lowers unemployment by 0.11 points for each point of a recent rise and by 0.05 for each point of a lasting rate, whereas the data do not tell the two apart and survey error alone would give a slope of $-0.09$ on a recent rise (supplement, Table S20, note).
+
+\label{sec:results-reports}
+Statements in the city reports agreed with the data of their own city in 75.1\% of the cases, and those of other cities agreed with the same data in 54.1\% (Figure~\ref{fig:reports}, panel (a), first row). The advantage of the own report was 21.0 points, with limits of 17.7 and 24.4 over the 23 cities and a $p$-value below 0.001 (panel (b)), and it appeared in each year and with each reader. A report that only repeated the national course would agree equally well with any city, so the advantage indicates that the statements hold local information. One of the authors read 100 of the passages behind these agreements and found 99 right, above the 90 required beforehand, and of the 12 decoys 10 were refused (supplement, Table S1). The models answered 11, 14 and 12 of their own 20 decoys, all on national series, which are not counted (supplement, Section S6.1). Of the 281 statements counted, 70 contradict the data, most of them because they name a movement that the data place inside the stable width. The criterion on city reports is therefore met, for three years and one series of reports. In the second set, the regional bulletins of 13 years, the advantage was 16.9 points against the change of the fourth quarter, with a $p$-value below 0.001 by exchange of signs over the years, and 9.1 against yearly means, the comparison of the first set (supplement, Table S22).
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/report-agreement.pdf}
+\caption{Statements that agree with the data of a city (a), advantage of its own report (b) and passages naming a cause (c). In parentheses, statements. Bars: one-sided 95\% limits over 23 cities; every $p$-value is below 0.001 (first row by years, 0.125; significance at 0.05).}
+\label{fig:reports}
+\end{figure}
+
+Causes are much rarer than movements in these reports. Only 21 of the 211 documented passages, 10.0\%, named one (panel (c)). Nor did a documented movement make a reason more likely to be confirmed: for the five series with documented movements, 50.7 and 55.0\% of the reasons by margin were confirmed when a report documented the movement, against 59.3 and 61.3\% of the others, a difference that was not tested (supplement, Table S13). Agreement with city reports thus checks the movement that a reason is about, and only rarely the reason.
+
+\subsection{Contrasts of a dated shock by margin under the causal graph, people and regions}
+\label{sec:results-effects}
+Neither of the two dated shocks supports a named effect, and Table~\ref{tab:effect} gives the estimate for the first one, the payroll cut, by margin. Between cities one quartile distance apart in the dose, the main version estimates 0.42 points more unemployment in 2015, $-1.38$ through employment and 1.81 through participation, where a negative employment margin means more employment. The three intervals contain zero. With manufacturing alone, the only control that the causal graph asks for, the estimate is 0.10 points (second row). Other samples and controls move the first estimate between $-0.07$ and 0.72 points without taking zero out of any, and the false date of 2009 gave $-0.82$ points, with an interval that contains zero (supplement, Table S24). The estimate also fails the check on an outcome that the cut should not move, since public employment fell where the dose was higher (third row). By the rule fixed beforehand it is not read as an effect of the cut. 
+\begin{table}[tp]
+\centering
+\caption{Differences between cities in unemployment and its two margins by dose of the payroll cut, 2012 to 2015, by exposure to migration before that shock, and by bite of the minimum wage, in a year with the mean rise, with the checks that failed. Percentage points between cities one quartile distance apart, with 95\% intervals.}
+\label{tab:effect}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{4.9cm}ccc}
+\toprule
+Version & Unemployment & Employment margin & Participation margin \\
+\midrule
+\multicolumn{4}{l}{\textit{Payroll cut}} \\
+Main: three controls, 23 cities & 0.42 [$-0.80$, 1.59] & $-1.38$ [$-4.35$, 2.88] & 1.81 [$-2.04$, 4.25] \\
+Manufacturing as only control & 0.10 [$-0.59$, 1.43] & $-1.69$ [$-3.92$, 1.46] & 1.79 [$-0.37$, 3.83] \\
+Public employment, mostly not covered & \multicolumn{3}{c}{$-0.45$ [$-0.80$, $-0.21$] per 100 people aged 15 or more} \\
+\midrule
+\multicolumn{4}{l}{\textit{Migration, window before the shock}} \\
+Check: 2007 to 2012, 23 cities & $-1.15$ [$-2.44$, 0.34] & $-3.27$ [$-6.03$, $-0.94$] & 2.12 [0.18, 4.72] \\
+\midrule
+\multicolumn{4}{l}{\textit{Minimum wage}} \\
+Main: 15 rises, 23 cities & $-0.03$ [$-0.71$, 0.34] & 0.40 [$-0.23$, 1.54] & $-0.43$ [$-1.55$, $-0.05$] \\
+\emph{p-value} after Holm & 0.81 & 0.27 & 0.18 \\
+Interval by exchange of cities & [$-0.27$, 0.22] & [$-0.13$, 0.92] & [$-0.86$, 0.02] \\
+Rise of the following year & $-0.04$ [$-1.04$, 0.86] & $-1.00$ [$-2.16$, 0.15] & 0.96 [$-0.05$, 1.96] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Intervals exchange exposures between cities (payroll cut, migration) or years and cities, the wider (wage). \emph{p-value}: same exchange, against no difference, significance at 0.05. Planted effects covered: 93.3\% (payroll cut), 92.9\% (migration) and at least 95.8, 93.6 and 90.1\% (wage, by column).}
+\end{table}
+
+The second shock returns every year (Table~\ref{tab:effect}, lower part). In a year with the mean rise, the change of unemployment was 0.03 points lower where the decree binds more, with less employment (0.40 points) and fewer people in the labor force ($-0.43$). The two nearly cancel, which is not evidence by itself, because survey error alone gives the margins opposite signs about as often as observed (supplement, Table S25, note). The interval of participation excludes zero when the years are exchanged, but contains it when the cities are, and planted effects were covered less often than required, so no effect is named in any outcome. About half of the employment margin and nearly all of the participation margin come from 2023, when the wage rose 16\% (supplement, Table S25 and Figure S2). In the same 23 cities, from 2008 to 2016, a higher minimum wage relative to the 70th percentile of wages went with more informality, less employment and lower participation \cite{arango2020}. That result is not contradicted, because the comparison made here removes what a rise does in all cities alike. A fall of unemployment of more than 0.71 points in such a year, or a rise of more than 0.34, is still hard to reconcile with the data.
+
+Figure~\ref{fig:reasonsgraph} sets the reasons against the causal graph, arrow by arrow and city by city (supplement, Section S5.4 and Table S16). Over the nine arrows that carry a sign, the strong confirmed reasons had the expected one in 67.4\% of the cases on average, and signs assigned at random to the arrows reach that share with a probability of 0.04. Three of those arrows are series of growth, whose sign FORCE-Col imposes. Over the other six the average is 51.2\%, with a probability of 0.33, so the reasons give no support to the assumed arrows beyond the constraint. By city, building permits and technical graduates have the expected sign in most reasons of every city with at least three of them, 22 and 17 cities, whereas the relative minimum wage has it in 5 of 22 and university graduates in 4 of 22 (panel (b)).
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{Figures/reasons-on-graph.pdf}
+\caption{Reasons on the causal graph: arrows with a sign from an input to a margin, with the share of strong confirmed reasons that have the expected sign as number and color and the count of reasons as width (a), and the same share by city (b). Asterisk: growth series, whose sign FORCE-Col imposes. Hatched: fewer than three reasons.}
+\label{fig:reasonsgraph}
+\par\smallskip
+{\footnotesize Strong: above the 95th percentile of the parts found without signal. The arrows come from the graph of Figure~\ref{fig:graph}, not from the reasons.\par}
+\end{figure}
+
+No reason has causal support either, since no effect is named (supplement, Table S26). For the migration shock no effect was estimated, because its interval covered planted effects in 92.9\% of the samples, below the 93\% required, and the window before it already shows a relation in both margins that leaves zero out (Table~\ref{tab:effect}, middle part). Estimates of that shock on wages also vary across studies, partly with the way migration is measured \cite{lebow2022}.
+
+\label{sec:results-people}
+The divided reasons tell through which margin an input acts but not whose behavior moved that margin, which survey microdata can show. Seven versions of the ablation without the sign of growth tried such data, and none brought a measurable gain to the forecast (supplement, Table S27). In the version chosen on earlier years, traits of households such as the stratum open or close the inputs, and the forecasts made with it from 2022 on had an error of 1.034 points one quarter ahead, against 1.035 without them. A transformer that learned a code for each level of education and each stratum, to smooth the rates of the groups that the forecaster reads, did no better in the years of choice, where every paired \emph{p-value} was 1.0. These versions say nothing of FORCE-Col by themselves. The margins of a past change do differ between groups (supplement, Table S28). In the pandemic, people with up to upper secondary education added about 3.1 points through employment, and the rest 0.9. Graduates, an input of FORCE-Col, lead 25.6\% of the confirmed reasons in employment and 32.4\% in participation among the four groups that may lead, but their parts are small (supplement, Table S13), so neither reading shows that the kind of study changes unemployment. An influence of the survey regions could not be measured: only one of 15 regional shares passed the 95th percentile of random groups of cities (supplement, Section S8.2).
+%% paper-writing block results-and-discussion.rd-contribution-blocks end
+%% paper-writing block results-and-discussion.rd-cost begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block results-and-discussion.rd-cost end
+
+\section{Limitations}\label{sec:limitations}
+%% paper-writing block limitations.lim-opening-concession begin sha256=70783e7e37d68f09e69fcebd6bd0ede9b234e5d36651490bf24be7d0a6562baa
+Although FORCE-Col divides every forecast change of unemployment exactly between employment and participation in 23 cities, several limitations must be acknowledged, and each one opens an avenue for future research.
+%% paper-writing block limitations.lim-opening-concession end
+%% paper-writing block limitations.lim-proposal-items begin sha256=24ba42ecdaf2aa4ad8f7ea8024c70b6c2520889697b34644f6b57f41b0d67219
+First, the arrows from the inputs of the forecaster to both margins were assumed from economic argument, so that each comparison could be stated beforehand.
+Standard Shapley explanations capture associations and not causes \cite{buleshnyi2026}.
+A reason of FORCE-Col therefore describes what moved the forecast, not what moved the city; a causal division would need evidence behind each arrow.
+The relations learned belong to the policies and institutions of their years, and no reader has tested the use of these reasons in a city.
+The confirmation of a reason is weak evidence, since it was almost as frequent in a panel without any signal, and the tests of direction had low power.
+Without the sign of growth, the confirmed reasons of the labor histories almost always kept their sign and those of the smaller series often did not, so the latter also depend on that choice (supplement, Section S1.2).
+
+Second, the sign of growth was imposed after the results without it were known, on the same quarters and in the second of its two planned versions, so the comparisons made with it are not a new independent test, and two of them became more favorable with it (supplement, Section S1.2).
+Employment is derived, which guarantees coherence but passes on the errors of the other two rates.
+The upper bound of its cost stayed under the limit one quarter ahead but not four quarters ahead, so the claim of no measurable cost does not extend to a year.
+Nothing makes the forecasts of the cities add up either, and four quarters ahead the rate of the 23 cities together was forecast too high on average (supplement, Table S8).
+The main span of the scores leaves out 2020 and 2021, which may understate uncertainty, as dropping such quarters from the estimation of a model does \cite{lenza2022}.
+%% paper-writing block limitations.lim-proposal-items end
+%% paper-writing block limitations.lim-validation-items begin sha256=900bb1bb4e964372144cd3cd8ab4d4e780ef33d7a84e340313070b95d7e2be04
+Third, three language models read the city reports through one fixed form, a repeatable reading, but the reports cover only 2013 to 2015.
+Such models can make errors that are not random \cite{stuhler2025}.
+One of the two institutions that publish the reports also produces most of the data, so agreement shows that a movement was recorded and not that it was measured twice.
+Only one of the authors, and nobody outside the study, checked the passages, all from statements that agree with the data, so those that disagree remain unchecked.
+Three years cannot show that the advantage lasts.
+The regional bulletins of 13 years, read after the results were known, suggest that it does, but no person has read their passages yet.
+
+Fourth, contrasts were measured on the same 23 cities as the forecasts, which allows a comparison by margin but detects, for the payroll cut, large effects only (Section~\ref{sec:assessment-contrasts}).
+The estimate of that cut has no causal reading, and a profit tax of the same law and a law of 2010 overlapped with it.
+The estimate for the rises of the minimum wage depends on 2023 and was planned after the other results were known, and cities where that wage binds more also have lower wages, so part of the difference may belong to other traits.
+The migration shock was only described, since its design failed checks fixed before the outcomes were opened.
+Matching persons of the household survey \cite{fernandez2017} would add observations, but the survey follows nobody over time.
+
+Fifth, the statistical office later spliced the labor rates into one consistent line, and the two members of FORCE-Col kept settings chosen with national errors of 2012 to 2021, which avoided a search on few cases.
+Revised data may exaggerate the performance of a forecast \cite{petropoulos2022}.
+The test is thus out of sample but not in real time, nor fully independent of the design.
+%% paper-writing block limitations.lim-validation-items end
+%% paper-writing block limitations.lim-failure-mode begin sha256=4ca22274c1a6407b0075f4fb2ba5fd6463434712cb1606ad5c67dbee39f972fb
+
+Outside 2020 and 2021, the weakest regime is the longest horizon: four quarters ahead the error of FORCE-Col was 1.449 points, against 1.545 for persistence (Table~\ref{tab:error}), and the tested bound of that advantage is below 0.01 points.
+%% paper-writing block limitations.lim-failure-mode end
+%% paper-writing block limitations.lim-closing begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block limitations.lim-closing end
+
+\section{Conclusions}\label{sec:conclusions}
+%% paper-writing block conclusions.concl-block-1 begin sha256=e0784f76786ce2dea1d1de9126346d986114e0de79cbce5e98f9b544c168d994
+This work introduced FORCE-Col, a framework for unemployment forecasting in cities that reads each change of the rate through two margins, employment and participation.
+Its four components are a constrained forecaster, which extends an earlier hybrid for the national rate to the cities under the accounting identity and the sign of growth; divided reasons, with Shapley values for the amounts and integrated gradients for the signs; agreement with city reports, against the reports of other cities; and contrasts of a dated shock by margin, under a causal graph stated beforehand.
+What sets FORCE-Col apart is that one exact division serves the forecast, its reasons and the contrast of a shock, all in points of unemployment and without a residual.
+%% paper-writing block conclusions.concl-block-1 end
+%% paper-writing block conclusions.concl-block-2 begin sha256=5280dfecea6d26901ec41163fbc6c9999a3e1744a3357c706f8211f73675d4c6
+
+Over 47 quarters, without 2020 and 2021, the forecasts of FORCE-Col had a mean absolute error of 0.948 points of unemployment one quarter ahead, below the eight economic and statistical references and not told apart by year from five other methods besides its two members, among them TabICLv2 and TSMixer.
+Neither constraint added a measurable error at that horizon, and slower growth lowered no forecast of unemployment by more than 0.05 points, by design of its training and not as a finding.
+
+The divided reasons account exactly for the margin through which each input moved the forecast, with the largest parts from the recent employment and participation of the city, and demand and prices next.
+Confirmed reasons matched the observed direction of their margin in 50.2\% of the cases, no more often than one reason read with opposite signs and less often than the sign of the forecast itself, and the forecast named the dominant margin about as often as the last four quarters with season.
+City reports of 2013 to 2015 agreed with the data of their own city 21.0 points more often than reports of other cities (limits 17.7 and 24.4), and the advantage also held in 99 regional bulletins of 2013 to 2025.
+Between cities one quartile distance apart in the dose of the payroll cut, the estimate is 0.42 points more unemployment at the higher dose (95\% interval $-0.80$ to 1.59), and since public employment, which the cut mostly did not cover, moved with the dose, that difference is not read as its effect.
+For the yearly rises of the minimum wage no effect is named in unemployment or in either margin.
+%% paper-writing block conclusions.concl-block-2 end
+%% paper-writing block conclusions.concl-block-3 begin sha256=051789f5f36486025d5d49a707b9e43fa408cac6e547c2588c637983009797a5
+
+For those who plan training, employment services or support for households in a city, the divided reasons show how, and through which margin, the inputs moved a forecast away from its usual change for that quarter.
+Each part of that account belongs to a group of inputs with a stated source, and some of the movements behind them to a sentence of a city report.
+The account belongs to the forecast and not to the labor market, so a reason is a question to investigate and never a lever to pull.
+An expected fall in employment and an expected rise in participation call for different answers, and the margins keep apart what the rate alone would hide.
+%% paper-writing block conclusions.concl-block-3 end
+%% paper-writing block conclusions.concl-block-4 begin sha256=932e775ef215be3655748e0cd70681874ee679d9829e55eeb1ac3bd509463788
+
+Future work follows four directions.
+First, an archive of the labor series as they were first published would allow FORCE-Col to be evaluated in real time, with models fitted on the vintage available at each origin \cite{petropoulos2022}.
+Second, the reports and bulletins, once persons outside the study have checked both, could be joined with Colombian regional newspapers, since topics from such newspapers carried information on unemployment in the provinces of Canada \cite{rauh2026}.
+Third, some countries follow persons in their surveys, and their records, matched over time to measure transitions among employment, unemployment and nonparticipation \cite{cortes2020}, would allow estimating the effects of dated shocks by margin with many more units than 23 cities.
+Fourth, arrows of the causal graph supported by evidence should replace the assumed ones, and conditions under which a causal diagram rejects parallel trends \cite{renson2026} would show which designs can test a reason as a cause.
+%% paper-writing block conclusions.concl-block-4 end
+
+\bigskip
+%% paper-writing block back-matter.bm-author-contributions begin sha256=7bb9579ae01c29ca2bfdcecc6e1ff9c8ad8125df1cb8d2de87e00ee2f9757813
+
+\textbf{Author Contributions (CRediT):} Conceptualization, D.A.M.-C. and A.M.\'{A}.-M.; methodology, G.M.-S. and A.M.\'{A}.-M.; software, D.A.M.-C. and G.M.-S.; validation, G.M.-S.; formal analysis, G.M.-S.; investigation, D.A.M.-C.; resources, A.M.\'{A}.-M.; data curation, D.A.M.-C.; writing - original draft, D.A.M.-C. and G.M.-S.; writing - review and editing, G.M.-S. and A.M.\'{A}.-M.; visualization, D.A.M.-C.; supervision, A.M.\'{A}.-M.; project administration, A.M.\'{A}.-M. All authors have read and agreed to the published version of the manuscript.
+%% paper-writing block back-matter.bm-author-contributions end
+%% paper-writing block back-matter.bm-funding begin sha256=9ab67a6e3c5d0da3ea845c0ac5cbf6cf267a0737756760ad2220a408ee30e2a4
+
+\textbf{Funding:} This work was funded by Universidad Nacional de Colombia under grant code Hermes 68557, through the project ``\foreignlanguage{spanish}{Apropiación de ecosistemas de agentes inteligentes autónomos para el desarrollo de software con IA}'' (\foreignlanguage{spanish}{Semillero de Investigación en Ciencia de Datos e Inteligencia Artificial, convocatoria de semilleros de investigación, Universidad Nacional de Colombia, Sede Manizales, 2026}).
+%% paper-writing block back-matter.bm-funding end
+%% paper-writing block back-matter.bm-data-availability begin sha256=8bcef7816ba8cf97f59390f2b2d2e6c8d224fdf6b05cb3321883d0afcf1d0509
+
+\textbf{Data Availability Statement.} The panel of cities is not made available, because the terms of the Departamento Administrativo Nacional de Estad\'{i}stica (DANE) forbid passing its data to others without written permission. The household survey and the other series of DANE are open to any user at \url{https://www.dane.gov.co} (accessed December 30, 2026), and the reports read are public documents of DANE and the Banco de la Rep\'ublica.
+%% paper-writing block back-matter.bm-data-availability end
+%% paper-writing block back-matter.bm-code-availability begin sha256=611281d4871815d7cf2d041ecbc498b009dc2d5a0e58554e7d08ae1ce5d09f72
+
+\textbf{Code Availability.} The code of the panel, the forecasts, the reasons, the reading of the reports, and the effects is public under the MIT license at \url{https://github.com/amalvarezme/empleoColombia} (commit \texttt{b7fdce6}, accessed December 31, 2026). It includes synthetic panels for its tests and the program that builds the city panel from public files; the panel itself, the reports, the answers of the language models, and one module of the biplot, from an earlier study, are not included.
+%% paper-writing block back-matter.bm-code-availability end
+%% paper-writing block back-matter.bm-ethics-statement begin sha256=22900ea0096a3e638c5c8f5d88026a5b89276d7cc2deedeced2bf2d19d281668
+
+\textbf{Institutional Review Board Statement.} Not applicable; the study uses only anonymized public survey records, public aggregate statistics, and public institutional reports, and recruited no human participants and no animals, so no ethics approval was required.
+%% paper-writing block back-matter.bm-ethics-statement end
+
+%% paper-writing block back-matter.bm-informed-consent begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-informed-consent end
+%% paper-writing block back-matter.bm-conflicts-of-interest begin sha256=38ea848436f25d0d0c096d4a9ed556378c27f468472d22761b10e4eaa4607369
+
+\textbf{Conflicts of Interest.} The authors declare no conflicts of interest.
+%% paper-writing block back-matter.bm-conflicts-of-interest end
+
+%% paper-writing block back-matter.bm-acknowledgments begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-acknowledgments end
+%% paper-writing block back-matter.bm-supplementary-materials begin sha256=25c65b83ec63dad5889bc39e86dfddab05d6396a56d13e12176499f21e1974ed
+\textbf{Supplementary Materials.} The supplement holds the hypotheses and the order of the decisions, equations, settings, errors and stored forecasts, the checks of the reasons, the phases and the reports, every version of the contrasts, and the readings on people and regions.
+%% paper-writing block back-matter.bm-supplementary-materials end
+%% paper-writing block back-matter.bm-abbreviations begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-abbreviations end
+%% paper-writing block back-matter.bm-highlights begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-highlights end
+%% paper-writing block back-matter.bm-graphical-abstract begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-graphical-abstract end
+%% paper-writing block back-matter.bm-ai-use-declaration begin sha256=be342b3f0dda9e25c09b8840a16aaa6041ed4d3fda08378ea02432d0fce5f0d9
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work, the authors used AI agents orchestrated by the papersmith framework~\cite{perezrosero2026papersmith} (version 0.93.0, \url{https://github.com/LIAUNAL/papersmith-ai}), run in Claude Code with Claude Opus 5.6, Claude Sonnet 5.6, and Claude Haiku 5.5, to screen and ingest the literature, deliberate the proposal and the experimental protocol, implement, review and run the experiments, and draft and audit the sections of the manuscript. Separately, and as part of the method, Claude Opus 5.6, GPT-6.3 Astra and Gemini Helium, the last one run in Antigravity, read the public reports and reviewed the arrows of the causal graph, as described in Sections~\ref{sec:materials-and-methods} and~\ref{sec:experimental-setup}. After using papersmith, the authors reviewed and edited the generated text of the manuscript at its approval gates and take full responsibility for the content of the published article.
+%% paper-writing block back-matter.bm-ai-use-declaration end
+
+\bibliographystyle{unsrtnat}
+\singlespacing
+\bibliography{refs}
+\onehalfspacing
+%% paper-writing block back-matter.bm-appendices begin sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+%% paper-writing block back-matter.bm-appendices end
+\end{document}
+%% paper-writing declarations begin sha256=be7a1d95b596937f8a40a00956004967424a8beed282f533e7b25e9c9624a1c6
+%% {
+%%   "generation": 74,
+%%   "records": [
+%%     {
+%%       "basis": {
+%%         "proposals": "cfdebc718d0d53caef17e01929ad6c223e9fcbe5c1ab1e2e2b64e3832e645401"
+%%       },
+%%       "fixed": true,
+%%       "generation": 1,
+%%       "id": "formulation",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-30T05:56:56.294876+00:00",
+%%       "resolution": "proposals/research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r09.md"
+%%     },
+%%     {
+%%       "basis": {
+%%         "evidence": "26be88419cd2e576249c0f821eb31c4d88b2d08999e4118f3cb8abe4ec393d04",
+%%         "experiments": "d50c9a8dae80d28787fa236909ee90f5ba624b4839c3b2c30a0583cd76645ae7"
+%%       },
+%%       "fixed": true,
+%%       "generation": 2,
+%%       "id": "dataset",
+%%       "kind": "fact",
+%%       "recorded": "2026-12-30T05:56:56.877607+00:00",
+%%       "resolution": "guidance/data-paper/so3-city-panel and datasets/so3-city-panel/panel-2007-2026.csv: 23 cities by 79 quarters, 2007Q1 to 2026Q3, private, source DANE and others in DATA.md"
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-proposal",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Question",
+%%             "Closest work",
+%%             "Economic frame",
+%%             "Problem",
+%%             "Pillars and hypotheses",
+%%             "Time line: 2007 to 2026",
+%%             "People behind the rates",
+%%             "Mathematics",
+%%             "Causal graph",
+%%             "Contrast of the reasons with the graph",
+%%             "Evidence of several kinds for an effect",
+%%             "Documents",
+%%             "Checks already made",
+%%             "Decisions left to the design record and the protocol"
+%%           ]
+%%         },
+%%         {
+%%           "block": "materials-and-methods.mm-borrowed-machinery",
+%%           "fact": "formulation",
+%%           "sections": [
+%%             "Mathematics",
+%%             "Causal graph"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "5a5689b4289f3bbae8a514cb46a29b1f5214e092dd5201d6bea6577b77348fe4",
+%%       "fixed": true,
+%%       "generation": 3,
+%%       "id": "separation::proposals::research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo::research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r09.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo",
+%%       "recorded": "2026-12-30T05:59:48.723827+00:00",
+%%       "revision": "research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r09.md",
+%%       "root": "proposals",
+%%       "round": 1,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-proposal",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 4,
+%%       "id": "materials-and-methods.mm-proposal::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo",
+%%       "recorded": "2026-12-30T06:00:17.048840+00:00",
+%%       "sections": [
+%%         "Question",
+%%         "Closest work",
+%%         "Economic frame",
+%%         "Problem",
+%%         "Pillars and hypotheses",
+%%         "Time line: 2007 to 2026",
+%%         "People behind the rates",
+%%         "Mathematics",
+%%         "Causal graph",
+%%         "Contrast of the reasons with the graph",
+%%         "Evidence of several kinds for an effect",
+%%         "Documents",
+%%         "Checks already made",
+%%         "Decisions left to the design record and the protocol"
+%%       ]
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-borrowed-machinery",
+%%       "fact": "formulation",
+%%       "fixed": true,
+%%       "generation": 5,
+%%       "id": "materials-and-methods.mm-borrowed-machinery::formulation",
+%%       "kind": "binding",
+%%       "lineage": "research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo",
+%%       "recorded": "2026-12-30T06:00:17.551294+00:00",
+%%       "sections": [
+%%         "Mathematics",
+%%         "Causal graph"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-dataset",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Data sheet: panel of 23 Colombian cities, 2007 to 2026"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "f9dca161eed0b8aef818a34be96514df6d996d16a639220b7ff473eb0d4f2abf",
+%%       "fixed": true,
+%%       "generation": 6,
+%%       "id": "separation::evidence::so3-city-panel::so3-city-panel.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "so3-city-panel",
+%%       "recorded": "2026-12-30T13:11:40.045389+00:00",
+%%       "revision": "so3-city-panel.md",
+%%       "root": "evidence",
+%%       "round": 1,
+%%       "score": 0
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-dataset",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%           ]
+%%         }
+%%       ],
+%%       "document_digest": "5a42501c8f6e18f183143f1d6449d53338fed890c6fa4811378d974ef40fbe3a",
+%%       "fixed": true,
+%%       "generation": 9,
+%%       "id": "separation::evidence::so3-city-panel::so3-city-panel.md::round-2",
+%%       "kind": "separation",
+%%       "lineage": "so3-city-panel",
+%%       "recorded": "2026-12-30T13:15:04.091351+00:00",
+%%       "revision": "so3-city-panel.md",
+%%       "root": "evidence",
+%%       "round": 2,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-dataset",
+%%       "fact": "dataset",
+%%       "fixed": true,
+%%       "generation": 10,
+%%       "id": "materials-and-methods.mm-dataset::dataset",
+%%       "kind": "binding",
+%%       "lineage": "so3-city-panel",
+%%       "recorded": "2026-12-30T13:15:04.260728+00:00",
+%%       "sections": [
+%%         "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-dataset",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-1",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "5a42501c8f6e18f183143f1d6449d53338fed890c6fa4811378d974ef40fbe3a",
+%%       "fixed": true,
+%%       "generation": 11,
+%%       "id": "separation::evidence::so3-city-panel::so3-city-panel.md::round-3",
+%%       "kind": "separation",
+%%       "lineage": "so3-city-panel",
+%%       "recorded": "2026-12-30T13:18:31.487296+00:00",
+%%       "revision": "so3-city-panel.md",
+%%       "root": "evidence",
+%%       "round": 3,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "introduction.block-1",
+%%       "fact": "dataset",
+%%       "fixed": true,
+%%       "generation": 12,
+%%       "id": "introduction.block-1::dataset",
+%%       "kind": "binding",
+%%       "lineage": "so3-city-panel",
+%%       "recorded": "2026-12-30T13:18:31.665800+00:00",
+%%       "sections": [
+%%         "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%       ]
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "The reference version",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E6] — People and tables",
+%%             "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%             "Significance table of the whole study",
+%%             "Proof of concept",
+%%             "Where the runs happen",
+%%             "Baselines and software",
+%%             "Web evidence",
+%%             "Threats to validity"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "db303cb0d403284f3b93d2db6f05ae09cdbdf4925caf55853cd612905cd9a9e5",
+%%       "fixed": true,
+%%       "generation": 13,
+%%       "id": "separation::experiments::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v07.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-30T13:51:59.905251+00:00",
+%%       "revision": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v07.md",
+%%       "root": "experiments",
+%%       "round": 1,
+%%       "score": 7
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Experimental protocol for the four hypotheses and the estimated effects of proposal r09",
+%%             "Claims and experiments",
+%%             "Freeze and order of work",
+%%             "What is new and what is a tool",
+%%             "Partition",
+%%             "The reference version",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E6] — People and tables",
+%%             "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%             "Significance table of the whole study",
+%%             "Proof of concept",
+%%             "Where the runs happen",
+%%             "Baselines and software",
+%%             "Web evidence",
+%%             "Threats to validity",
+%%             "What was left out",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "db303cb0d403284f3b93d2db6f05ae09cdbdf4925caf55853cd612905cd9a9e5",
+%%       "fixed": true,
+%%       "generation": 14,
+%%       "id": "separation::experiments::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v07.md::round-2",
+%%       "kind": "separation",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-30T13:52:26.711453+00:00",
+%%       "revision": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v07.md",
+%%       "root": "experiments",
+%%       "round": 2,
+%%       "score": 0
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Experimental protocol for the four hypotheses and the estimated effects of proposal r09",
+%%             "Claims and experiments",
+%%             "Freeze and order of work",
+%%             "What is new and what is a tool",
+%%             "Partition",
+%%             "The reference version",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E6] — People and tables",
+%%             "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%             "Significance table of the whole study",
+%%             "Proof of concept",
+%%             "Where the runs happen",
+%%             "Baselines and software",
+%%             "Web evidence",
+%%             "Threats to validity",
+%%             "What was left out",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "experimental-setup.es-assessment",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Experimental protocol for the four hypotheses and the estimated effects of proposal r09",
+%%             "Claims and experiments",
+%%             "Freeze and order of work",
+%%             "What is new and what is a tool",
+%%             "Partition",
+%%             "The reference version",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E6] — People and tables",
+%%             "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%             "Significance table of the whole study",
+%%             "Proof of concept",
+%%             "Where the runs happen",
+%%             "Baselines and software",
+%%             "Web evidence",
+%%             "Threats to validity",
+%%             "What was left out",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "db303cb0d403284f3b93d2db6f05ae09cdbdf4925caf55853cd612905cd9a9e5",
+%%       "fixed": true,
+%%       "generation": 18,
+%%       "id": "separation::experiments::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v07.md::round-3",
+%%       "kind": "separation",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-30T13:56:06.826445+00:00",
+%%       "revision": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v07.md",
+%%       "root": "experiments",
+%%       "round": 3,
+%%       "score": 0
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "materials-and-methods.mm-dataset",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-1",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-1",
+%%           "fact": "dataset",
+%%           "sections": [
+%%             "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "5a42501c8f6e18f183143f1d6449d53338fed890c6fa4811378d974ef40fbe3a",
+%%       "fixed": true,
+%%       "generation": 20,
+%%       "id": "separation::evidence::so3-city-panel::so3-city-panel.md::round-4",
+%%       "kind": "separation",
+%%       "lineage": "so3-city-panel",
+%%       "recorded": "2026-12-30T13:58:42.013924+00:00",
+%%       "revision": "so3-city-panel.md",
+%%       "root": "evidence",
+%%       "round": 4,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "abstract.slot-1",
+%%       "fact": "dataset",
+%%       "fixed": true,
+%%       "generation": 21,
+%%       "id": "abstract.slot-1::dataset",
+%%       "kind": "binding",
+%%       "lineage": "so3-city-panel",
+%%       "recorded": "2026-12-30T13:58:42.164742+00:00",
+%%       "sections": [
+%%         "Data sheet: panel of 23 Colombian cities, 2007 to 2026, revised 30 December 2026"
+%%       ]
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 28,
+%%       "id": "author-roles",
+%%       "kind": "declaration",
+%%       "recorded": "2026-12-30T15:10:27.977860+00:00",
+%%       "value": "D.A.M.-C.; G.M.-S.; A.M.\\'{A}.-M.; Conceptualization; read and agreed to the published version"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 32,
+%%       "id": "grant-code",
+%%       "kind": "declaration",
+%%       "recorded": "2026-12-30T15:10:28.712205+00:00",
+%%       "value": "Hermes 68557"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 36,
+%%       "id": "ethics-approval",
+%%       "kind": "declaration",
+%%       "recorded": "2026-12-30T15:10:29.318805+00:00",
+%%       "value": "Not applicable; no ethics approval was required"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 42,
+%%       "id": "grant-title",
+%%       "kind": "declaration",
+%%       "recorded": "2026-12-30T15:10:49.480417+00:00",
+%%       "value": "Apropiación de ecosistemas de agentes inteligentes autónomos para el desarrollo de software con IA; funded by Universidad Nacional de Colombia under grant code Hermes 68557; Semillero de Investigación en Ciencia de Datos e Inteligencia Artificial, convocatoria de semilleros de investigación, Universidad Nacional de Colombia, Sede Manizales, 2026"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 45,
+%%       "id": "keyword-bounds",
+%%       "kind": "declaration",
+%%       "recorded": "2026-12-30T15:15:06.406305+00:00",
+%%       "value": "3 to 5 keywords; no target journal selected"
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 46,
+%%       "id": "classification-line",
+%%       "kind": "declaration",
+%%       "recorded": "2026-12-30T15:15:06.543820+00:00",
+%%       "value": "none; no target journal selected"
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Experimental protocol for the four hypotheses and the estimated effects of proposal r11",
+%%             "Claims and experiments",
+%%             "Freeze and order of work",
+%%             "What is new and what is a tool",
+%%             "Partition",
+%%             "The reference version",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E6] — People and tables",
+%%             "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%             "Experiment [exp:E8] — Yearly rises of the minimum wage",
+%%             "Significance table of the whole study",
+%%             "Proof of concept",
+%%             "Where the runs happen",
+%%             "Baselines and software",
+%%             "Web evidence",
+%%             "Threats to validity",
+%%             "What was left out",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E8] — Yearly rises of the minimum wage"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E8] — Yearly rises of the minimum wage"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "experimental-setup.es-assessment",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Experimental protocol for the four hypotheses and the estimated effects of proposal r11",
+%%             "Claims and experiments",
+%%             "Freeze and order of work",
+%%             "What is new and what is a tool",
+%%             "Partition",
+%%             "The reference version",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E6] — People and tables",
+%%             "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%             "Experiment [exp:E8] — Yearly rises of the minimum wage",
+%%             "Significance table of the whole study",
+%%             "Proof of concept",
+%%             "Where the runs happen",
+%%             "Baselines and software",
+%%             "Web evidence",
+%%             "Threats to validity",
+%%             "What was left out",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "3d848904bb8f0d35ee61c0640a8bf95f9dafadef19f24f4fca1bccc800709d64",
+%%       "fixed": true,
+%%       "generation": 51,
+%%       "id": "separation::experiments::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v09.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-30T20:57:36.546025+00:00",
+%%       "revision": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v09.md",
+%%       "root": "experiments",
+%%       "round": 1,
+%%       "score": 0
+%%     },
+%%     {
+%%       "assignments": [
+%%         {
+%%           "block": "limitations.lim-validation-items",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Experimental protocol for the four hypotheses and the estimated effects of proposal r12",
+%%             "Claims and experiments",
+%%             "Freeze and order of work",
+%%             "What is new and what is a tool",
+%%             "Partition",
+%%             "The reference version",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E6] — People and tables",
+%%             "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%             "Experiment [exp:E8] — Yearly rises of the minimum wage",
+%%             "Significance table of the whole study",
+%%             "Proof of concept",
+%%             "Where the runs happen",
+%%             "Baselines and software",
+%%             "Web evidence",
+%%             "Threats to validity",
+%%             "What was left out",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ]
+%%         },
+%%         {
+%%           "block": "introduction.block-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E8] — Yearly rises of the minimum wage"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "abstract.slot-5",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Partition",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E8] — Yearly rises of the minimum wage"
+%%           ],
+%%           "shares": true
+%%         },
+%%         {
+%%           "block": "experimental-setup.es-assessment",
+%%           "fact": "experimental-design",
+%%           "sections": [
+%%             "Experimental protocol for the four hypotheses and the estimated effects of proposal r12",
+%%             "Claims and experiments",
+%%             "Freeze and order of work",
+%%             "What is new and what is a tool",
+%%             "Partition",
+%%             "The reference version",
+%%             "Tests shared by E1, E2 and E3",
+%%             "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%             "Experiment [exp:E2] — Margin that dominates the change",
+%%             "Experiment [exp:E3] — Reasons divided by margin",
+%%             "Experiment [exp:E4] — City reports",
+%%             "Experiment [exp:E5] — Effects of two shocks",
+%%             "Experiment [exp:E6] — People and tables",
+%%             "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%             "Experiment [exp:E8] — Yearly rises of the minimum wage",
+%%             "Significance table of the whole study",
+%%             "Proof of concept",
+%%             "Where the runs happen",
+%%             "Baselines and software",
+%%             "Web evidence",
+%%             "Threats to validity",
+%%             "What was left out",
+%%             "Reference Sources",
+%%             "Changes"
+%%           ],
+%%           "shares": true
+%%         }
+%%       ],
+%%       "document_digest": "bb9d8387a396b62b62bd33f3804621ba279231afb160a0afd764ddc9823189b8",
+%%       "fixed": true,
+%%       "generation": 68,
+%%       "id": "separation::experiments::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities::experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v10.md::round-1",
+%%       "kind": "separation",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-31T18:31:42.294629+00:00",
+%%       "revision": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities-v10.md",
+%%       "root": "experiments",
+%%       "round": 1,
+%%       "score": 0
+%%     },
+%%     {
+%%       "block": "limitations.lim-validation-items",
+%%       "fact": "experimental-design",
+%%       "fixed": true,
+%%       "generation": 69,
+%%       "id": "limitations.lim-validation-items::experimental-design",
+%%       "kind": "binding",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-31T18:31:42.608166+00:00",
+%%       "sections": [
+%%         "Experimental protocol for the four hypotheses and the estimated effects of proposal r12",
+%%         "Claims and experiments",
+%%         "Freeze and order of work",
+%%         "What is new and what is a tool",
+%%         "Partition",
+%%         "The reference version",
+%%         "Tests shared by E1, E2 and E3",
+%%         "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%         "Experiment [exp:E2] — Margin that dominates the change",
+%%         "Experiment [exp:E3] — Reasons divided by margin",
+%%         "Experiment [exp:E4] — City reports",
+%%         "Experiment [exp:E5] — Effects of two shocks",
+%%         "Experiment [exp:E6] — People and tables",
+%%         "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%         "Experiment [exp:E8] — Yearly rises of the minimum wage",
+%%         "Significance table of the whole study",
+%%         "Proof of concept",
+%%         "Where the runs happen",
+%%         "Baselines and software",
+%%         "Web evidence",
+%%         "Threats to validity",
+%%         "What was left out",
+%%         "Reference Sources",
+%%         "Changes"
+%%       ]
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "fact": "experimental-design",
+%%       "fixed": true,
+%%       "generation": 70,
+%%       "id": "introduction.block-5::experimental-design",
+%%       "kind": "binding",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-31T18:31:42.920496+00:00",
+%%       "sections": [
+%%         "Partition",
+%%         "Tests shared by E1, E2 and E3",
+%%         "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%         "Experiment [exp:E2] — Margin that dominates the change",
+%%         "Experiment [exp:E3] — Reasons divided by margin",
+%%         "Experiment [exp:E4] — City reports",
+%%         "Experiment [exp:E5] — Effects of two shocks",
+%%         "Experiment [exp:E8] — Yearly rises of the minimum wage"
+%%       ]
+%%     },
+%%     {
+%%       "block": "abstract.slot-5",
+%%       "fact": "experimental-design",
+%%       "fixed": true,
+%%       "generation": 71,
+%%       "id": "abstract.slot-5::experimental-design",
+%%       "kind": "binding",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-31T18:31:43.234655+00:00",
+%%       "sections": [
+%%         "Partition",
+%%         "Tests shared by E1, E2 and E3",
+%%         "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%         "Experiment [exp:E2] — Margin that dominates the change",
+%%         "Experiment [exp:E3] — Reasons divided by margin",
+%%         "Experiment [exp:E4] — City reports",
+%%         "Experiment [exp:E5] — Effects of two shocks",
+%%         "Experiment [exp:E8] — Yearly rises of the minimum wage"
+%%       ]
+%%     },
+%%     {
+%%       "block": "experimental-setup.es-assessment",
+%%       "fact": "experimental-design",
+%%       "fixed": true,
+%%       "generation": 72,
+%%       "id": "experimental-setup.es-assessment::experimental-design",
+%%       "kind": "binding",
+%%       "lineage": "experiments-forecasts-reasons-and-shock-effects-for-23-colombian-cities",
+%%       "recorded": "2026-12-31T18:31:43.556790+00:00",
+%%       "sections": [
+%%         "Experimental protocol for the four hypotheses and the estimated effects of proposal r12",
+%%         "Claims and experiments",
+%%         "Freeze and order of work",
+%%         "What is new and what is a tool",
+%%         "Partition",
+%%         "The reference version",
+%%         "Tests shared by E1, E2 and E3",
+%%         "Experiment [exp:E1] — Base forecasters in 23 cities",
+%%         "Experiment [exp:E2] — Margin that dominates the change",
+%%         "Experiment [exp:E3] — Reasons divided by margin",
+%%         "Experiment [exp:E4] — City reports",
+%%         "Experiment [exp:E5] — Effects of two shocks",
+%%         "Experiment [exp:E6] — People and tables",
+%%         "Experiment [exp:E7] — Regions, periods, economic readings, phases and the present",
+%%         "Experiment [exp:E8] — Yearly rises of the minimum wage",
+%%         "Significance table of the whole study",
+%%         "Proof of concept",
+%%         "Where the runs happen",
+%%         "Baselines and software",
+%%         "Web evidence",
+%%         "Threats to validity",
+%%         "What was left out",
+%%         "Reference Sources",
+%%         "Changes"
+%%       ]
+%%     },
+%%     {
+%%       "fixed": true,
+%%       "generation": 74,
+%%       "id": "repository-url",
+%%       "kind": "declaration",
+%%       "recorded": "2027-01-01T01:27:23.530532+00:00",
+%%       "value": "https://www.dane.gov.co; accessed December 30, 2026; not made available; Departamento Administrativo Nacional de Estad\\'{i}stica (DANE); DANE; Banco de la Rep\\'ublica; https://github.com/amalvarezme/empleoColombia; commit b7fdce6; b7fdce6; MIT license; MIT; accessed December 31, 2026"
+%%     }
+%%   ]
+%% }
+%% paper-writing declarations end
+%% paper-writing provenance begin sha256=f705b9f703e35d95b4f87b42eb25a8e77c02b4ef7cdc1585bcd1ef528917f7c8
+%% {
+%%   "records": [
+%%     {
+%%       "block": "abstract.slot-1",
+%%       "contract": "sections/08-abstract.md",
+%%       "contract_sha256": "74e9767e83c6677e46cb8e4d51090d3aad6c829b86917199c0f183d96b2c6720",
+%%       "generation": 21,
+%%       "written": "2026-12-30T14:06:00.081188+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-author-contributions",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "302bee92b2d4c08a8b7eb7f1d23aedd49cda725926afa17f87ee1df5d2d12dd5",
+%%       "generation": 46,
+%%       "written": "2026-12-30T15:15:35.616468+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-funding",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "302bee92b2d4c08a8b7eb7f1d23aedd49cda725926afa17f87ee1df5d2d12dd5",
+%%       "generation": 46,
+%%       "written": "2026-12-30T15:15:36.083898+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-ethics-statement",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "302bee92b2d4c08a8b7eb7f1d23aedd49cda725926afa17f87ee1df5d2d12dd5",
+%%       "generation": 46,
+%%       "written": "2026-12-30T15:15:37.318451+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-conflicts-of-interest",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "302bee92b2d4c08a8b7eb7f1d23aedd49cda725926afa17f87ee1df5d2d12dd5",
+%%       "generation": 46,
+%%       "written": "2026-12-30T15:15:37.729108+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-ai-use-declaration",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "302bee92b2d4c08a8b7eb7f1d23aedd49cda725926afa17f87ee1df5d2d12dd5",
+%%       "generation": 46,
+%%       "written": "2026-12-30T15:15:46.962802+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-panorama",
+%%       "contract": "sections/05-related-work.md",
+%%       "contract_sha256": "1759f25d1d461b70f4e9189346abf9c3729542623fc02ede4aa932c78d6ee376",
+%%       "generation": 46,
+%%       "written": "2026-12-30T18:41:25.895019+00:00"
+%%     },
+%%     {
+%%       "block": "title-and-keywords.title",
+%%       "contract": "sections/09-title-and-keywords.md",
+%%       "contract_sha256": "75117abb6ec9fb99a6aaa372313e8b12338961656a9516ad656e004846067ed9",
+%%       "generation": 46,
+%%       "written": "2026-12-30T19:48:00.103297+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-opening-concession",
+%%       "contract": "sections/04-limitations.md",
+%%       "contract_sha256": "7be638c4d0b7734ef799596cb62dcbc9fbc9576e55fb3d37ff6a457138743558",
+%%       "generation": 46,
+%%       "written": "2026-12-30T19:48:48.041101+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-3",
+%%       "contract": "sections/07-conclusions.md",
+%%       "contract_sha256": "217c282ba48a13e7a612344406e015115b24c6435a0289fad9140faf2ad5eedb",
+%%       "generation": 46,
+%%       "written": "2026-12-30T19:48:49.747638+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-1",
+%%       "contract": "sections/06-introduction.md",
+%%       "contract_sha256": "8e194a7c65d24b1df1c793bbb485aeb1bb4766cf23cb71031a67acc691a07aaa",
+%%       "generation": 55,
+%%       "written": "2026-12-30T22:20:09.682049+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-data-availability",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "302bee92b2d4c08a8b7eb7f1d23aedd49cda725926afa17f87ee1df5d2d12dd5",
+%%       "generation": 63,
+%%       "written": "2026-12-31T12:41:34.767151+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-4",
+%%       "contract": "sections/07-conclusions.md",
+%%       "contract_sha256": "217c282ba48a13e7a612344406e015115b24c6435a0289fad9140faf2ad5eedb",
+%%       "generation": 63,
+%%       "written": "2026-12-31T14:46:16.406221+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-2",
+%%       "contract": "sections/08-abstract.md",
+%%       "contract_sha256": "74e9767e83c6677e46cb8e4d51090d3aad6c829b86917199c0f183d96b2c6720",
+%%       "generation": 72,
+%%       "written": "2026-12-31T22:04:14.703226+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-3",
+%%       "contract": "sections/08-abstract.md",
+%%       "contract_sha256": "74e9767e83c6677e46cb8e4d51090d3aad6c829b86917199c0f183d96b2c6720",
+%%       "generation": 72,
+%%       "written": "2026-12-31T22:04:15.800774+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-7",
+%%       "contract": "sections/08-abstract.md",
+%%       "contract_sha256": "74e9767e83c6677e46cb8e4d51090d3aad6c829b86917199c0f183d96b2c6720",
+%%       "generation": 72,
+%%       "written": "2026-12-31T22:04:23.430981+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-5",
+%%       "contract": "sections/08-abstract.md",
+%%       "contract_sha256": "74e9767e83c6677e46cb8e4d51090d3aad6c829b86917199c0f183d96b2c6720",
+%%       "generation": 72,
+%%       "written": "2026-12-31T22:06:33.790598+00:00"
+%%     },
+%%     {
+%%       "block": "title-and-keywords.keywords",
+%%       "contract": "sections/09-title-and-keywords.md",
+%%       "contract_sha256": "75117abb6ec9fb99a6aaa372313e8b12338961656a9516ad656e004846067ed9",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:03:54.518022+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-synthesis-artefact",
+%%       "contract": "sections/05-related-work.md",
+%%       "contract_sha256": "1759f25d1d461b70f4e9189346abf9c3729542623fc02ede4aa932c78d6ee376",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:10:57.721513+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-4",
+%%       "contract": "sections/08-abstract.md",
+%%       "contract_sha256": "74e9767e83c6677e46cb8e4d51090d3aad6c829b86917199c0f183d96b2c6720",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:27:30.794474+00:00"
+%%     },
+%%     {
+%%       "block": "abstract.slot-6",
+%%       "contract": "sections/08-abstract.md",
+%%       "contract_sha256": "74e9767e83c6677e46cb8e4d51090d3aad6c829b86917199c0f183d96b2c6720",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:27:31.319706+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-proposal-items",
+%%       "contract": "sections/04-limitations.md",
+%%       "contract_sha256": "7be638c4d0b7734ef799596cb62dcbc9fbc9576e55fb3d37ff6a457138743558",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:27:31.891676+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-validation-items",
+%%       "contract": "sections/04-limitations.md",
+%%       "contract_sha256": "7be638c4d0b7734ef799596cb62dcbc9fbc9576e55fb3d37ff6a457138743558",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:27:32.669758+00:00"
+%%     },
+%%     {
+%%       "block": "limitations.lim-failure-mode",
+%%       "contract": "sections/04-limitations.md",
+%%       "contract_sha256": "7be638c4d0b7734ef799596cb62dcbc9fbc9576e55fb3d37ff6a457138743558",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:27:33.184098+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-1",
+%%       "contract": "sections/07-conclusions.md",
+%%       "contract_sha256": "217c282ba48a13e7a612344406e015115b24c6435a0289fad9140faf2ad5eedb",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:27:33.720408+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-3",
+%%       "contract": "sections/06-introduction.md",
+%%       "contract_sha256": "8e194a7c65d24b1df1c793bbb485aeb1bb4766cf23cb71031a67acc691a07aaa",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:30:30.614515+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-6",
+%%       "contract": "sections/06-introduction.md",
+%%       "contract_sha256": "8e194a7c65d24b1df1c793bbb485aeb1bb4766cf23cb71031a67acc691a07aaa",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:30:31.268475+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-problem-blocks",
+%%       "contract": "sections/05-related-work.md",
+%%       "contract_sha256": "1759f25d1d461b70f4e9189346abf9c3729542623fc02ede4aa932c78d6ee376",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:30:32.455798+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-supplementary-materials",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "302bee92b2d4c08a8b7eb7f1d23aedd49cda725926afa17f87ee1df5d2d12dd5",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:30:33.128818+00:00"
+%%     },
+%%     {
+%%       "block": "related-work.rw-closing",
+%%       "contract": "sections/05-related-work.md",
+%%       "contract_sha256": "1759f25d1d461b70f4e9189346abf9c3729542623fc02ede4aa932c78d6ee376",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:31:28.782649+00:00"
+%%     },
+%%     {
+%%       "block": "conclusions.concl-block-2",
+%%       "contract": "sections/07-conclusions.md",
+%%       "contract_sha256": "217c282ba48a13e7a612344406e015115b24c6435a0289fad9140faf2ad5eedb",
+%%       "generation": 72,
+%%       "written": "2027-01-01T00:40:39.118670+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-2",
+%%       "contract": "sections/06-introduction.md",
+%%       "contract_sha256": "8e194a7c65d24b1df1c793bbb485aeb1bb4766cf23cb71031a67acc691a07aaa",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:33.595149+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-4a",
+%%       "contract": "sections/06-introduction.md",
+%%       "contract_sha256": "8e194a7c65d24b1df1c793bbb485aeb1bb4766cf23cb71031a67acc691a07aaa",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:34.319460+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-4b",
+%%       "contract": "sections/06-introduction.md",
+%%       "contract_sha256": "8e194a7c65d24b1df1c793bbb485aeb1bb4766cf23cb71031a67acc691a07aaa",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:35.018987+00:00"
+%%     },
+%%     {
+%%       "block": "introduction.block-5",
+%%       "contract": "sections/06-introduction.md",
+%%       "contract_sha256": "8e194a7c65d24b1df1c793bbb485aeb1bb4766cf23cb71031a67acc691a07aaa",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:35.741636+00:00"
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-preamble",
+%%       "contract": "sections/01-materials-and-methods.md",
+%%       "contract_sha256": "0d503f806b131682a2e0aa2186bc4eb94c90f0f6d1ae5aacc1bf55fa462d7a21",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:36.404000+00:00"
+%%     },
+%%     {
+%%       "block": "experimental-setup.es-training-details",
+%%       "contract": "sections/02-experimental-setup.md",
+%%       "contract_sha256": "0be91c29e66e910ecf85105bf4d6f7c2217590d4c6b82770f29de40308a79784",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:37.659219+00:00"
+%%     },
+%%     {
+%%       "block": "results-and-discussion.rd-illustrative",
+%%       "contract": "sections/03-results-and-discussion.md",
+%%       "contract_sha256": "b2d641bc10bf0fe31ebb8810c36bffa0124a2559125327d4de1efff700ea6bd7",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:38.334728+00:00"
+%%     },
+%%     {
+%%       "block": "results-and-discussion.rd-general-task",
+%%       "contract": "sections/03-results-and-discussion.md",
+%%       "contract_sha256": "b2d641bc10bf0fe31ebb8810c36bffa0124a2559125327d4de1efff700ea6bd7",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:39.034055+00:00"
+%%     },
+%%     {
+%%       "block": "results-and-discussion.rd-contribution-blocks",
+%%       "contract": "sections/03-results-and-discussion.md",
+%%       "contract_sha256": "b2d641bc10bf0fe31ebb8810c36bffa0124a2559125327d4de1efff700ea6bd7",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:39.718523+00:00"
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-borrowed-machinery",
+%%       "contract": "sections/01-materials-and-methods.md",
+%%       "contract_sha256": "0d503f806b131682a2e0aa2186bc4eb94c90f0f6d1ae5aacc1bf55fa462d7a21",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:15:52.662136+00:00"
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-dataset",
+%%       "contract": "sections/01-materials-and-methods.md",
+%%       "contract_sha256": "0d503f806b131682a2e0aa2186bc4eb94c90f0f6d1ae5aacc1bf55fa462d7a21",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:17:38.829899+00:00"
+%%     },
+%%     {
+%%       "block": "materials-and-methods.mm-proposal",
+%%       "contract": "sections/01-materials-and-methods.md",
+%%       "contract_sha256": "0d503f806b131682a2e0aa2186bc4eb94c90f0f6d1ae5aacc1bf55fa462d7a21",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:18:01.148954+00:00"
+%%     },
+%%     {
+%%       "block": "experimental-setup.es-assessment",
+%%       "contract": "sections/02-experimental-setup.md",
+%%       "contract_sha256": "0be91c29e66e910ecf85105bf4d6f7c2217590d4c6b82770f29de40308a79784",
+%%       "generation": 72,
+%%       "written": "2027-01-01T01:19:13.568051+00:00"
+%%     },
+%%     {
+%%       "block": "back-matter.bm-code-availability",
+%%       "contract": "sections/10-back-matter.md",
+%%       "contract_sha256": "302bee92b2d4c08a8b7eb7f1d23aedd49cda725926afa17f87ee1df5d2d12dd5",
+%%       "generation": 74,
+%%       "written": "2027-01-01T01:27:24.178017+00:00"
+%%     }
+%%   ]
+%% }
+%% paper-writing provenance end

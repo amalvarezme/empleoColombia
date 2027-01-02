@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "approved",
+  "decided_at": "2026-12-30T13:41:39+00:00",
+  "actor": "operator",
+  "rationale": "Approved by the operator on 30 December 2026 ('apruebo la novedad') with this wording: An exact division of the reasons of the forecast between employment and participation for 23 Colombian cities, evaluated out of sample. It describes the forecast, but it was not shown to anticipate the direction of the changes better than an undivided reason. The reports of 2013 to 2015 agree more with the data of their own city, a result subject to the reading of a person.",
+  "target_stage": "scaffolding",
+  "history": [],
+  "poc": {
+    "status": "approved",
+    "decided_at": "2026-12-30T02:04:25+00:00",
+    "actor": "operator",
+    "rationale": "Operator, in chat, 2026-12-29, answering whether to approve the proof of concept with the causal part pending and to open the data after 2012: \"si pero antes revisa en mi drive el txt credientals export.txt ...\". The file was reviewed and holds no account.",
+    "target_stage": "full_experiments"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "components": [
+    "Coherent forecasts",
+    "Divided reasons",
+    "Agreement with city reports",
+    "Effects of a dated shock by margin"
+  ],
+  "encodings": [
+    "dashed gray boxes",
+    "solid boxes",
+    "blue",
+    "red",
+    "two-headed arrows"
+  ],
+  "caption": "Two-Margin Reading (TMR): (1) coherent forecasts, (2) divided reasons, (3) agreement with city reports, (4) effects of a dated shock by margin. Dashed gray boxes are borrowed steps and solid boxes are steps of this work; blue marks employment, red marks participation, and two-headed arrows join what is compared by margin.",
+  "widthFraction": 1.0,
+  "provenance": {
+    "script": {
+      "path": "paper/Figures/two-margin-reading.tex",
+      "sha256": "ca06ecb82aa7af24ddc000f466f2b759e919b9d65dd6f88c9b0b6dc1a2705143"
+    },
+    "inputs": []
+  }
+}
