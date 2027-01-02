@@ -1,0 +1,461 @@
+<!-- proposal-workspace:artifact:v1 -->
+# Forecasts, reasons and shock effects for 23 Colombian cities
+
+## Experimental protocol for the five hypotheses of proposal r06
+
+Forecasts, reasons and shock effects for 23 Colombian cities. Experimental protocol for the five hypotheses of proposal r06.
+
+**Dataset:** DANE household survey (GEIH), 23 cities, 79 quarters that do not overlap, 2007Q1 to 2026Q3; first origin after 24 quarters; 47 quarters scored, 2013Q1 to 2026Q3 without 2020 and 2021
+
+**Validation scheme:** one-sided exchange-of-signs test over 12 blocks of one year on the city-averaged difference; 5 seeds per neural model; 5 repetitions of the whole rolling evaluation, one per seed
+
+**Authority.** This protocol tests the claims of `research-concept-reasons-and-shocks-behind-unemployment-forecasts-for-23-colo-r06.md`. It fixes what that proposal left open. Nothing here has been run on outcomes after 2012.
+
+## Claims and experiments
+
+- H1, coherent forecast at little cost: [tests:E1]. Core.
+- H2, dominant margin named better than by simple references: [tests:E2]. Core.
+- H5, reasons divided by margin: [tests:E3]. Core.
+- H3, movements recorded by city reports: [tests:E4]. Core, only if enough reports are usable.
+- H4, size of the effects of two shocks: [tests:E5]. Core.
+- Value of data on people and of models for tables, and groups behind each change: [tests:E6]. Ablation, no verdict.
+- Regions, periods and forecasts of the present: [tests:E7]. Optional, descriptive.
+
+## Freeze and order of work
+
+1. The published version of this file, with its hash, is the frozen design. A later change needs a new version with its reason.
+2. The proof of concept uses the synthetic panel and the real quarters of 2007 to 2012 only. Outcomes after 2012 are opened after the operator approves it.
+3. E1 and E2 read the same stored forecasts. E3 has its own training, explained there. E6 runs after their verdicts are stored.
+4. Each hypothesis is tested once. A repeated run replaces a result only if the first one failed for a technical reason that is written down.
+
+## What is new and what is a tool
+
+No forecaster is proposed. The forecasts are the ground on which the four contributions stand:
+
+| Experiment and contribution | What could empty it |
+|---|---|
+| E1, E6. The 23 cities with several kinds of sources, under one partition and one identity | The sources are not usable at the origin, or the identity costs too much |
+| E2, E3. Reasons by margin, confirmed by two attribution methods and two families of models | One undivided reason says the same |
+| E4. Reasons set against documents of the city | Reports of other cities say the same, or there are too few |
+| E5. Effects of two shocks under a causal graph, in the same margins as the reasons | The interval of the effect holds everything, or the graph leaves an open path |
+
+The confirmation by two methods and the reading of reports come from the second study. What is added is the division by margin, the cities, and the join with the effects.
+
+| Kind of source | Content | Enters the forecast |
+|---|---|---|
+| Labor series of the city | Employment, participation; unemployment from the identity | Yes |
+| Administrative records of the city | Building permits; graduates by level, field and type of institution | Yes |
+| National series | Activity, policy rate, minimum wage, taxes | Yes |
+| Table of people | Sex, age, education, stratum, from the survey files | Only in the experiment on people |
+| Documents | Reports of the city; studies, laws and decrees | No. Reports check reasons; studies and laws support the edges of the graph |
+
+## Partition
+
+Time is cut by the origin of the forecast, never by the year of its target, and never at random. In the national study some folds were cut by the year of the target; from two to four quarters ahead, some models had then seen outcomes later than the origin, and so had the choice of epochs. The rule here is: no model, no choice and no scale uses a quarter after the first origin it serves.
+
+| Segment, for the test year Y | Origins | Targets |
+|---|---|---|
+| Inner training | Before the last quarter of the year two before Y | Up to that same quarter |
+| Validation, only to choose epochs or a penalty | From that same quarter to the third quarter of the year before Y | Up to the last quarter of the year before Y |
+| Final training, with the choice fixed | Before the last quarter of the year before Y | Up to that same quarter |
+| Test | From the last quarter of the year before Y to the third quarter of Y | One to four quarters after each origin |
+
+- **Years.** Y goes from 2013 to 2026, with a window that grows. The first inner training has 12 target quarters by city, and the first final training has 16.
+- **All methods.** PTAH and every comparator use this cut. A method that is fitted at every origin uses the quarters up to that origin.
+- **Scales, averages and weights.** The standard deviations, the own mean of the graduates and the weight of the pandemic are calculated again for the inner and for the final training, each with its own quarters.
+- **Check.** An automatic test changes every value after an origin and requires the same forecasts, reasons, epochs and references. A method enters the study only after it passes.
+- **Design chosen before.** The settings of PTAH were chosen with errors of 2012 to 2021 in 28 economies, and those of PSANH with errors of 2012 to 2018, although its choice was settled when the errors of 2023 to 2026 were already known. Colombia, as a country, is one of the 28, and both studies scored 2023 to 2025. No city was used, but the test years are not fully independent of the design. The 19 quarters of 2022 to 2026 are therefore also reported apart, without a test, because they are only 5 years.
+
+## The reference version
+
+It carries H1, H2 and H5. Its base method is PTAH, of the second study: the mean of boosted trees and a transformer with exogenous inputs, one model for the 23 cities. PTAH is chosen for what the explanation needs, before any error is seen: its two members read every input and belong to different families, so each reason can be asked twice. PSANH does not allow it, because its SARIMA member reads no outside input.
+
+| Parameter | Value |
+|---|---|
+| Targets | Change of unemployment and of participation, 1 to 4 quarters ahead; employment from the identity |
+| Window | 8 quarters |
+| First training | 24 quarters, 2007 to 2012; the window leaves 16 target quarters by city |
+| Refit, E1 and E2 | Every year, before the first quarter, with all earlier quarters |
+| Refit, E3 | Once for each scored quarter, with the same span and without the outcomes of its 3 past origins |
+| Trees | HistGradientBoosting, absolute error, 200 iterations, rate 0.05, 8 leaves, 20 cases by leaf, L2 of 1 |
+| Transformer | TimeXer type, width 32, up to 150 epochs, AdamW, rate 0.004, decay 0.03; the validation segment chooses the epochs; mean of 3 networks |
+| Repetitions | 5, with networks started from seeds 1701 to 1705, 1711 to 1715 and 1721 to 1725 |
+| Weight of 2020 and 2021 in training | The rule of the first study: the seasonal-naive error of those quarters sets a lower weight, calculated only with the quarters of each training |
+| Past origins | 3, same quarter of the year; one that falls in 2020 or 2021, or whose target does, is replaced by the next earlier year, as in proposal r06 |
+| Season | Kept in the data; the quarter enters as context |
+
+These settings come from the code of the second study and are not tuned here. No hyperparameter search is planned: the first training has 368 cases by horizon, too few for an inner validation that would separate settings. The comparators keep the settings of the study or library they come from.
+
+**Inputs.** Seven blocks enter the exact division, which needs 128 combinations. The context (region, quarter, break flags, scale and city) keeps the values of the case, so a flag can never be a reason.
+
+| Parameter | Content | May lead a reason in H5 |
+|---|---|---|
+| Employment history | Employment rate, 8 quarters | No |
+| Participation history | Participation rate, 8 quarters | No |
+| Building permits | Area approved in the city area, growth of the last 4 quarters over the 4 before | Yes |
+| Activity | Yearly growth of the national activity index | Yes |
+| Money and wages | Policy rate and real minimum wage, national | Yes |
+| Taxes | Real income tax and value-added tax, national, sum of 12 months, yearly growth | Yes |
+| Graduates | City area, per 1,000 people of working age, divided by the own mean of the city in the training quarters: technical and technological, university, postgraduate; shares of six broad fields; private share by level; virtual and distance programs apart | Yes |
+
+The release rule and the source of each input are in the data sheet. An input that cannot be extended to 2026 leaves the 47 quarters, not only the last ones. School leavers, stratum and shares of the survey of the origin quarter stay out.
+
+**Why graduates are divided by the own mean.** As a level, the size of a city hides the change within it. On the synthetic panel, where graduates are the known leading input of the participation margin, the method named the right input in 46% of the cases with levels and in 76% with the own mean (eight quarters, one repetition, `docs/probes/so3_toy_graduates_scale.py`). A mean below 0.1 per 1,000 is replaced by 0.1, so that a city with almost no graduates of a level does not give extreme values.
+
+**Why building permits.** They are not in proposal r06, which left the exact list to this protocol. The series of the national study are equal in all the cities, and graduates change once a year, so H5 had few reasons that differ between cities. Permits are monthly, by municipality, since 2005, and do not come from the labor survey. They cover the 23 areas in the 87 quarters, with three empty quarters, all in Quibdo. Only 10% of their variation is common to the country (`docs/probes/so3_permits_coverage.py`). They were chosen for their coverage and variation, before any look at their relation with employment. An article on the states of the United States uses permits to forecast activity (10.1016/j.jue.2012.07.005); only its title was read.
+
+## Tests shared by E1, E2 and E3
+
+- **Unit.** The difference between two forecasters is averaged over the cities of a quarter, and then over the quarters of a year. Twelve yearly values remain: 2013 to 2019 and 2022 to 2026, the last with three quarters. The 1,081 pairs of city and quarter are not independent cases.
+- **Test.** Signs of whole years are exchanged in all 4,096 ways. The bound is the value at which the test stops rejecting. It assumes symmetric yearly differences and independent years. The same test with blocks of two years is shown beside it.
+- **Horizon.** Verdicts use one quarter ahead. The measures and tests of E1 and E2 are repeated at four quarters, and the error of E1 also over the path of one to four, as secondary results without a verdict: targets of neighboring years overlap, so the test with blocks of two years is the one to read there.
+- **Correction.** Holm over H1, H2 and H5, which share data and inputs. Within H1 and within H2 every condition has to hold, so no further correction is needed.
+- **Verdicts.** Supported: the interval meets the criterion after the correction. Partially supported: the criterion is met before the correction only, or with the 47 quarters and not with the 55. Not supported: the interval contradicts it. Inconclusive: any other case.
+- **Beside each verdict.** The result with the 55 quarters, by period, and for each of the 5 repetitions. The verdict uses the mean forecast of the 5.
+
+## Experiment [exp:E1] — Base forecasters in 23 cities
+
+- **Claim.** Forecasts that respect the identity cost almost nothing, and stay close to the best statistical reference [claims:1] [claims:2] [claims:3].
+- **Variables.** Independent: how employment is forecast (from the identity, or as a third fitted rate). Dependent: absolute error by city and quarter. Controlled: inputs, members, seeds, refits.
+- **Comparison.** The free version; the free version corrected to meet the identity; the forecaster fitted city by city; each member alone; and every method compared in the two earlier studies, with three more, listed below.
+- **Measures.** Primary: mean absolute error in percentage points, because the three rates share that scale. Secondary: root mean squared error, for large errors; error over the four quarters, for the path.
+- **Test.** Exchange of signs on the difference minus its margin, one bound for each condition.
+
+| Method | Family | Comes from | Part in H1 |
+|---|---|---|---|
+| Persistence | Economic and statistical | Both studies | Condition |
+| Seasonal naive | Economic and statistical | Both studies | Condition |
+| Local linear model, by city | Economic and statistical | Both studies | Condition |
+| SARIMA with lagged participation and employment, by city | Economic and statistical | Both studies | Condition |
+| Pooled ridge | Economic and statistical | Both studies | Condition |
+| AutoARIMA, by city | Economic and statistical | Added here | Condition |
+| AutoETS, by city | Economic and statistical | Added here | Condition |
+| Pooled linear panel with city effects | Economic and statistical | Added here | Condition |
+| Gradient boosting | Machine learning | Both studies | Described |
+| Trees of PTAH alone | Machine learning | Second study | Described |
+| TabICLv2, a transformer for tables trained beforehand on synthetic tables | Machine learning, trained beforehand | Second study, exploration | Described |
+| Pooled LSTNet | Deep learning | Both studies | Described |
+| Transformer of PTAH alone | Deep learning | Second study | Described |
+| TSMixer | Deep learning | Second study, exploration | Described |
+| Chronos-2, without training here | Deep learning, trained beforehand | Second study, exploration | Described, and ranked apart |
+| Network of PSANH alone | Deep learning | First study, control | Described |
+| Network of PSANH with the linear part of LSTNet | Deep learning | First study, control | Described |
+| PSANH, mean of its network and SARIMA | Hybrid | Both studies | Described |
+| LSTNet and SARIMA, ridge and SARIMA, boosting and SARIMA, each a mean | Hybrid | First study, controls | Described |
+| PTAH, mean of trees and transformer | Hybrid | Second study | Base method that is explained |
+
+- **Why eight conditions.** Proposal r06 asks for the best statistical reference. Meeting the margin against each of the eight implies meeting it against the best one, without choosing it after seeing the errors. More conditions make H1 harder to support, not easier.
+- **All are base methods.** None is proposed here, PTAH and PSANH included, and no claim is made that one is the best. The table is ordered by error, with the mean rank over the 12 years. The difference of each described method with PTAH answers one question: how much accuracy is given up by explaining PTAH. It has a two-sided 95% interval by exchange of signs, with Holm over the described methods. If the whole interval of a method is below zero, the paper says that a more accurate forecaster exists and that the reasons are those of PTAH, not of that one.
+- **Adaptation of the methods of the studies.** All are fitted again on the cities with the partition above; no stored forecast is reused. City takes the place of economy, and the five regions that of the group. Each one forecasts unemployment and participation, and employment follows from the identity. For participation, SARIMA takes the other two rates of four quarters before as regressors; the studies had no such model, so this is an extension. Ridge, boosting, LSTNet and the network of PSANH read the eight quarters of the three rates, the flags and the same outside inputs as PTAH, as one value at the origin. SARIMA, the local linear model and persistence read what they read in the studies.
+- **Settings.** Those of the published studies: SARIMA (1,0,0)(1,0,0) with season 4, fitted at every origin; ridge penalty from 0.001 to 10, chosen on the validation segment; boosting with 200 iterations, rate 0.05 and 20 cases by leaf; LSTNet and PSANH with 32 channels and 32 units, rate 0.005, decay 0.01 and up to 300 epochs. Each network is a mean of 3 with the seeds of PTAH, in the same 5 repetitions. LSTNet has no lower weight for the pandemic, as published. TSMixer is the compact version of study 2 (32 units, 3 networks), with epochs chosen on the validation segment. TabICLv2 reads the features of the trees, with 4 estimators and the median as forecast.
+- **Models trained beforehand.** Cutting the folds by origin does not protect from what a model saw before. TabICLv2 was trained only on synthetic tables, by its authors, so this risk does not apply. Chronos-2 was trained on real series too. Its report lists no labor collection, but it includes the monthly series of the M4 competition, of several domains, and it gives no closing date (https://arxiv.org/html/2510.15821v1) [verified: 2026-12-27]. A leak cannot be excluded or measured here, so Chronos-2 is ranked apart, is never a condition, and uses the weights published on 30 October 2025. Only the 4 quarters from the last of 2025 to the third of 2026 are free of that doubt; they are shown apart, without a test.
+- **Value of each kind of source.** PTAH is fitted again with the labor histories alone, with them and the records of the city, and with them and the national series. The differences with all the inputs are described. The second study found no gain from more inputs in 28 economies, so none is expected; the sources are there to give reasons that can be checked.
+
+**Success criterion:** the upper one-sided 95% bound of the extra error of employment is below 0.03 points, and that of unemployment is below 0.10 points against each of the eight economic and statistical references of the table, one quarter ahead.
+
+- **Novelty at stake.** None in the methods. It is contribution 1 of the table above: these methods, with these sources, in the 23 cities, and the cost of the identity there. The free version can contradict the last part. H1 also works as a condition: reasons of a forecast far from simple references would explain little.
+- **Power.** Not calculated. The proof of concept measures the yearly spread of both differences on 2011 and 2012 and reports the smallest cost that could be shown. On two synthetic panels, with one repetition, the bound of the extra error of employment was 0.039 and 0.054, above the 0.03 of H1, so an inconclusive result is possible.
+- **Qualitative analysis.** None for the verdict; the examples of the figure show where the versions part.
+- **Discussion.** `comparative`, `ablation`, `cost`.
+- **Estimated cost.** On the local computer with 16 processes, one repetition took 4 minutes, and 11 with the version fitted city by city. Five take about 20 and 55. LSTNet and PSANH are not measured yet; the timing probe decides the host.
+
+Report:
+
+- Figure. Eight-quarter window, forecast and outcome in four cities chosen before the run (Bogota, Cucuta, Quibdo and Manizales), last origin of each period, against AutoETS and the free version. Band: spread of the 15 networks and the trees.
+- Figure. Training loss of the transformer by epoch, mean and spread over seeds, with its terms apart.
+
+| Version | Employment error | Unemployment error | Participation error | Upper bound, employment | Upper bound, unemployment |
+|---|---|---|---|---|---|
+| Reference version | | | | | |
+| Free version | | | | | |
+| Free version, corrected | | | | | |
+| City by city | | | | | |
+| Trees alone | | | | | |
+| Transformer alone | | | | | |
+| Each economic and statistical reference, one row each | | | | | |
+
+| Learned or hybrid method, one row each | Error, 1 quarter | Error, 4 quarters | Error, path | Difference with PTAH, 1 quarter | Interval | Raw p | Adjusted p |
+|---|---|---|---|---|---|---|---|
+| Gradient boosting to PSANH and its controls | | | | | | | |
+
+The errors of every method are also given at each horizon, by period, and for 2022 to 2026 apart.
+
+## Experiment [exp:E2] — Margin that dominates the change
+
+- **Claim.** The forecast says whether a change comes from employment or from participation, more often than references that only know the past of the city [claims:4] [claims:5] [claims:11].
+- **Variables.** Independent: forecaster or reference. Dependent: dominant margin named correctly. Controlled: same cases, with an observed change of at least 1 point in the sum of both margins.
+- **Comparison.** Mean of the city; mean of the city in that quarter of the year; same quarter of the last year; mean of the last four quarters with the season added. The means of the city and of the season leave out 2020 and 2021, as in proposal r06; the references made of recent quarters keep the values that an analyst would have seen.
+- **Measures.** Primary: difference in the share of correct margins against each reference. Secondary: the same share for cases of at least 2 points, to see whether noise near zero drives the result.
+- **Test.** Exchange of signs for each reference on its own.
+
+**Success criterion:** the lower one-sided 95% bound of the difference is above zero against each of the four references, one quarter ahead.
+
+- **Novelty at stake.** That a forecast of unemployment can also say which margin moves. The strongest reference, with the season added, can contradict it.
+- **Power.** Low. With three of the references the simulation accepts H2 in 6% of the samples if the inputs explain 30% of the next movement and in 26% if they explain 60%. H2 will probably be inconclusive. It stays because leaving out the comparison would hide that limit.
+- **Qualitative analysis.** None: the measure is a count.
+- **Discussion.** `comparative`, `failure-analysis`.
+- **Estimated cost.** Minutes on one CPU; it reads the forecasts of E1.
+
+Report:
+
+- Figure. Plane of the two margins, forecast against observed, one panel by period.
+
+| Reference | Share of the forecaster | Share of the reference | Difference | Lower bound | Raw p | Adjusted p |
+|---|---|---|---|---|---|---|
+| City mean | | | | | | |
+| Seasonal mean | | | | | | |
+| Same quarter, last year | | | | | | |
+| Last four quarters, with season | | | | | | |
+
+## Experiment [exp:E3] — Reasons divided by margin
+
+- **Claim.** Dividing the reasons by margin says more about each margin than one undivided reason [claims:6] [claims:7] [claims:8] [claims:9] [claims:10] [claims:12].
+- **Variables.** Independent: leading reason of the margin, or leading reason of the undivided forecast. Dependent: agreement of its sign with the observed movement of the margin. Controlled: cases, past origins, and the five blocks that may lead.
+- **Comparison.** The undivided reason; that same input divided by margin; and the sign of the forecast margin, which needs no reason.
+- **Measures.** Primary: difference *D* between the two shares of agreement, over the cases whose two reasons are confirmed. Secondary: share of confirmed cases; share of each block among the leading reasons.
+- **Test.** Exchange of signs over years.
+
+**Success criterion:** the lower one-sided 95% bound of *D* is above zero.
+
+- **Own training.** The reasons compare a case with its past origins. If the forecaster was trained on the outcomes of those origins, part of what it learned there returns as agreement. In a simulation without any signal, this gave *D* a mean of 0.010, seven times its standard error, and H5 was accepted in 11% of the samples. Leaving those outcomes out of the training brought the mean to 0.000 and the acceptance to 4% (`docs/probes/so3_h5_inputs.py`). The figures of proposal r06 for H5 were calculated without this rule and are replaced by those below.
+- **Past origins after the pandemic.** With the replacement rule, every scored quarter has three past origins. For the first quarter of 2023 they are the last quarters of 2018, 2017 and 2016. Version 02 left that quarter without any. The reference is then up to six years old, which the simulations below did not include.
+- **Horizon.** Reasons are divided one quarter ahead only. Four quarters ahead would need another set of trainings, without the outcomes of the four quarters after each past origin.
+- **Same forecaster.** The errors of this training are reported beside those of E1. The reasons of the present use it too.
+- **Checks before the test.** The parts add up to each margin and to the forecast with a residual below 1e-8. On the synthetic panel with a known leading input, the method names it.
+- **Novelty at stake.** The attribution of a forecast divided by accounting margin. The undivided reason can contradict it. The proposal calls this novelty provisional.
+- **Power.** Low to moderate. In 200 simulated samples for each case, H5 was accepted in 37% if the inputs move the two margins independently and in 70% if they move both alike; with the strictest step of the correction, in 21% and 58%. Without building permits the figures are 32% and 60%, so permits add little power (the first difference is within the error of the simulation). Their value is elsewhere: they led 17% of the confirmed reasons, and graduates 6%. The other reasons that lead are national series, equal in all the cities. If permits had half the effect of the other inputs, the figures would be 26% and 64%, no better than without them. Without any signal, H5 was accepted in 7%. On the synthetic panel with signal, *D* was 0.007 with the reasons of the method and 0.038 with the true reasons of the panel, so even a perfect method leaves a small difference.
+- **Another base method.** The reasons are computed again with the network of PSANH, also fitted for participation, on the same cases. Only two signs can be compared there, one by attribution method. The share of leading reasons that coincide with those of PTAH, and *D*, are described: they show how much of a reason belongs to the base method.
+- **Interpretability analysis.** It is the experiment itself. For the four cities of E1, a figure shows the parts of each block in each margin and which are confirmed. H5 needs those parts to point where the margin moved; the figure illustrates and does not decide.
+- **Discussion.** `interpretability`, `comparative`.
+- **Estimated cost.** One repetition took 9 to 10 minutes on the local computer with 16 processes, so five take about 50. That is above the local limit of 20 minutes: the full run goes to a cloud host, with the authorization of the operator.
+
+Report:
+
+- Figure. Parts by block and margin, last origin of each period, four cities.
+- Figure. Attention between the window of the city and each input block in the transformer, same cases.
+
+| Comparison | Cases | Agreement, divided | Agreement, other | Difference | Lower bound | Raw p | Adjusted p |
+|---|---|---|---|---|---|---|---|
+| Undivided reason | | | | | | | |
+| Same input, divided | | | | | | | |
+| Sign of the forecast margin | | | | | | | |
+
+## Experiment [exp:E4] — City reports
+
+- **Claim.** Reports of a city record the movement behind a last-year reason of that city better than the reports of other cities [claims:13].
+- **Variables.** Independent: own report or report of another city in the same year. Dependent: agreement of the direction read with the data. Controlled: form, readers, year, input.
+- **Protocol.** Reports are listed and counted first. Three language models of different providers fill in the same form, one time each, without tools and without seeing the forecast. The readers, the form and the checks are those of the second study.
+- **Readers.** Claude Opus 5.6, GPT-6.3 Astra and Gemini Helium (medium effort). The exact name and the date of each model are stored with every answer.
+- **Form.** For each input: direction (rise, fall, stable or not stated), first and last quarter of the movement, observed or estimated, and one passage copied from the report. The report is given as data, and the model is told to use nothing else.
+- **Checks by program.** A passage whose letters and digits are not in the report counts as not stated, and a passage taken from a row of a table is marked. A direction counts only if two of the three readers give it. In 20 decoys the question is about a city that is not the one of the report; any statement there is an error of the reader.
+- **No person reviews the forms.** The three models can share a misreading, and these checks would not show it.
+- **Measures.** Primary: mean advantage of the own report, averaged by city. Secondary: agreement between each pair of readers (kappa); statements in decoys; passages found in the report, by reader; the advantage with each reader alone; share of reasons without a report.
+- **Test.** Exchange of signs over cities, one-sided, by year blocks as a check.
+
+**Success criterion:** the lower one-sided 95% bound of the mean advantage is above zero, with usable reports in at least 10 cities and 3 years.
+
+- **If there are fewer reports.** H3 is inconclusive and the count is the result.
+- **Novelty at stake.** None by itself: it is a check of documentation. Reports quote the same survey, so it does not validate a reason.
+- **Qualitative analysis.** Yes: a table of quotes, one agreement and one contradiction by region, chosen by a random draw.
+- **Discussion.** `failure-analysis`, `interpretability`.
+- **Estimated cost.** Unmeasured. It depends on the count, and the manual downloads need a person.
+
+| Set | Cities | Years | Usable reports | Mean advantage | Lower bound | Raw p |
+|---|---|---|---|---|---|---|
+| Regional reports up to 2015 | | | | | | |
+| Urban labor reports, recent | | | | | | |
+
+## Experiment [exp:E5] — Effects of two shocks
+
+- **Claim.** The payroll cut and the migration from Venezuela did not move unemployment by more than 2.7 points between a city at the upper quartile of exposure and one at the lower quartile [claims:14] [claims:15] [claims:16].
+- **Variables.** Independent: dose, with the exposure measured before the shock as instrument. Dependent: change of unemployment, and its two margins. Controlled: exposure to the other shock, earlier formality and industry, level of the rate before the shock.
+- **Graph.** It is written before the outcomes are examined, in this order:
+  1. *Edges.* Each edge has a direction, a date and its evidence: a published estimate, a dated quote, or a law. A language model may propose passages; a person accepts each edge. Edges without evidence stay, marked as assumed.
+  2. *Controls.* A program lists every path from the exposure to the outcome and says which controls close those that do not pass through the dose. The controls of the regression are the ones it returns, not a choice made after seeing results.
+  3. *Implications.* The graph implies that some variables are unrelated once others are fixed. Those that the data of 2007 to 2012 can check are listed and tested, with Holm. With 23 cities, not rejecting one is weak support.
+  4. *Doubtful edges.* Each assumed edge is removed or reversed in turn, and the effect is estimated again with the controls of that graph. An effect that changes its verdict is reported as dependent on that edge.
+- **Reasons and effects.** A table sets the reasons of E3 beside the effects, by margin. A reason is called causally supported only if its input is one that the shock moves, the signs agree in the same margin, and the interval of the effect excludes zero. Whether any present input meets the first condition is not settled: if none does, the table is empty and the paper says so.
+- **Design.** Payroll: 2012 to 2015, 23 cities. Migration: 2014 to 2019, 22 cities without Cucuta. The exposure of 2013 comes from the migration module of the survey.
+- **Measures.** Primary: effect on the unemployment rate between quartiles of the dose. Secondary: both margins, because an effect may cancel in the rate.
+- **Test.** Reassignment of the exposures left after the controls, 9,999 draws, seed 1701. The 95% interval holds the values that are not rejected.
+
+**Success criterion:** the 95% interval of the effect between quartiles lies inside 2.7 points, for each shock on its own.
+
+- **Verdicts.** Supported: the interval lies inside the bound. Partially supported: this holds for one shock only. Not supported: the interval lies outside. Inconclusive: it crosses the bound.
+- **Conditions read before the effect.** Changes from 2007 to 2012 against the exposure, placebo dates, and the relation between exposure and dose. If earlier changes follow the exposure, the effect is described without a causal reading.
+- **Migration is conditional.** The interval assumes that cities of a region do not share their noise. The rule that checks this is weak.
+- **Power.** A true zero meets the bound in 80% of the samples: 2.5 points for payroll, 2.7 for migration. Smaller effects cannot be shown, and without the seven Caribbean cities migration has no limit.
+- **Novelty at stake.** The effect read in the same two margins as the forecast, with controls that a graph with evidence decides. The interval of each margin can leave it empty.
+- **Qualitative analysis.** Causal graph as a figure, with the type of evidence of each edge, the paths that the controls close, and the doubtful edges.
+- **Discussion.** `sensitivity`, `generalization`.
+- **Estimated cost.** Minutes on one CPU.
+
+Report:
+
+- Figure. Path of the effect by year in each margin, up to 2026, with the years outside the test in grey.
+
+| Shock and cities | Effect on the rate | Interval | Employment margin | Participation margin | Relation of exposure and dose | Earlier trend |
+|---|---|---|---|---|---|---|
+| Payroll, 23 cities | | | | | | |
+| Payroll, without Cucuta | | | | | | |
+| Migration, without Cucuta | | | | | | |
+| Migration, 23 cities | | | | | | |
+| Each one without a region | | | | | | |
+
+## Experiment [exp:E6] — People and tables
+
+- **Claim.** None is tested. The question is whether data on people lower the error, and which groups are behind each observed change [claims:18] [claims:19].
+- **Protocol.** Three pieces are added in turn to the reference version: rates of groups by sex, age and education; stratum and other traits through gates; and a model of the table of people that smooths those rates. The table model of a quarter is fitted only with quarters up to it.
+- **Rule.** A piece stays if it lowers the mean absolute error of unemployment, one quarter ahead, in the origins of 2013 to 2019. The chosen version is then scored once on 2022 to 2026. A version with the name of the city as its only context is the control.
+- **Measures.** Primary: mean absolute error of unemployment. Secondary: log loss of the table model on the next quarter, to compare table models by themselves.
+- **Test.** Friedman test over the 7 years of selection, with Holm adjustment of the paired differences, as description. No verdict.
+
+**Success criterion:** none is claimed; the piece is reported as useful only if its error is lower in both spans, 2013 to 2019 and 2022 to 2026.
+
+- **Groups behind a change.** Each observed margin is divided by group into behavior and composition, with intervals from resampling persons within city and quarter, 500 draws, seed 1701.
+- **Qualitative analysis.** Projection (UMAP, seed 1701) of the city states and of the categories learned by the transformer for tables, colored by region and period, read on the training span. The map illustrates; its distances are not tested.
+- **Discussion.** `ablation`, `cost`.
+- **Estimated cost.** The highest of the plan, and unmeasured: about 20 years of survey files, several gigabytes, and one training of each table model by year. It goes to a cloud host if the timing probe confirms more than 20 minutes.
+
+Report:
+
+- Figure. Behavior and composition by group, city and period.
+- Figure. Observed and predicted state of persons in the next quarter, as a confusion matrix.
+
+| Version | Error, selection span | Error, later span | Log loss, persons | Hours |
+|---|---|---|---|---|
+| Reference version | | | | |
+| With the name of the city | | | | |
+| With group rates | | | | |
+| With traits through gates | | | | |
+| With table model, trees | | | | |
+| With table model, TabNet | | | | |
+| With table model, transformer | | | | |
+| TabPFN-TS, outside reference | | | | |
+
+## Experiment [exp:E7] — Regions, periods and the present
+
+- **Claim.** None is tested. It describes how much of the movement is common, regional or of one city, and stores forecasts that no revision can favor [claims:17].
+- **Protocol.** Shares by period, against random groups of cities and against independent noise. Forecasts for the next four quarters with their reasons, from the reference version, stored with an external time stamp before DANE publishes them.
+- **Measures.** Share of each part; error of the stored forecasts on the first published figure.
+- **Test.** Random groups, 9,999 draws, seed 1701, as description.
+
+**Success criterion:** none is claimed; a regional share is named only if it exceeds the 95th percentile of the random groups.
+
+- **Qualitative analysis.** None: shares and stored forecasts are read as numbers.
+- **Discussion.** `generalization`.
+- **Estimated cost.** Minutes on one CPU.
+
+| Period | Common share | Regional share | City share | Random groups | Noise alone |
+|---|---|---|---|---|---|
+| Before the shocks | | | | | |
+| Payroll cut | | | | | |
+| Migration | | | | | |
+| Pandemic | | | | | |
+| Recent | | | | | |
+
+## Significance table of the whole study
+
+| Comparison | Hypothesis | Test | Statistic | Raw p | Adjusted p | Correction | Effect size | Interval | n | alpha |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Each row of E1 to E5 | | | | | | | | | | |
+
+## Proof of concept
+
+- **Before it.** The methods of the two studies are written, checked against the code of those studies on the same input, and pass the test of the partition.
+- **Synthetic panel.** 23 cities and 79 quarters with known margins, one version with a known leading input and one without signal. It checks the identities, the names of the reasons and that a test without signal rarely accepts.
+- **Real quarters of 2007 to 2012.** Training up to 2010, forecasts of 2011 and 2012, with the past origins that exist (two in 2011, three in 2012). It gives the time of each step, the yearly spread needed for the power of H1, and the examples of every figure. It gives no verdict on the hypotheses.
+- **Limit.** 5 hours in total. A step above 20 minutes on the local computer goes to a cloud host.
+
+## Baselines and software
+
+| Baseline | Repository | Venue and year | Why |
+|---|---|---|---|
+| Seasonal naive, AutoARIMA, AutoETS | https://github.com/Nixtla/statsforecast [verified: 2026-12-26] | PyCon 2022 | Statistical references of H1 |
+| Persistence, local linear model, SARIMA with lagged participation and employment, pooled ridge, gradient boosting, PSANH and its controls | https://github.com/[member-1]/unemployment-forecast [verified: 2026-12-27] | Study 1, manuscript of 2026 | All the methods of the national study, with its own code |
+| TabICLv2 | https://github.com/soda-inria/tabicl [verified: 2026-12-27] | ICML 2026 | Table model trained beforehand on synthetic data; BSD license |
+| Chronos-2 | https://github.com/amazon-science/chronos-forecasting [verified: 2026-12-27] | arXiv 2025 | Series model trained beforehand; Apache license |
+| TSMixer | https://github.com/google-research/google-research/tree/master/tsmixer [verified: 2026-12-27] | TMLR 2023 | Mixing of time and series without attention; the compact version of study 2 is used |
+| Pooled LSTNet | https://github.com/laiguokun/LSTNet [verified: 2026-12-27] | SIGIR 2018 | Deep network of both studies; the code of study 1 is used, with its settings |
+| PTAH and its two members | https://github.com/[member-1]/ptah-dlea [verified: 2026-12-27] | Study 2, manuscript of 2026 | Reference version |
+| Pooled linear panel with city effects | https://github.com/statsmodels/statsmodels [verified: 2026-12-26] | SciPy 2010 | Shows whether pooling alone is enough |
+| Boosted trees | https://github.com/scikit-learn/scikit-learn [verified: 2026-12-26] | JMLR 2011 | Member of the forecaster, alone |
+| TimeXer | https://github.com/thuml/TimeXer [verified: 2026-12-26] | NeurIPS 2024 | Family of the other member; its repository shows no license, so the code of the second study is used |
+| Temporal Fusion Transformer | https://github.com/google-research/google-research/tree/master/tft [verified: 2026-12-26] | International Journal of Forecasting 2021 | Series with fixed traits through gates |
+| TabNet | https://github.com/dreamquark-ai/tabnet [verified: 2026-12-26] | AAAI 2021 | Table model of E6 |
+| Transformer for tables | https://github.com/yandex-research/rtdl-revisiting-models [verified: 2026-12-26] | NeurIPS 2021 | Table model of E6 |
+| TabPFN-TS | https://github.com/PriorLabs/tabpfn-time-series [verified: 2026-12-26] | NeurIPS workshop 2024 | Outside reference without training; its weights have a separate license |
+| Correction to a ratio identity | https://github.com/danigiro/nlcReco [verified: 2026-12-26] | arXiv 2025 | Corrected free version of E1 |
+
+Attributions: exact enumeration, checked against shapiq https://github.com/mmschlk/shapiq [verified: 2026-12-26], and integrated gradients with captum https://github.com/pytorch/captum [verified: 2026-12-26].
+
+## Web evidence
+
+- Expanding windows and seasonal naive as minimum reference for short series: https://pmc.ncbi.nlm.nih.gov/articles/PMC9718476 [verified: 2026-12-26]
+- Recent study of unemployment in Canada with trees refitted often and networks less often: https://arxiv.org/pdf/2607.22453 [verified: 2026-12-26]
+- Regional unemployment in 198 regions of Europe, trees against regression: https://econpapers.repec.org/RePEc:mol:ecsdps:esdp25101 [verified: 2026-12-26]
+- Leaving out the pandemic understates the uncertainty of forecasts, which is why the 55 quarters are shown: https://econpapers.repec.org/RePEc:wly:japmet:v:37:y:2022:i:4:p:688-699 [verified: 2026-12-26]
+- Comparison of forecasts in panels with dependent units: https://econpapers.repec.org/RePEc:eee:intfor:v:40:y:2024:i:1:p:202-228 [verified: 2026-12-26]
+- TimeXer reports five seeds: https://arxiv.org/html/2402.19072 [verified: 2026-12-26]
+- Urban unemployment in Colombia by worker flows, for the 13 cities as a whole: https://www.banrep.gov.co/en/borrador-1073 [verified: 2026-12-26]
+
+Two searches found no published out-of-sample evaluation for the 23 cities, and none applied a test of non-inferiority to an economic forecast. Most of these sources were read as abstracts or search extracts.
+
+## Threats to validity
+
+- **Few years.** Twelve yearly values give little power. An inconclusive result is likely for H2 and possible for the others.
+- **Revised data.** The survey was spliced and the activity index is revised, so the test is out of sample but not in real time.
+- **Short first training.** The first models see 16 target quarters.
+- **Shared error.** The last observed state enters the forecast and the outcome. The references of H2 carry the same error, and H5 excludes the labor history as a reason.
+- **Permits and graduates describe where they are recorded.** An approved area may never be built, and a graduate may move.
+- **Two shocks and few cities.** Oil prices, the border crisis and movements between cities can confound E5.
+- **Language models as readers.** They may know the period, and they may be wrong together. The form is filled in without the forecast, passages are checked by program and two readers have to agree, but no person reviews the forms.
+
+## What was left out
+
+- **Tuning.** Too few cases for a fair inner validation. Only epochs and the ridge penalty are chosen, as in the two studies.
+- **A new forecaster.** The study does not propose one, so no design of the base methods is changed or searched.
+- **iTransformer.** The second study tried it while exploring; TimeXer and TSMixer cover its family here.
+- **N-BEATS and N-HiTS.** Their base versions take no outside inputs, so they add little to the statistical references here.
+- **City inflation.** Monthly by city, but the file of DANE starts in 2017 and the longer series needs a manual download.
+- **Taxes by regional tax office.** Published by year, and its offices do not match the city areas.
+- **Field of study from the survey, and public or private school.** They start late or have gaps. They describe cities in the text.
+- **Effects inside a region.** Four to seven cities cannot bound them.
+- **Probability of an alert, and the news and document pilot.** Not part of the five hypotheses.
+
+## Reference Sources
+
+### guidance/data-paper/so3-city-panel/so3-city-panel.md
+
+\# Data sheet: panel of 23 Colombian cities, 2007 to 2026
+
+Written on 26 December 2026 from the files of each source. It bounds what the experiments may claim.
+
+**Unit.** One city area and one quarter that does not overlap with the next: 23 cities, first quarter of 2007 to third quarter of 2026, 79 quarters.
+
+**Release rule.** The origin of a forecast is the day on which DANE publishes the last month of the quarter, about one month after its end. An input enters only if it was public that day.
+
+| Parameter | Level | Source | Last value usable at the origin |
+|---|---|---|---|
+| Employment and participation rates, eight quarters | City | DANE household survey, annex of October 2026 (https://www.dane.gov.co/files/operaciones/GEIH/anex-GEIH-oct2026.xlsx) [verified: 2026-12-26] | Origin quarter |
+| Building permits, area approved, growth of the last four quarters over the four before | City area, sum of its municipalities | DANE, series by municipality 2005 to 2026 (https://www.dane.gov.co/files/operaciones/ELIC/anex-ELIC-SerieTipoBaseMun-oct2026.xlsx) [verified: 2026-12-26] | Second month of the quarter (September 2026 came out on 13 November) |
+| Economic activity index, yearly growth | Country | DANE, ISE 2005 to 2026 (https://www.dane.gov.co/files/operaciones/ISE/anex-ISE-9actividades-oct2026.xlsx) [verified: 2026-12-26] | First month of the quarter (published about seven weeks after the month) |
+| Income tax and value-added tax, real, sum of 12 months | Country | DIAN, monthly 2000 to 2026 (https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx) [verified: 2026-12-26] | Second month of the quarter (October 2026 came out on 30 November) |
+| Policy interest rate | Country | Banco de la Republica (https://suameca.banrep.gov.co/estadisticas-economicas/informacionSerie/59/tasas_interes_politica_monetaria) [pending-verification], manual download | Last day of the quarter |
+| Real minimum wage | Country | Yearly decree, divided by the consumer price index of DANE (https://www.dane.gov.co/files/operaciones/IPC/nov2026/anex-IPC-Indices-nov2026.xlsx) [verified: 2026-12-26] | Last month of the quarter |
+| Graduates by level, field and type of institution, per 1,000 people of working age | City area | Ministry of Education, SNIES (https://snies.mineducacion.gov.co/portal/ESTADISTICAS/Bases-consolidadas/) [verified: 2026-12-26] | Graduates of year Y from the first quarter of Y+2 (those of 2025 came out on 31 July 2026; earlier dates are unknown) |
+
+**Limits.**
+
+- The labor rates of 2010 to 2020 were spliced later to the sample frame of 2021. ISE is revised every time it is published, and only its present version is available. The test is out of sample, not in real time.
+- The lags are those seen in 2026. Earlier release dates are assumed equal.
+- Permits measure area approved, not built. La Virginia, in the area of Pereira, enters in 2015. Quibdo has three quarters without permits.
+- Graduates are counted where the program is offered. Virtual and distance programs are counted apart.
+- Outcomes after 2012 have not been examined.
+
+## Changes
+
+**What:** (1) The study proposes no forecaster: PTAH, PSANH and the others are base methods, and a section states the four contributions and the kinds of sources. (2) E1 compares all the methods of the two earlier studies, with TabICLv2, Chronos-2, TSMixer and three more; the conditions of H1 on unemployment go from four references to eight. (3) The partition is written in full, by origin of the forecast. (4) E1 describes the value of each kind of source. (5) E3 repeats the reasons with a second base method. (6) In E5 the causal graph decides the controls by program, with its implications and doubtful edges checked. (7) Graduates enter against the own mean of the city. (8) A past origin in the pandemic is replaced by an earlier year, and the long means of E2 leave out 2020 and 2021, as the proposal says. (9) E1 and E2 are repeated at four quarters, without a verdict, and 2022 to 2026 is also reported apart.
+
+**Why:** The operator asked for this approach, for all the methods, and for a partition without the leak found in the first study. The synthetic panel showed the problem of the graduates, and version 02 did not follow the rule of the proposal for the pandemic. No outcome after 2012 has been seen.
+

@@ -1,0 +1,1 @@
+{"piece": "table", "base": "gates", "winner": "table-transformer", "chosen": "gates", "kept": ["gates"], "error": {"gates": 0.8466234101463167, "table-trees": 0.8641095357671166, "table-tabnet": 0.868222324627207, "table-transformer": 0.8632339525067917}, "origins": ["2013Q1", "2019Q3"]}
